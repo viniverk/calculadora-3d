@@ -125,6 +125,46 @@
   footer a { color:var(--azul); text-decoration:none; font-weight:600; }
   .zap-flutuante { position:fixed; right:16px; bottom:16px; z-index:30; background:var(--verde); color:#fff; border-radius:999px; padding:13px 18px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px -8px rgba(0,0,0,.45); display:flex; gap:8px; align-items:center; }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
+
+  /* ===== LOJA DE PERSONALIZADOS ===== */
+  #loja { padding:48px 0 24px; }
+  .cats { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 14px; margin:0 -2px; scrollbar-width:thin; }
+  .cat { flex:0 0 auto; border:1.5px solid var(--linha); background:#fff; color:var(--tinta); font:inherit; font-weight:600; font-size:14px; padding:9px 16px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+  .cat[aria-pressed="true"] { background:var(--azul-esc); border-color:var(--azul-esc); color:#fff; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; }
+  .prod { background:#fff; border:1px solid var(--linha); border-radius:var(--raio); overflow:hidden; display:flex; flex-direction:column; cursor:pointer; text-align:left; font:inherit; color:inherit; padding:0; transition:transform .15s, box-shadow .15s; }
+  .prod:hover { transform:translateY(-3px); box-shadow:0 14px 30px -16px rgba(15,23,42,.35); }
+  .prod .foto { aspect-ratio:1/1; background:#eef2f7; display:flex; align-items:center; justify-content:center; font-size:48px; overflow:hidden; }
+  .prod .foto img { width:100%; height:100%; object-fit:cover; display:block; }
+  .prod .info { padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1; }
+  .prod .cat-tag { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--verde-esc); }
+  .prod h3 { font-size:16px; }
+  .prod .preco { font-weight:700; font-size:18px; margin-top:auto; padding-top:6px; }
+  .prod .preco small { font-weight:500; font-size:12px; color:var(--suave); }
+  .prod .pers { font-size:12px; color:var(--azul); font-weight:600; }
+  .vazio-loja { background:#fff; border:1px dashed var(--linha); border-radius:var(--raio); padding:32px 16px; text-align:center; color:var(--suave); }
+  .overlay { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,.6); display:none; align-items:flex-end; justify-content:center; }
+  .overlay.aberto { display:flex; }
+  .janela { background:#fff; width:100%; max-width:560px; max-height:94vh; overflow-y:auto; border-radius:22px 22px 0 0; padding:18px 18px 22px; position:relative; }
+  @media (min-width:640px) { .overlay { align-items:center; padding:16px; } .janela { border-radius:22px; } }
+  .fechar { position:absolute; top:10px; right:12px; border:0; background:#f1f5f9; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; z-index:2; }
+  .janela .gfoto { aspect-ratio:4/3; border-radius:14px; background:#eef2f7; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:64px; margin-bottom:12px; }
+  .janela .gfoto img { width:100%; height:100%; object-fit:contain; background:#eef2f7; }
+  .janela label { display:block; font-weight:600; font-size:14px; margin:12px 0 4px; }
+  .janela input, .janela select, .janela textarea { width:100%; font:inherit; padding:11px 12px; border:1.5px solid var(--linha); border-radius:12px; background:#fff; color:var(--tinta); }
+  .janela input:focus, .janela select:focus, .janela textarea:focus { outline:2px solid var(--azul); border-color:var(--azul); }
+  .pqtd { display:flex; align-items:center; gap:10px; }
+  .pqtd button { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--linha); background:#fff; font-size:20px; cursor:pointer; }
+  .pqtd input { width:70px; text-align:center; }
+  .carrinho-flut { position:fixed; left:16px; bottom:16px; z-index:30; background:var(--azul-esc); color:#fff; border:0; border-radius:999px; padding:13px 18px; font:inherit; font-weight:700; cursor:pointer; box-shadow:0 10px 24px -8px rgba(11,59,143,.7); display:none; }
+  .carrinho-flut.tem { display:inline-flex; gap:8px; align-items:center; }
+  .item-car { display:flex; gap:10px; border-bottom:1px solid var(--linha); padding:10px 0; }
+  .item-car .mini { width:56px; height:56px; border-radius:10px; background:#eef2f7; flex:0 0 56px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .item-car .mini img { width:100%; height:100%; object-fit:cover; }
+  .item-car .txt { flex:1; min-width:0; font-size:14px; }
+  .item-car .txt small { display:block; color:var(--suave); }
+  .item-car .rm { border:0; background:none; color:#dc2626; font-weight:700; cursor:pointer; align-self:flex-start; }
+  .total-car { display:flex; justify-content:space-between; font-weight:700; font-size:18px; padding:14px 0 4px; }
 </style>
 </head>
 <body>
@@ -133,6 +173,7 @@
   <div class="wrap">
     <a class="marca" href="../?site=1"><img src="../icons/icon-192.png" alt="" width="34" height="34"> Cliente 3D</a>
     <nav>
+      <a href="#loja" class="oculta-mob">Produtos</a>
       <a href="#como" class="oculta-mob">Como funciona</a>
       <a href="#faq" class="oculta-mob">Dúvidas</a>
       <a href="../loja/">🛍️ Loja</a>
@@ -147,11 +188,11 @@
     <div>
       <span class="selo">Impressão 3D sob medida</span>
       <h1>Faça seu personalizado</h1>
-      <p class="lead">Troféus, medalhas, placas e brindes com o seu texto, a sua cor e a sua logo, impressos em 3D. Monte o seu pedido em um minuto e receba o orçamento pelo WhatsApp.</p>
+      <p class="lead">Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia, impressos em 3D. Escolha, personalize e envie o pedido pelo WhatsApp.</p>
       <div class="acoes">
-        <a class="btn btn-verde" href="#montar">Montar meu personalizado</a>
-        <a class="btn btn-borda" href="#como">Como funciona</a>
-      </div>
+        <a class="btn btn-verde" href="#loja">Ver produtos</a>
+        <a class="btn btn-borda" href="#montar">Montar o meu do zero</a>
+              </div>
       <ul>
         <li>De uma unidade a lotes para eventos</li>
         <li>Cor, texto e logo à sua escolha</li>
@@ -165,6 +206,14 @@
     </div>
   </div>
 </div>
+
+<section id="loja">
+  <div class="wrap">
+    <div class="titulo-sec"><span class="peq">Nossa loja</span><h2>Escolha e personalize</h2><p>Toque num produto, escolha as opções e adicione ao pedido. O valor final é confirmado no WhatsApp.</p></div>
+    <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+    <div class="grade" id="grade"><div class="vazio-loja" style="grid-column:1/-1">Carregando produtos…</div></div>
+  </div>
+</section>
 
 <section id="como">
   <div class="wrap">
@@ -288,6 +337,133 @@
 </footer>
 
 <a class="zap-flutuante" id="zapFlut" href="#" aria-label="Falar no WhatsApp">💬 WhatsApp</a>
+
+<button class="carrinho-flut" id="btnCarrinho" type="button">🛒 Meu pedido <span id="qtdCarrinho"></span></button>
+
+<div class="overlay" id="ovProd" role="dialog" aria-modal="true" aria-label="Produto"><div class="janela" id="jProd"></div></div>
+<div class="overlay" id="ovCar" role="dialog" aria-modal="true" aria-label="Meu pedido"><div class="janela" id="jCar"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  var WHATS = '5547984988380', UID_LOJA = 'M6ftG5GlyYQXnbaD3DYQtvjEo2N2', CHAVE = 'c3d_pedido_v1';
+  var CATS = ['Troféus', 'Brindes', 'Chaveiros', 'Acessórios para casa', 'Projetos', 'Decoração'];
+  var ICONES = { 'Troféus': '🏆', 'Brindes': '🎁', 'Chaveiros': '🔑', 'Acessórios para casa': '🏠', 'Projetos': '🧩', 'Decoração': '✨' };
+  var produtos = [], catAtual = 'Todos', carrinho = [];
+  try { carrinho = JSON.parse(localStorage.getItem(CHAVE) || '[]') || []; } catch (e) { carrinho = []; }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function brl(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
+  function img(src, alt, emoji) { var w = document.createDocumentFragment(); if (src && /^(data:image\/|https:\/\/)/.test(src)) { var i = document.createElement('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; w.appendChild(i); } else w.appendChild(document.createTextNode(emoji || '📦')); return w; }
+  function opcoesDe(txt) {
+    return String(txt || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+      var i = l.indexOf(':'); if (i < 0) return { nome: l, lista: null };
+      var lista = l.slice(i + 1).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      return lista.length ? { nome: l.slice(0, i).trim(), lista: lista } : { nome: l.slice(0, i).trim(), lista: null };
+    });
+  }
+  function pintarCats() {
+    var usadas = CATS.filter(function (c) { return produtos.some(function (p) { return p.cat === c; }); });
+    var box = $('cats'); box.textContent = '';
+    ['Todos'].concat(usadas).forEach(function (c) {
+      var b = el('button', 'cat', (ICONES[c] ? ICONES[c] + ' ' : '') + c); b.type = 'button'; b.setAttribute('aria-pressed', c === catAtual ? 'true' : 'false');
+      b.onclick = function () { catAtual = c; pintarCats(); pintarGrade(); }; box.appendChild(b);
+    });
+    box.style.display = usadas.length > 1 ? 'flex' : 'none';
+  }
+  function pintarGrade() {
+    var g = $('grade'); g.textContent = '';
+    var lista = produtos.filter(function (p) { return catAtual === 'Todos' || p.cat === catAtual; });
+    if (!lista.length) { var v = el('div', 'vazio-loja', produtos.length ? 'Nenhum produto nesta categoria.' : 'Em breve novos produtos por aqui. Enquanto isso, monte o seu personalizado abaixo ou chame no WhatsApp!'); v.style.gridColumn = '1/-1'; g.appendChild(v); return; }
+    lista.forEach(function (p) {
+      var b = el('button', 'prod'); b.type = 'button';
+      var f = el('div', 'foto'); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); b.appendChild(f);
+      var inf = el('div', 'info'); inf.appendChild(el('span', 'cat-tag', p.cat)); inf.appendChild(el('h3', '', p.nome));
+      if (p.opcoes.length) inf.appendChild(el('span', 'pers', '🎨 Personalizável'));
+      var pr = el('div', 'preco'); if (p.preco > 0) { pr.appendChild(el('small', '', 'a partir de ')); pr.appendChild(document.createTextNode(brl(p.preco))); } else pr.appendChild(el('small', '', 'Sob consulta')); inf.appendChild(pr);
+      b.appendChild(inf); b.onclick = function () { abrirProduto(p); }; g.appendChild(b);
+    });
+  }
+  function abrir(ov) { ov.classList.add('aberto'); document.body.style.overflow = 'hidden'; }
+  function fechar(ov) { ov.classList.remove('aberto'); document.body.style.overflow = ''; }
+  ['ovProd', 'ovCar'].forEach(function (id) { $(id).addEventListener('click', function (e) { if (e.target === $(id)) fechar($(id)); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar($('ovProd')); fechar($('ovCar')); } });
+  function abrirProduto(p) {
+    var j = $('jProd'); j.textContent = '';
+    var x = el('button', 'fechar', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Fechar'); x.onclick = function () { fechar($('ovProd')); }; j.appendChild(x);
+    var gf = el('div', 'gfoto'); gf.appendChild(img(p.foto, p.nome, ICONES[p.cat])); j.appendChild(gf);
+    j.appendChild(el('span', 'cat-tag', p.cat)).style.cssText = 'font-size:11px;font-weight:700;text-transform:uppercase;color:var(--verde-esc)';
+    j.appendChild(el('h2', '', p.nome)).style.fontSize = '24px';
+    var pr = el('p', '', p.preco > 0 ? 'A partir de ' + brl(p.preco) : 'Valor sob consulta'); pr.style.cssText = 'font-weight:700;font-size:18px;margin:6px 0'; j.appendChild(pr);
+    if (p.desc) { var d = el('p', '', p.desc); d.style.cssText = 'color:var(--suave);margin:6px 0'; j.appendChild(d); }
+    var campos = [];
+    p.opcoes.forEach(function (o, i) {
+      var l = el('label', '', o.nome); l.setAttribute('for', 'op' + i); j.appendChild(l);
+      var c; if (o.lista) { c = document.createElement('select'); o.lista.forEach(function (v) { var op = document.createElement('option'); op.textContent = v; c.appendChild(op); }); } else { c = document.createElement('input'); c.type = 'text'; c.maxLength = 80; c.placeholder = 'Digite aqui'; }
+      c.id = 'op' + i; j.appendChild(c); campos.push({ nome: o.nome, c: c });
+    });
+    var lo = el('label', '', 'Observações (opcional)'); lo.setAttribute('for', 'opObs'); j.appendChild(lo);
+    var obs = document.createElement('textarea'); obs.id = 'opObs'; obs.rows = 2; obs.maxLength = 300; obs.placeholder = 'Ex: prazo, logo para enviar, detalhes da arte…'; j.appendChild(obs);
+    j.appendChild(el('label', '', 'Quantidade'));
+    var q = el('div', 'pqtd'), m = el('button', '', '−'), n = document.createElement('input'), mais = el('button', '', '+');
+    m.type = mais.type = 'button'; n.type = 'number'; n.min = 1; n.max = 999; n.value = 1; n.setAttribute('aria-label', 'Quantidade');
+    m.onclick = function () { n.value = Math.max(1, (parseInt(n.value) || 1) - 1); }; mais.onclick = function () { n.value = Math.min(999, (parseInt(n.value) || 1) + 1); };
+    q.appendChild(m); q.appendChild(n); q.appendChild(mais); j.appendChild(q);
+    var add = el('button', 'btn btn-verde', '🛒 Adicionar ao pedido'); add.type = 'button'; add.style.cssText = 'width:100%;margin-top:18px';
+    add.onclick = function () {
+      var vals = {}, falta = null;
+      campos.forEach(function (k) { var v = k.c.value.trim(); if (!v && !falta && k.c.tagName === 'INPUT') falta = k.nome; vals[k.nome] = v; });
+      if (falta && !confirm('Você não preencheu “' + falta + '”. Adicionar mesmo assim?')) return;
+      carrinho.push({ id: p.id, nome: p.nome, preco: p.preco, foto: p.foto && p.foto.length < 200000 ? p.foto : '', opcoes: vals, obs: obs.value.trim(), qtd: Math.max(1, parseInt(n.value) || 1) });
+      salvar(); pintarFlut(); fechar($('ovProd')); abrirCarrinho();
+    };
+    j.appendChild(add); abrir($('ovProd'));
+  }
+  function totalCar() { return carrinho.reduce(function (a, i) { return a + i.preco * i.qtd; }, 0); }
+  function pintarFlut() { var n = carrinho.reduce(function (a, i) { return a + i.qtd; }, 0); $('btnCarrinho').classList.toggle('tem', n > 0); $('qtdCarrinho').textContent = n ? '(' + n + ')' : ''; }
+  function mensagem() {
+    var l = ['Olá! Quero fazer um pedido na Cliente 3D:', ''];
+    carrinho.forEach(function (i, k) {
+      l.push((k + 1) + ') ' + i.qtd + 'x ' + i.nome + (i.preco > 0 ? ' — ' + brl(i.preco * i.qtd) : ''));
+      Object.keys(i.opcoes).forEach(function (o) { if (i.opcoes[o]) l.push('   • ' + o + ': ' + i.opcoes[o]); });
+      if (i.obs) l.push('   Obs: ' + i.obs);
+    });
+    var t = totalCar(); l.push(''); if (t > 0) l.push('Total estimado: ' + brl(t)); l.push('(Valor e prazo final confirmados no WhatsApp.)'); return l.join('\n');
+  }
+  function abrirCarrinho() {
+    var j = $('jCar'); j.textContent = '';
+    var x = el('button', 'fechar', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Fechar'); x.onclick = function () { fechar($('ovCar')); }; j.appendChild(x);
+    j.appendChild(el('h2', '', '🛒 Meu pedido')).style.cssText = 'font-size:24px;margin-bottom:6px;padding-right:40px';
+    if (!carrinho.length) { j.appendChild(el('p', '', 'Seu pedido está vazio. Escolha um produto para começar.')).style.color = 'var(--suave)'; abrir($('ovCar')); return; }
+    carrinho.forEach(function (i, k) {
+      var r = el('div', 'item-car'), mi = el('div', 'mini'); mi.appendChild(img(i.foto, i.nome, '📦')); r.appendChild(mi);
+      var t = el('div', 'txt'), b = el('b', '', i.qtd + 'x ' + i.nome); t.appendChild(b);
+      Object.keys(i.opcoes).forEach(function (o) { if (i.opcoes[o]) t.appendChild(el('small', '', o + ': ' + i.opcoes[o])); });
+      if (i.obs) t.appendChild(el('small', '', 'Obs: ' + i.obs));
+      if (i.preco > 0) t.appendChild(el('small', '', brl(i.preco * i.qtd)));
+      r.appendChild(t); var rm = el('button', 'rm', 'Remover'); rm.type = 'button'; rm.onclick = function () { carrinho.splice(k, 1); salvar(); pintarFlut(); abrirCarrinho(); }; r.appendChild(rm); j.appendChild(r);
+    });
+    if (totalCar() > 0) { var tt = el('div', 'total-car'); tt.appendChild(el('span', '', 'Total estimado')); tt.appendChild(el('span', '', brl(totalCar()))); j.appendChild(tt); }
+    var nota = el('p', '', 'O valor pode mudar conforme a personalização. Confirmamos tudo no WhatsApp antes de produzir.'); nota.style.cssText = 'font-size:12px;color:var(--suave);margin:4px 0 14px'; j.appendChild(nota);
+    var env = el('a', 'btn btn-verde', '📲 Enviar pedido pelo WhatsApp'); env.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagem()); env.target = '_blank'; env.rel = 'noopener'; env.style.cssText = 'width:100%;color:#fff'; j.appendChild(env);
+    var mais = el('button', 'btn btn-borda', 'Continuar escolhendo'); mais.type = 'button'; mais.style.cssText = 'width:100%;margin-top:10px'; mais.onclick = function () { fechar($('ovCar')); }; j.appendChild(mais);
+    var lim = el('button', '', 'Limpar pedido'); lim.type = 'button'; lim.style.cssText = 'border:0;background:none;color:#dc2626;font:inherit;font-weight:600;margin:12px auto 0;display:block;cursor:pointer'; lim.onclick = function () { if (confirm('Limpar todo o pedido?')) { carrinho = []; salvar(); pintarFlut(); fechar($('ovCar')); } }; j.appendChild(lim);
+    abrir($('ovCar'));
+  }
+  $('btnCarrinho').onclick = abrirCarrinho; pintarFlut();
+  // produtos vêm do cadastro do admin (projetos marcados como "Mostrar na loja de personalizados")
+  try {
+    firebase.initializeApp({ apiKey: "AIzaSyD_lFHCahBrkWONtbGgBdwgFsE7P048DpQ", authDomain: "gestor3d-v2-62ed3.firebaseapp.com", projectId: "gestor3d-v2-62ed3", appId: "1:640949441230:web:1275691efa1b188068769f" });
+    firebase.firestore().collection('projetos_3d').where('user_id', '==', UID_LOJA).where('loja_pers', '==', true).get().then(function (snap) {
+      snap.forEach(function (d) { var x = d.data(); produtos.push({ id: d.id, nome: x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: parseFloat(x.preco_venda_total) || 0, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Brindes', desc: x.pers_descricao || '', opcoes: opcoesDe(x.pers_opcoes) }); });
+      produtos.sort(function (a, b) { return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.nome.localeCompare(b.nome, 'pt-BR'); });
+      pintarCats(); pintarGrade();
+    }).catch(function () { $('grade').textContent = ''; var v = el('div', 'vazio-loja', 'Não consegui carregar os produtos agora. Você ainda pode montar o seu abaixo ou chamar no WhatsApp.'); v.style.gridColumn = '1/-1'; $('grade').appendChild(v); });
+  } catch (e) { pintarGrade(); }
+})();
+</script>
 
 <script>
 (function () {
