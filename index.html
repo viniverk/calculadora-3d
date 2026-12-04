@@ -5332,12 +5332,14 @@
                     <div><label class="block text-xs font-semibold mb-1 text-ink">Valor de venda <span class="text-inkmute font-normal">(vazio = pela margem)</span></label><input id="kitPrecoManual" type="number" min="0" step="0.01" class="${inp}" value="${proj && proj.preco_manual ? proj.preco_venda_total : ''}"></div>
                     <div><label class="block text-xs font-semibold mb-1 text-ink">Valor de revenda <span class="text-inkmute font-normal">(vazio = estimado)</span></label><input id="kitRevendaManual" type="number" min="0" step="0.01" class="${inp}" value="${proj && proj.revenda_manual ? proj.preco_revenda_total : ''}"></div>
                 </div>
+                ${(() => { const pb = document.getElementById('persBox'); if (!pb || pb.classList.contains('hidden')) return ''; const cats = ['Troféus','Brindes','Chaveiros','Acessórios para casa','Projetos','Decoração','Outros'], at = !!(proj && proj.loja_pers); return `<div class="rounded-xl border border-violet-200 bg-violet-50 p-3 space-y-2"><p class="text-sm font-medium text-ink">🛍️ Como aparece na sua loja (cliente3d.com.br/loja)</p><div><label class="block text-xs font-medium mb-1 text-inkmute">Categoria na loja</label><select id="kitPersCat" class="${inp}">${cats.map(c => `<option${(proj && proj.pers_categoria || 'Outros') === c ? ' selected' : ''}>${c}</option>`).join('')}</select></div><div><label class="block text-xs font-medium mb-1 text-inkmute">Descrição para o cliente</label><textarea id="kitPersDesc" rows="2" maxlength="600" class="${inp}">${escHtml((proj && proj.pers_descricao) || '')}</textarea></div><label class="flex items-start gap-2 cursor-pointer select-none"><input type="checkbox" id="kitPersAtivo" class="mt-1 h-4 w-4 accent-violet-600" ${at ? 'checked' : ''}><span class="text-sm text-ink">🎨 O cliente pode personalizar</span></label><div id="kitPersCampos" class="${at ? '' : 'hidden'}"><label class="block text-xs font-medium mb-1 text-inkmute">O que pode personalizar (uma opção por linha; “Cor: Azul, Preto” vira lista)</label><textarea id="kitPersOpcoes" rows="3" class="${inp}" placeholder="Nome&#10;Cor: Azul, Preto, Branco">${escHtml((proj && proj.pers_opcoes) || '')}</textarea></div></div>`; })()}
                 <label class="flex items-center gap-2 text-sm text-ink"><input type="checkbox" id="kitNoPortfolio" class="h-4 w-4 accent-emerald-600" ${proj && proj.visibilidade_portfolio === 'esconder' ? '' : 'checked'}> Mostrar este kit no Portfólio (catálogo público)</label>
                 <div id="kitResumo" class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-sm text-emerald-900 space-y-1"></div>
                 <div class="flex justify-end gap-2"><button type="button" id="kitCancelar" class="px-4 py-2 rounded-lg border border-line text-ink text-sm font-semibold">Cancelar</button><button type="button" id="kitSalvar" class="px-5 py-2 rounded-lg bg-emerald-600 text-white text-sm font-bold">${proj ? 'Salvar kit' : 'Criar kit'}</button></div>
             </div>`;
             const q = (id) => document.getElementById(id);
             const fechar = () => { md.className = 'hidden'; md.innerHTML = ''; };
+            if (q('kitPersAtivo')) q('kitPersAtivo').addEventListener('change', () => q('kitPersCampos').classList.toggle('hidden', !q('kitPersAtivo').checked));
             q('kitFechar').addEventListener('click', fechar); q('kitCancelar').addEventListener('click', fechar);
             const calc = () => {
                 const custoItens = kitItens.reduce((a, i) => a + (parseFloat(i.custo_un) || 0) * i.qtd, 0), custoExtras = kitExtras.reduce((a, e) => a + (parseFloat(e.valor) || 0), 0), custo = custoItens + custoExtras;
@@ -5404,6 +5406,7 @@
                     preco_revenda_total: c.revenda, revenda_manual: c.revMan > 0, revenda_estimada: !(c.revMan > 0),
                     tempo_total_min: Math.round(somaDe('tempo_total_min')), peso_total_g: somaDe('peso_total_g'),
                     status: 'Projeto Finalizado', visibilidade_portfolio: q('kitNoPortfolio').checked ? 'mostrar' : 'esconder',
+                    ...(q('kitPersCat') ? { loja_pers: q('kitPersAtivo').checked, pers_categoria: q('kitPersCat').value, pers_descricao: q('kitPersDesc').value.trim(), pers_opcoes: q('kitPersOpcoes').value.trim() } : {}),
                     canal_venda: 'direta', taxa_percentual: 0, taxas_canal_valor: 0, custo_fixo_aplicado: 0, quantidade_estoque: 0
                 };
                 const b = q('kitSalvar'); b.disabled = true;
