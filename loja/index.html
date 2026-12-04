@@ -11,13 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cliente3d.com.br/loja/">
 <meta property="og:image" content="https://cliente3d.com.br/icons/icon-512.png">
-<meta name="theme-color" content="#14263a">
+<meta name="theme-color" content="#f4f1ec">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --azul:#f2603a; --azul-esc:#c2410c; --verde:#0f9d6e; --verde-esc:#0a7a55; --coral:#f2603a; --tinta:#2a1d17; --suave:#7a665b; --linha:#f0e2d8; --fundo:#fff7f1; --cor:#f2603a; --cor-esc:#d94a26; --cor2:#12b3a8; --cor2-esc:#0b857c; --amarelo:#ffc21a; --navy:#14263a; --card:#fff; --raio:18px; }
+  :root { --azul:#f2603a; --azul-esc:#c2410c; --verde:#0f9d6e; --verde-esc:#0a7a55; --coral:#f2603a; --tinta:#2a1d17; --suave:#7a665b; --linha:#f0e2d8; --fundo:#f4f1ec; --cor:#f2603a; --cor-esc:#d94a26; --cor2:#12b3a8; --cor2-esc:#0b857c; --amarelo:#ffc21a; --navy:#10223a; --papel:#ffffff; --verde-wpp:#16a34a; --card:#fff; --raio:18px; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--tinta); background:var(--fundo); line-height:1.55; -webkit-text-size-adjust:100%; }
@@ -248,11 +248,52 @@
   .pz-rodape { background:var(--navy); color:#f6ebe4; padding:30px 18px 100px; text-align:center; font-size:.9rem; font-family:'Nunito',sans-serif; }
   .pz-rodape .links { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:10px; }
   .pz-rodape a { text-decoration:none; opacity:.9; }
+
+  /* ===== TEMA CLARO PREMIUM (inspirado em catálogos 3D escuros, mas leve) ===== */
+  body { background:var(--fundo); }
+  header.pz-header { background:rgba(244,241,236,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(16,34,58,.08); }
+  .pz-logo { font-family:'Inter','Nunito',sans-serif; letter-spacing:-.02em; font-weight:800; }
+  .pz-ic { background:#fff; border:1px solid rgba(16,34,58,.1); }
+  #btnCarrinho.pz-ic { background:var(--navy); color:#fff; border-color:var(--navy); }
+  #btnCarrinho.pz-ic b { background:var(--cor); }
+  .pz-hero2 { max-width:820px; margin:0 auto; padding:64px 18px 34px; text-align:center; font-family:'Inter','Nunito',sans-serif; }
+  .pz-hero2 .eyebrow { display:inline-block; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--cor-esc); background:rgba(242,96,58,.1); border-radius:999px; padding:6px 14px; }
+  .pz-hero2 h1 { font-family:'Inter','Nunito',sans-serif; font-size:clamp(2rem,5.4vw,3.5rem); line-height:1.06; letter-spacing:-.035em; font-weight:800; color:var(--navy); margin:18px 0 14px; }
+  .pz-hero2 h1 em { font-style:normal; background:linear-gradient(100deg,#f2603a,#f59e0b); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .pz-hero2 p { color:#4b5a6b; font-size:1.05rem; line-height:1.6; max-width:640px; margin:0 auto; }
+  .pz-hero2-acoes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px; }
+  .pz-cta { background:var(--navy); color:#fff; font-weight:800; border-radius:999px; padding:13px 26px; text-decoration:none; font-family:'Inter',sans-serif; box-shadow:0 8px 20px rgba(16,34,58,.22); }
+  .pz-cta.sec { background:#fff; color:var(--navy); box-shadow:none; border:1px solid rgba(16,34,58,.15); }
+  .pz-passos { margin-top:6px; }
+  .pz-passos div { border-radius:18px; border:1px solid rgba(16,34,58,.08); }
+  .pz-passos b { font-family:'Inter',sans-serif; letter-spacing:-.01em; }
+  .pz-aba { border:1px solid rgba(16,34,58,.12); font-family:'Inter',sans-serif; font-size:.9rem; }
+  .pz-aba.ativa { background:var(--navy); border-color:var(--navy); }
+  .pz-aba.ativa small { opacity:.8; }
+  .pz-grade { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  .pz-card { background:#fff; border:1px solid rgba(16,34,58,.08); border-radius:20px; box-shadow:0 1px 2px rgba(16,34,58,.04); font-family:'Inter','Nunito',sans-serif; }
+  .pz-card:hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(16,34,58,.12); }
+  .pz-foto { aspect-ratio:4/3; background:linear-gradient(160deg,#fde8dc,#f6dcc9); }
+  .pz-chip { position:absolute; top:12px; left:12px; z-index:2; background:rgba(255,255,255,.92); color:var(--navy); font-size:.72rem; font-weight:800; border-radius:999px; padding:5px 11px; box-shadow:0 2px 8px rgba(16,34,58,.12); font-family:'Inter',sans-serif; }
+  .pz-badge-est { position:absolute; left:12px; bottom:12px; z-index:2; font-size:.7rem; font-weight:800; border-radius:999px; padding:4px 10px; color:#fff; background:var(--cor2); }
+  .pz-badge-est.enc { background:#475569; }
+  .pz-info { padding:16px 18px 18px; gap:6px; }
+  .pz-nome { font-size:1.08rem; font-weight:800; letter-spacing:-.015em; }
+  .pz-meta { font-size:.84rem; color:#64748b; }
+  .pz-preco { font-size:1.45rem; font-weight:800; letter-spacing:-.02em; color:var(--navy); padding-top:8px; }
+  .pz-preco small { font-size:.74rem; font-weight:600; color:#64748b; letter-spacing:0; }
+  .pz-sub { font-size:.8rem; color:#64748b; }
+  .pz-btn { background:var(--navy); border-radius:12px; padding:12px; font-family:'Inter',sans-serif; }
+  .pz-btn:hover { background:var(--cor); }
+  .pz-btn.sec { background:#fff; color:var(--navy); }
+  .pz-btn.sec:hover { background:var(--fundo); }
+  .pp-info, .pp-foto { border-radius:22px; }
+  .pp-info h1 { font-family:'Inter',sans-serif; letter-spacing:-.03em; font-weight:800; }
+  @media (max-width:640px) { .pz-hero2 { padding:36px 14px 22px; } .pz-grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .pz-card { border-radius:16px; } .pz-info { padding:11px 11px 12px; } .pz-nome { font-size:.92rem; } .pz-preco { font-size:1.1rem; } .pz-chip { top:8px; left:8px; font-size:.64rem; padding:3px 8px; } .pz-badge-est { left:8px; bottom:8px; font-size:.62rem; } .pz-foto { aspect-ratio:1; } }
 </style>
 </head>
 <body>
 
-<div class="pz-promo"><span>🎨 Personalize do seu jeito · pedido rápido pelo WhatsApp</span><small>Feito sob medida em impressão 3D · confirmamos valor e prazo antes de produzir</small></div>
 <header class="pz-header">
   <div class="pz-topo">
     <a class="pz-logo" href="../?site=1"><img src="../icons/icon-192.png" alt="" width="44" height="44"><span>Cliente <em>3D</em></span></a>
@@ -265,31 +306,12 @@
 </header>
 
 <main>
-<div class="pz-hero">
-  <div class="txt">
-    <h1>Peças em 3D com a <em>sua cara</em></h1>
-    <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia. Escolha, personalize e peça pelo WhatsApp.</p>
-    <a class="cta" href="#vitrine">Ver produtos</a><a class="cta2" href="#montar">ou crie algo do zero</a>
-  </div>
-  <div class="arte" aria-hidden="true"><svg viewBox="0 0 340 290" class="arte3d">
-        <defs>
-          <linearGradient id="gO" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-          <linearGradient id="gV" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-          <linearGradient id="gC" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
-          <linearGradient id="gT" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-          <pattern id="camadas" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="1.4" fill="rgba(0,0,0,.14)"/></pattern>
-        </defs>
-        <ellipse cx="170" cy="262" rx="150" ry="16" fill="rgba(0,0,0,.28)"/>
-        <!-- vaso com planta -->
-        <g transform="translate(20 120)"><path d="M10 40h76l-9 84a14 14 0 0 1-14 12H33a14 14 0 0 1-14-12z" fill="url(#gV)"/><path d="M10 40h76l-9 84a14 14 0 0 1-14 12H33a14 14 0 0 1-14-12z" fill="url(#camadas)"/><rect x="4" y="30" width="88" height="16" rx="6" fill="#a78bfa"/><path d="M48 32c-2-26-16-30-28-30 2 16 12 28 28 30zM48 32c2-30 18-34 32-32-2 18-14 30-32 32z" fill="#34d399"/><path d="M48 32c0-14 2-24 4-30" stroke="#059669" stroke-width="3" fill="none"/></g>
-        <!-- troféu -->
-        <g transform="translate(112 18)"><path d="M32 14h84v48c0 30-19 50-42 50S32 92 32 62z" fill="url(#gO)"/><path d="M32 14h84v48c0 30-19 50-42 50S32 92 32 62z" fill="url(#camadas)"/><path d="M32 26H8c0 28 12 42 30 44M116 26h24c0 28-12 42-30 44" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/><rect x="64" y="108" width="20" height="34" fill="#d97706"/><rect x="40" y="138" width="68" height="16" rx="5" fill="#92400e"/><rect x="26" y="152" width="96" height="40" rx="8" fill="#1e1b4b"/><rect x="40" y="164" width="68" height="6" rx="3" fill="#fbbf24"/><rect x="52" y="176" width="44" height="5" rx="2.5" fill="#a78bfa"/><path d="M74 36l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="#fff6c9"/></g>
-        <!-- chaveiro -->
-        <g transform="translate(246 90)"><circle cx="32" cy="16" r="14" fill="none" stroke="#e2e8f0" stroke-width="6"/><path d="M32 30v14" stroke="#cbd5e1" stroke-width="5"/><rect x="2" y="44" width="62" height="62" rx="16" fill="url(#gC)"/><rect x="2" y="44" width="62" height="62" rx="16" fill="url(#camadas)"/><text x="33" y="89" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="34" fill="#fff">V</text></g>
-        <!-- plaquinha com nome -->
-        <g transform="translate(196 176)"><rect x="0" y="0" width="120" height="46" rx="10" fill="url(#gT)"/><rect x="0" y="0" width="120" height="46" rx="10" fill="url(#camadas)"/><rect x="12" y="14" width="62" height="7" rx="3.5" fill="#fff"/><rect x="12" y="27" width="40" height="6" rx="3" fill="rgba(255,255,255,.7)"/><circle cx="96" cy="23" r="9" fill="rgba(255,255,255,.9)"/></g>
-      </svg></div>
-</div>
+<section class="pz-hero2">
+  <span class="eyebrow">Catálogo pronto · feito sob medida</span>
+  <h1>Peças personalizadas em 3D: escolha, personalize e <em>peça na hora</em></h1>
+  <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia. O pedido sai pronto no WhatsApp e confirmamos valor e prazo antes de produzir.</p>
+  <div class="pz-hero2-acoes"><a class="pz-cta" href="#vitrine">Ver produtos</a><a class="pz-cta sec" href="#montar">Criar do zero</a></div>
+</section>
 
 <div class="pz-wrap" id="vitrine">
   <div class="pz-passos"><div><b>1 · Escolha</b>Veja os modelos e toque no que gostou.</div><div><b>2 · Personalize</b>Nome, cor, texto ou logo, do seu jeito.</div><div><b>3 · Peça no WhatsApp</b>O pedido já vai pronto. Confirmamos valor e prazo.</div></div>
@@ -500,13 +522,16 @@
     lista.forEach(function (p) {
       var c = el('div', 'pz-card');
       var f = el('button', 'pz-foto'); f.type = 'button'; f.setAttribute('aria-label', 'Ver ' + p.nome); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.onclick = function () { abrirProduto(p.id); };
-      var sl = el('div', 'pz-selos'); if (p.opcoes.length) sl.appendChild(el('span', 'pz-selo pers', '🎨 Personalizável')); sl.appendChild(el('span', 'pz-selo ' + (p.estoque > 0 ? 'est' : 'enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); f.appendChild(sl);
+      f.appendChild(el('span', 'pz-chip', p.cat));
+      f.appendChild(el('span', 'pz-badge-est' + (p.estoque > 0 ? '' : ' enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda'));
       var fv = el('button', 'pz-fav', isFav(p.id) ? '❤️' : '🤍'); fv.type = 'button'; fv.setAttribute('aria-label', 'Favoritar'); fv.onclick = function (e) { e.stopPropagation(); alternaFav(p.id); }; f.appendChild(fv); c.appendChild(f);
-      var inf = el('div', 'pz-info'); inf.appendChild(el('span', 'pz-col', p.cat));
+      var inf = el('div', 'pz-info');
       var nm = el('button', 'pz-nome', p.nome); nm.type = 'button'; nm.onclick = function () { abrirProduto(p.id); }; inf.appendChild(nm);
+      var cs = coresDe(p), meta = [p.opcoes.length ? 'Personalizável' : 'Modelo pronto']; if (cs.length) meta.push(cs.length + ' cores disponíveis');
+      inf.appendChild(el('div', 'pz-meta', meta.join(' · ')));
+      if (cs.length) { var cb = el('div', 'pz-cores'); cs.slice(0, 8).forEach(function (n) { var i = document.createElement('i'); i.style.background = COR_HEX[n.toLowerCase()] || '#cbd5e1'; i.title = n; cb.appendChild(i); }); inf.appendChild(cb); }
+      var pr = el('div', 'pz-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(el('small', '', 'Valor sob consulta')); inf.appendChild(pr);
       if (p.desc) inf.appendChild(el('div', 'pz-desc', p.desc));
-      var cs = coresDe(p); if (cs.length) { var cb = el('div', 'pz-cores'); cs.slice(0, 8).forEach(function (n) { var i = document.createElement('i'); i.style.background = COR_HEX[n.toLowerCase()] || '#cbd5e1'; i.title = n; cb.appendChild(i); }); inf.appendChild(cb); }
-      var pr = el('div', 'pz-preco'); if (p.preco > 0) { if (p.opcoes.length) pr.appendChild(el('small', '', 'a partir de ')); pr.appendChild(document.createTextNode(brl(p.preco))); } else pr.appendChild(el('small', '', 'Valor sob consulta')); inf.appendChild(pr);
       var bt = el('button', 'pz-btn', p.opcoes.length ? 'Personalizar' : 'Ver produto'); bt.type = 'button'; bt.onclick = function () { abrirProduto(p.id); }; inf.appendChild(bt);
       c.appendChild(inf); g.appendChild(c);
     });
