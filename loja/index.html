@@ -15,7 +15,7 @@
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
   :root { --azul:#f2603a; --azul-esc:#c2410c; --verde:#0f9d6e; --verde-esc:#0a7a55; --coral:#f2603a; --tinta:#2a1d17; --suave:#7a665b; --linha:#f0e2d8; --fundo:#f4f1ec; --cor:#f2603a; --cor-esc:#d94a26; --cor2:#12b3a8; --cor2-esc:#0b857c; --amarelo:#ffc21a; --navy:#10223a; --papel:#ffffff; --verde-wpp:#16a34a; --card:#fff; --raio:18px; }
   * { box-sizing: border-box; }
@@ -289,6 +289,23 @@
   .pz-btn.sec:hover { background:var(--fundo); }
   .pp-info, .pp-foto { border-radius:22px; }
   .pp-info h1 { font-family:'Inter',sans-serif; letter-spacing:-.03em; font-weight:800; }
+  /* Destaque: troféus personalizados (design do story) */
+  .pz-trofeus { --ouro:#C9A227; max-width:1180px; margin:8px auto 34px; padding:0 18px; }
+  .pz-trofeus-box { background:#0C0E10; color:#F4F1EA; border-radius:28px; padding:48px 48px 40px; display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; font-family:'Inter',sans-serif; overflow:hidden; }
+  .pz-trofeus h2 { margin:0; font-family:'Bebas Neue','Inter',sans-serif; font-weight:400; line-height:.9; display:flex; flex-direction:column; }
+  .pz-trofeus h2 .t1 { font-size:clamp(4rem,10vw,7.5rem); color:#F4F1EA; }
+  .pz-trofeus h2 .t2 { font-size:clamp(1.9rem,4.6vw,3.4rem); color:var(--ouro); letter-spacing:1px; }
+  .pz-trofeus p { margin:18px 0 0; font-size:1.1rem; line-height:1.5; color:#D9D4CA; max-width:520px; }
+  .pz-trofeus-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; list-style:none; padding:0; }
+  .pz-trofeus-chips li { border:2px solid var(--ouro); border-radius:999px; padding:8px 18px; font-weight:600; font-size:.95rem; }
+  .pz-trofeus-cta { margin-top:26px; background:var(--ouro); color:#141210; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; gap:10px; max-width:460px; }
+  .pz-trofeus-cta b { font-family:'Bebas Neue','Inter',sans-serif; font-weight:400; font-size:2.3rem; line-height:1; }
+  .pz-trofeus-cta a { display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#141210; font-size:1.3rem; font-weight:800; text-decoration:none; }
+  .pz-trofeus-cta a:hover { text-decoration:underline; }
+  .pz-trofeus-foto { position:relative; display:flex; align-items:center; justify-content:center; min-height:340px; }
+  .pz-trofeus-foto::before { content:""; position:absolute; width:min(100%,380px); aspect-ratio:1; border-radius:50%; background:var(--ouro); }
+  .pz-trofeus-foto img { position:relative; width:min(88%,340px); height:auto; }
+  @media (max-width:800px) { .pz-trofeus-box { grid-template-columns:1fr; padding:32px 22px 28px; gap:12px; text-align:center; } .pz-trofeus p { margin-left:auto; margin-right:auto; } .pz-trofeus-chips { justify-content:center; } .pz-trofeus-cta { margin-left:auto; margin-right:auto; align-items:center; } .pz-trofeus-foto { order:-1; min-height:260px; } .pz-trofeus-foto::before { width:250px; } .pz-trofeus-foto img { width:230px; } }
   @media (max-width:640px) { .pz-hero2 { padding:36px 14px 22px; } .pz-grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .pz-card { border-radius:16px; } .pz-info { padding:11px 11px 12px; } .pz-nome { font-size:.92rem; } .pz-preco { font-size:1.1rem; } .pz-chip { top:8px; left:8px; font-size:.64rem; padding:3px 8px; } .pz-badge-est { left:8px; bottom:8px; font-size:.62rem; } .pz-foto { aspect-ratio:1; } }
 </style>
 </head>
@@ -311,6 +328,21 @@
   <h1>Peças personalizadas em 3D: escolha, personalize e <em>peça na hora</em></h1>
   <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia. O pedido sai pronto no WhatsApp e confirmamos valor e prazo antes de produzir.</p>
   <div class="pz-hero2-acoes"><a class="pz-cta" href="#vitrine">Ver produtos</a><a class="pz-cta sec" href="#montar">Criar do zero</a></div>
+</section>
+
+<section class="pz-trofeus" id="trofeus" aria-labelledby="trofeusTit">
+  <div class="pz-trofeus-box">
+    <div>
+      <h2 id="trofeusTit"><span class="t1">TROFÉUS</span><span class="t2">PERSONALIZADOS EM 3D</span></h2>
+      <p>Com a sua logo, nas suas cores. Para grupos, eventos, campeonatos e empresas.</p>
+      <ul class="pz-trofeus-chips"><li>Sua logo</li><li>Suas cores</li><li>Seu texto</li></ul>
+      <div class="pz-trofeus-cta">
+        <b>FAÇA SEU ORÇAMENTO</b>
+        <a id="zapTrofeus" href="https://wa.me/5547984988380" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"></path></svg>(47) 98498-8380</a>
+      </div>
+    </div>
+    <div class="pz-trofeus-foto"><img src="../media/trofeu-personalizado.png" alt="Troféu personalizado impresso em 3D, multicolorido, com base preta" loading="lazy" width="1320" height="1429"></div>
+  </div>
 </section>
 
 <div class="pz-wrap" id="vitrine">
@@ -646,6 +678,7 @@
       var pid = new URLSearchParams(location.search).get('produto'); if (pid) abrirProduto(pid, true);
     }).catch(function () { $('grade').textContent = ''; $('grade').appendChild(el('div', 'pz-vazio', 'Não consegui carregar os produtos agora. Você ainda pode criar o seu do zero abaixo ou chamar no WhatsApp.')); });
   } catch (e) { pintarGrade(); }
+  $('zapTrofeus').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e quero um orçamento de troféus personalizados.');
   $('lnkZap').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e quero tirar uma dúvida.'); $('lnkZap').target = '_blank';
 })();
 </script>
