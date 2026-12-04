@@ -190,6 +190,8 @@
   .pz-btn.sec { background:#fff; color:var(--tinta); border:1px solid var(--linha); }
   .pz-btn.sec:hover { background:var(--fundo); }
   .pz-btn.zap { background:#25d366; }
+  .pz-btn.ok, .pz-btn.ok:hover { background:var(--verde); }
+  @media (max-width:640px) { .pz-card .pz-btn .lg { display:none; } }
   @media (max-width:640px) { .pz-card { border-radius:14px; } .pz-card:hover { transform:none; } .pz-info { padding:9px 9px 10px; } .pz-nome { font-size:.88rem; } .pz-preco { font-size:1rem; } .pz-btn { padding:8px 4px; font-size:.82rem; border-radius:10px; } .pz-foto { font-size:3rem; } }
   .pz-vazio { grid-column:1/-1; text-align:center; color:var(--suave); padding:40px; }
   /* página do produto */
@@ -576,10 +578,21 @@
       if (cs.length) { var cb = el('div', 'pz-cores'); cs.slice(0, 8).forEach(function (n) { var i = document.createElement('i'); i.style.background = COR_HEX[n.toLowerCase()] || '#cbd5e1'; i.title = n; cb.appendChild(i); }); inf.appendChild(cb); }
       var pr = el('div', 'pz-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(el('small', '', 'Valor sob consulta')); inf.appendChild(pr);
       if (p.desc) inf.appendChild(el('div', 'pz-desc', p.desc));
-      var bt = el('button', 'pz-btn', p.opcoes.length ? 'Personalizar' : 'Ver produto'); bt.type = 'button'; bt.onclick = function () { abrirProduto(p.id); }; inf.appendChild(bt);
+      var bt = el('button', 'pz-btn', p.opcoes.length ? 'Personalizar' : ''); bt.type = 'button'; if (!p.opcoes.length) rotuloAdd(bt);
+      bt.onclick = p.opcoes.length ? function () { abrirProduto(p.id); } : function () { adicionarDireto(p, bt); };
+      inf.appendChild(bt);
       c.appendChild(inf); g.appendChild(c);
     });
   }
+  // Modelo pronto (sem opções): vai direto para o carrinho, somando se já estiver lá
+  function adicionarDireto(p, bt) {
+    var ja = carrinho.filter(function (it) { return it.id === p.id && !Object.keys(it.opcoes || {}).length && !it.obs; })[0];
+    if (ja) ja.qtd = Math.min(999, (ja.qtd || 1) + 1);
+    else carrinho.push({ id: p.id, nome: p.nome, preco: p.preco, foto: srcOk(p.foto) && p.foto.length < 200000 ? p.foto : '', opcoes: {}, obs: '', qtd: 1 });
+    salvar(); pintarContadores(); toast('Adicionado ao carrinho ✓');
+    if (bt) { bt.textContent = '✓ Adicionado'; bt.classList.add('ok'); setTimeout(function () { rotuloAdd(bt); bt.classList.remove('ok'); }, 1400); }
+  }
+  function rotuloAdd(bt) { bt.textContent = '🛒 Adicionar'; bt.appendChild(el('span', 'lg', ' ao carrinho')); bt.setAttribute('aria-label', 'Adicionar ao carrinho'); }
   function alternaFav(id) { var i = favs.indexOf(id); if (i >= 0) favs.splice(i, 1); else { favs.push(id); toast('❤️ Adicionado aos favoritos'); } salvar(); pintarContadores(); if (catAtual === 'Favoritos' && !favs.length) catAtual = 'Todos'; pintarAbas(); if (document.body.classList.contains('pp-aberta')) { var p = produtos.filter(function (z) { return z.id === pagAtual; })[0]; if (p) pintarProduto(p); } else pintarGrade(); }
   // ---------- página do produto
   var pagAtual = null;
