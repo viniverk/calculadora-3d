@@ -64,7 +64,6 @@
   .passo p { margin:0; color:var(--suave); font-size:15px; }
   @media (max-width:760px) { .passos { grid-template-columns:1fr; } }
   /* configurador */
-  #montar { background:#fff; border-top:1px solid var(--linha); border-bottom:1px solid var(--linha); }
   .conf { display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:start; }
   @media (max-width:900px) { .conf { grid-template-columns:1fr; } }
   .bloco { background:var(--fundo); border:1px solid var(--linha); border-radius:var(--raio); padding:18px; margin-bottom:14px; }
@@ -191,6 +190,12 @@
   .pz-btn.sec:hover { background:var(--fundo); }
   .pz-btn.zap { background:#25d366; }
   .pz-btn.ok, .pz-btn.ok:hover { background:var(--verde); }
+  .pz-exemplo .pz-nome { cursor:default; }
+  .pz-exemplo .pz-btn.zap { background:var(--verde-esc); margin-top:auto; }
+  .pz-exemplo .pz-btn.zap:hover { background:#075c40; }
+  .pz-exemplo .pz-info { display:flex; flex-direction:column; flex:1; }
+  .pz-exemplo .pz-desc { margin-bottom:8px; }
+  #exemplos .pz-grade { margin-top:8px; }
   @media (max-width:640px) { .pz-card .pz-btn .lg { display:none; } }
   @media (max-width:640px) { .pz-card { border-radius:14px; } .pz-card:hover { transform:none; } .pz-info { padding:9px 9px 10px; } .pz-nome { font-size:.88rem; } .pz-preco { font-size:1rem; } .pz-btn { padding:8px 4px; font-size:.82rem; border-radius:10px; } .pz-foto { font-size:3rem; } }
   .pz-vazio { grid-column:1/-1; text-align:center; color:var(--suave); padding:40px; }
@@ -327,7 +332,6 @@
   <div class="pz-topo">
     <a class="pz-logo" href="../?site=1"><img src="../icons/icon-192.png" alt="" width="44" height="44"><span>Cliente <em>3D</em></span></a>
     <div class="pz-acoes">
-      <a class="pz-ic" href="#montar">✏️ <span class="lg">Criar do zero</span></a>
       <button class="pz-ic" id="btnFavs" type="button" aria-label="Favoritos">🤍 <b id="nFavs">0</b></button>
       <button class="pz-ic" id="btnCarrinho" type="button" aria-label="Meu pedido">🛒 <span class="lg">Meu pedido</span> <b id="nCarrinho">0</b></button>
     </div>
@@ -344,7 +348,7 @@
   <span class="eyebrow">Catálogo pronto · feito sob medida</span>
   <h1>Peças personalizadas em 3D: escolha, personalize e <em>peça na hora</em></h1>
   <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia. O pedido sai pronto no WhatsApp e confirmamos valor e prazo antes de produzir.</p>
-  <div class="pz-hero2-acoes"><a class="pz-cta" href="#vitrine">Ver produtos</a><a class="pz-cta sec" href="#montar">Criar do zero</a></div>
+  <div class="pz-hero2-acoes"><a class="pz-cta" href="#vitrine">Ver produtos</a><a class="pz-cta sec" href="#exemplos">Modelos personalizados</a></div>
 </section>
 <section class="pz-trofeus" role="tabpanel" id="trofeus" aria-labelledby="abaTrofeus" hidden>
   <div>
@@ -372,62 +376,10 @@
 
 <section id="pagProd" aria-label="Detalhes do produto"></section>
 
-<section id="como">
+<section id="exemplos" aria-labelledby="exemplosTit">
   <div class="wrap">
-    <div class="titulo-sec"><span class="peq">Simples assim</span><h2>Do desenho à sua mão em 3 passos</h2></div>
-    <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Monte o seu</h3><p>Escolha o tipo de peça, a cor, o texto da plaquinha e a quantidade. Você vê a prévia na hora.</p></div>
-      <div class="passo"><div class="num">2</div><h3>Peça o orçamento</h3><p>Um toque e o pedido já vai pronto para o nosso WhatsApp. Se tiver logo ou arte, é só enviar na conversa.</p></div>
-      <div class="passo"><div class="num">3</div><h3>Aprove e receba</h3><p>Confirmamos o valor e o prazo, produzimos a sua peça e combinamos a entrega ou retirada.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="montar">
-  <div class="wrap">
-    <div class="titulo-sec"><span class="peq">Monte o seu</span><h2>Configure seu personalizado</h2><p>Não precisa saber de 3D. Preencha o que souber e a gente ajusta o resto com você.</p></div>
-    <div class="conf">
-      <form id="form" onsubmit="return false" novalidate>
-        <div class="bloco">
-          <h3><span>1</span> Que peça você quer?</h3>
-          <div class="pecas" id="pecas" role="group" aria-label="Tipo de peça"></div>
-        </div>
-        <div class="bloco">
-          <h3><span>2</span> Cor da peça</h3>
-          <div class="cores" id="cores" role="group" aria-label="Cor da peça"></div>
-          <p class="cor-nome" id="corNome"></p>
-        </div>
-        <div class="bloco">
-          <h3><span>3</span> Texto da plaquinha</h3>
-          <label class="campo">Linha principal <span class="contador" id="ct1">0/40</span>
-            <input type="text" id="txt1" maxlength="40" placeholder="Ex.: Campeão Interno 2026" autocomplete="off"></label>
-          <label class="campo">Linha de baixo <small>(opcional: nome, ano, equipe)</small> <span class="contador" id="ct2">0/40</span>
-            <input type="text" id="txt2" maxlength="40" placeholder="Ex.: Equipe Alfa" autocomplete="off"></label>
-          <label class="check"><input type="checkbox" id="logo"> <span>Tenho uma logo ou arte para colocar na peça (envio pelo WhatsApp depois do pedido)</span></label>
-        </div>
-        <div class="bloco">
-          <h3><span>4</span> Quantidade e prazo</h3>
-          <div class="linha2">
-            <label class="campo">Quantas peças?
-              <div class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button><input type="number" id="qtd" min="1" max="9999" value="1" inputmode="numeric"><button type="button" id="mais" aria-label="Aumentar">+</button></div></label>
-            <label class="campo">Precisa para quando? <small>(opcional)</small><input type="date" id="prazo"></label>
-          </div>
-        </div>
-        <div class="bloco">
-          <h3><span>5</span> Seus dados</h3>
-          <label class="campo">Seu nome<input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name"></label>
-          <label class="campo">Observações <small>(opcional)</small><textarea id="obs" placeholder="Altura desejada, ideia de formato, para que evento é..."></textarea></label>
-        </div>
-      </form>
-
-      <aside class="previa" aria-label="Prévia do seu pedido">
-        <div class="tela"><div id="arte"></div></div>
-        <div class="resumo" id="resumo"></div>
-        <button type="button" class="btn btn-verde" id="enviar">💬 Pedir orçamento no WhatsApp</button>
-        <p class="erro" id="erro"></p>
-        <p class="nota">A prévia é ilustrativa. O formato final é combinado com você antes de produzirmos.</p>
-      </aside>
-    </div>
+    <div class="titulo-sec"><span class="peq">Feito sob medida</span><h2 id="exemplosTit">Modelos personalizados de exemplo</h2><p>Veja alguns trabalhos e peça um parecido, com o seu nome, a sua logo e as suas cores. O orçamento é pelo WhatsApp.</p></div>
+    <div class="pz-grade" id="gradeExemplos"></div>
   </div>
 </section>
 
@@ -464,12 +416,12 @@
 <section id="faq">
   <div class="wrap" style="max-width:800px">
     <div class="titulo-sec"><span class="peq">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-    <details class="faq"><summary>Como funciona o pedido?</summary><p>Você monta o personalizado aqui e envia o pedido pelo WhatsApp. Nós conferimos os detalhes, passamos o valor e o prazo, e só começamos a produzir depois da sua aprovação.</p></details>
+    <details class="faq"><summary>Como funciona o pedido?</summary><p>Você escolhe um produto ou um modelo de exemplo e envia o pedido pelo WhatsApp. Nós conferimos os detalhes, passamos o valor e o prazo, e só começamos a produzir depois da sua aprovação.</p></details>
     <details class="faq"><summary>Posso pedir só uma unidade?</summary><p>Pode. Informe a quantidade que precisa, seja uma peça ou um lote para um evento, e fazemos o orçamento para esse número.</p></details>
     <details class="faq"><summary>Como coloco minha logo?</summary><p>Marque a opção “Tenho uma logo ou arte” e, na conversa do WhatsApp, envie a imagem (PNG ou JPG; se tiver, vetor também ajuda). Nós avaliamos como aplicar na peça.</p></details>
-    <details class="faq"><summary>Quais cores existem?</summary><p>As cores da prévia são as mais pedidas. Trabalhamos com vários filamentos, então se precisar de um tom específico, escreva nas observações e confirmamos a disponibilidade.</p></details>
+    <details class="faq"><summary>Quais cores existem?</summary><p>Trabalhamos com vários filamentos, então se precisar de um tom específico, escreva nas observações e confirmamos a disponibilidade.</p></details>
     <details class="faq"><summary>Qual é o prazo?</summary><p>Depende do tamanho, da quantidade e da fila de produção. Se você tem uma data de evento, informe no campo de prazo para avisarmos logo se dá certo.</p></details>
-    <details class="faq"><summary>Vocês criam um formato exclusivo?</summary><p>Criamos sim. Escolha “Outra ideia” e conte o que imagina nas observações. Podemos modelar uma peça única para a sua marca ou ocasião.</p></details>
+    <details class="faq"><summary>Vocês criam um formato exclusivo?</summary><p>Criamos sim. Chame no WhatsApp e conte o que imagina. Podemos modelar uma peça única para a sua marca ou ocasião.</p></details>
     <details class="faq"><summary>O material resiste?</summary><p>As peças são impressas em filamentos resistentes, como PETG, próprios para uso e exposição. Só evite deixar dentro de carro fechado ao sol por muito tempo.</p></details>
   </div>
 </section>
@@ -486,7 +438,7 @@
 </main>
 
 <footer class="pz-rodape">
-  <div class="links"><a href="../?site=1">🏠 Início do site</a><a id="lnkZap" href="#" target="_blank" rel="noopener">💬 WhatsApp</a><a href="https://instagram.com/cliente3d" target="_blank" rel="noopener">📸 @cliente3d</a><a href="#montar">✏️ Criar do zero</a></div>
+  <div class="links"><a href="../?site=1">🏠 Início do site</a><a id="lnkZap" href="#" target="_blank" rel="noopener">💬 WhatsApp</a><a href="https://instagram.com/cliente3d" target="_blank" rel="noopener">📸 @cliente3d</a><a href="#exemplos">💬 Modelos personalizados</a></div>
   <p><b>Cliente 3D</b> · peças personalizadas impressas em 3D · <a href="../?site=1">Conheça o app para quem tem impressora 3D</a></p>
   <p>© <span id="ano"></span> Cliente 3D. Imagens ilustrativas.</p>
 </footer>
@@ -518,14 +470,14 @@
     'Outros': '<svg viewBox="0 0 52 52"><path d="M26 6l18 10v20L26 46 8 36V16z" fill="#f59e0b"/><path d="M26 6l18 10-18 10L8 16z" fill="#fcd34d"/><path d="M26 26v20" stroke="#b45309" stroke-width="2"/></svg>'
   };
   var COR_HEX = { 'preto': '#1f2937', 'branco': '#f8fafc', 'azul': '#2563eb', 'azul claro': '#38bdf8', 'azul marinho': '#1e3a8a', 'vermelho': '#dc2626', 'verde': '#16a34a', 'verde claro': '#86efac', 'amarelo': '#facc15', 'laranja': '#f97316', 'rosa': '#ec4899', 'roxo': '#7c3aed', 'lilás': '#c4b5fd', 'cinza': '#94a3b8', 'marrom': '#92400e', 'bege': '#e7d3b0', 'dourado': '#d4a017', 'dourada': '#d4a017', 'prata': '#cbd5e1', 'prateado': '#cbd5e1', 'bronze': '#b4783c', 'madeira': '#a16a3a', 'transparente': '#e2e8f0', 'vinho': '#7f1d1d', 'turquesa': '#14b8a6' };
-  var produtos = [], catAtual = 'Todos', busca = '', ordem = 'rel', carrinho = [], favs = [], scrollVolta = 0;
+  var exemplos = [], produtos = [], catAtual = 'Todos', busca = '', ordem = 'rel', carrinho = [], favs = [], scrollVolta = 0;
   try { carrinho = JSON.parse(localStorage.getItem(CHAVE) || '[]') || []; } catch (e) { carrinho = []; }
   try { favs = JSON.parse(localStorage.getItem(CHFAV) || '[]') || []; } catch (e) { favs = []; }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); localStorage.setItem(CHFAV, JSON.stringify(favs)); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function brl(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
-  function srcOk(src) { return src && /^(data:image\/|https:\/\/)/.test(src); }
+  function srcOk(src) { return src && /^(data:image\/|https:\/\/|\.\.\/media\/)/.test(src); }
   function img(src, alt, emoji) { var w = document.createDocumentFragment(); if (srcOk(src)) { var i = document.createElement('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; w.appendChild(i); } else w.appendChild(document.createTextNode(emoji || '📦')); return w; }
   function toast(t) { var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { x.classList.remove('on'); }, 1800); }
   function opcoesDe(txt) {
@@ -564,7 +516,7 @@
   function pintarGrade() {
     var g = $('grade'); g.textContent = ''; var lista = filtrados();
     $('contagem').textContent = produtos.length ? lista.length + (lista.length === 1 ? ' produto' : ' produtos') : '';
-    if (!lista.length) { g.appendChild(el('div', 'pz-vazio', produtos.length ? 'Nada por aqui. Tente outra busca, ou crie o seu do zero ou chame no WhatsApp.' : 'Em breve novos produtos por aqui. Enquanto isso, crie o seu do zero abaixo ou chame no WhatsApp!')); return; }
+    if (!lista.length) { g.appendChild(el('div', 'pz-vazio', produtos.length ? 'Nada por aqui. Tente outra busca, veja os modelos personalizados ou chame no WhatsApp.' : 'Em breve novos produtos por aqui. Enquanto isso, veja os modelos personalizados abaixo ou chame no WhatsApp!')); return; }
     lista.forEach(function (p) {
       var c = el('div', 'pz-card');
       var f = el('button', 'pz-foto'); f.type = 'button'; f.setAttribute('aria-label', 'Ver ' + p.nome); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.onclick = function () { abrirProduto(p.id); };
@@ -582,6 +534,23 @@
       bt.onclick = p.opcoes.length ? function () { abrirProduto(p.id); } : function () { adicionarDireto(p, bt); };
       inf.appendChild(bt);
       c.appendChild(inf); g.appendChild(c);
+    });
+  }
+  // Modelos personalizados de exemplo: vitrine, só orçamento no WhatsApp (sem carrinho)
+  function pintarExemplos() {
+    var g = $('gradeExemplos'); g.textContent = '';
+    var lista = exemplos.length ? exemplos : [{ id: '', nome: 'Troféu personalizado', foto: '../media/trofeu-personalizado.png', cat: 'Troféus', desc: 'Com a sua logo, nas suas cores. Para grupos, eventos, campeonatos e empresas.' }];
+    lista.forEach(function (p) {
+      var c = el('div', 'pz-card pz-exemplo');
+      var f = el('div', 'pz-foto'); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.appendChild(el('span', 'pz-chip', p.cat)); f.appendChild(el('span', 'pz-badge-est enc', 'Sob encomenda')); c.appendChild(f);
+      var inf = el('div', 'pz-info');
+      inf.appendChild(el('div', 'pz-nome', p.nome));
+      inf.appendChild(el('div', 'pz-meta', 'Exemplo · feito sob medida'));
+      if (p.desc) inf.appendChild(el('div', 'pz-desc', p.desc));
+      var a = el('a', 'pz-btn zap', '💬 Pedir orçamento');
+      a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vi o modelo de exemplo “' + p.nome + '” na loja da Cliente 3D e quero um orçamento de um personalizado parecido.');
+      a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Pedir orçamento de ' + p.nome + ' no WhatsApp');
+      inf.appendChild(a); c.appendChild(inf); g.appendChild(c);
     });
   }
   // Modelo pronto (sem opções): vai direto para o carrinho, somando se já estiver lá
@@ -696,13 +665,14 @@
   try {
     firebase.initializeApp({ apiKey: "AIzaSyD_lFHCahBrkWONtbGgBdwgFsE7P048DpQ", authDomain: "gestor3d-v2-62ed3.firebaseapp.com", projectId: "gestor3d-v2-62ed3", appId: "1:640949441230:web:1275691efa1b188068769f" });
     firebase.firestore().collection('projetos_3d').where('user_id', '==', UID_LOJA).get().then(function (snap) {
-      snap.forEach(function (d) { var x = d.data(); if (x.visibilidade_portfolio === 'esconder') return; produtos.push({ id: d.id, nome: x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: parseFloat(x.preco_venda_total) || 0, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', estoque: parseInt(x.quantidade_estoque) || 0, opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [] }); });
+      snap.forEach(function (d) { var x = d.data(); if (x.visibilidade_portfolio === 'esconder') return; var item = { id: d.id, nome: x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: parseFloat(x.preco_venda_total) || 0, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', estoque: parseInt(x.quantidade_estoque) || 0, opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [] }; (x.loja_exemplo ? exemplos : produtos).push(item); });
       produtos.sort(function (a, b) { return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.nome.localeCompare(b.nome, 'pt-BR'); });
       favs = favs.filter(function (id) { return produtos.some(function (p) { return p.id === id; }); });
-      pintarContadores(); pintarAbas(); pintarGrade();
+      exemplos.sort(function (a, b) { return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.nome.localeCompare(b.nome, 'pt-BR'); });
+      pintarContadores(); pintarAbas(); pintarGrade(); pintarExemplos();
       var pid = new URLSearchParams(location.search).get('produto'); if (pid) abrirProduto(pid, true);
-    }).catch(function () { $('grade').textContent = ''; $('grade').appendChild(el('div', 'pz-vazio', 'Não consegui carregar os produtos agora. Você ainda pode criar o seu do zero abaixo ou chamar no WhatsApp.')); });
-  } catch (e) { pintarGrade(); }
+    }).catch(function () { pintarExemplos(); $('grade').textContent = ''; $('grade').appendChild(el('div', 'pz-vazio', 'Não consegui carregar os produtos agora. Você ainda pode chamar no WhatsApp e pedir o seu orçamento.')); });
+  } catch (e) { pintarGrade(); pintarExemplos(); }
   (function () {
     var abas = [$('abaCatalogo'), $('abaTrofeus')];
     function ativar(i, foco) { abas.forEach(function (b, j) { var on = i === j; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); if (foco) abas[i].focus(); }
@@ -719,110 +689,10 @@
 
 <script>
 (function () {
-  var WHATS = '5547984988380';
-  var PECAS = [
-    { id: 'trofeu',  nome: 'Troféu' },
-    { id: 'medalha', nome: 'Medalha' },
-    { id: 'placa',   nome: 'Placa de homenagem' },
-    { id: 'chaveiro', nome: 'Chaveiro / brinde' },
-    { id: 'outra',   nome: 'Outra ideia' }
-  ];
-  var CORES = [
-    { n: 'Preto', h: '#1f2937' }, { n: 'Branco', h: '#f1f5f9' }, { n: 'Azul', h: '#2563eb' }, { n: 'Vermelho', h: '#dc2626' },
-    { n: 'Verde', h: '#16a34a' }, { n: 'Amarelo', h: '#facc15' }, { n: 'Laranja', h: '#f97316' }, { n: 'Rosa', h: '#ec4899' },
-    { n: 'Roxo', h: '#7c3aed' }, { n: 'Dourado', h: '#d4a017' }, { n: 'Prata', h: '#9ca3af' }
-  ];
-  var estado = { peca: 'trofeu', cor: 2, qtd: 1 };
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function claro(hex) { var r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16); return (r * 299 + g * 587 + b * 114) / 1000 > 150; }
-  function escurece(hex, f) { var c = [1, 3, 5].map(function (i) { return Math.max(0, Math.round(parseInt(hex.substr(i, 2), 16) * f)); }); return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
-
-  // desenhos (usados nos cartões e na prévia)
-  function desenho(tipo, cor, t1, t2, grande) {
-    var base = cor, esc2 = escurece(cor, .72), tx = claro(base) ? '#0f172a' : '#ffffff', placa = claro(base) ? '#1e293b' : '#f8fafc', txp = claro(base) ? '#ffffff' : '#0f172a';
-    var l1 = grande ? esc(t1 || 'Seu texto aqui') : '', l2 = grande ? esc(t2 || '') : '';
-    var fs1 = Math.max(7, Math.min(13, 150 / Math.max(8, (t1 || 'Seu texto aqui').length)));
-    var fs2 = Math.max(6, Math.min(10, 150 / Math.max(8, (t2 || '').length)));
-    var textoBase = function (cx, y1, y2, larg) {
-      return grande ? '<text x="' + cx + '" y="' + y1 + '" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="' + fs1 + '" fill="' + txp + '">' + l1 + '</text>' + (l2 ? '<text x="' + cx + '" y="' + y2 + '" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="' + fs2 + '" fill="' + txp + '" opacity=".85">' + l2 + '</text>' : '') : '';
-    };
-    var vb = '0 0 200 240', corpo = '';
-    if (tipo === 'trofeu') {
-      corpo = '<path d="M55 24h90v50c0 28-20 48-45 48S55 102 55 74z" fill="' + base + '"/><path d="M55 74c0 28 20 48 45 48V24H55z" fill="' + esc2 + '" opacity=".35"/>' +
-        '<path d="M55 36H28c0 30 14 44 34 46M145 36h27c0 30-14 44-34 46" fill="none" stroke="' + base + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<rect x="90" y="120" width="20" height="36" fill="' + esc2 + '"/><rect x="62" y="154" width="76" height="16" rx="5" fill="' + base + '"/>' +
-        '<rect x="42" y="168" width="116" height="52" rx="8" fill="' + esc2 + '"/><rect x="50" y="176" width="100" height="36" rx="5" fill="' + placa + '"/>' + textoBase(100, 192, 205);
-      if (!grande) corpo = corpo.replace(/<text[\s\S]*$/, '');
-    } else if (tipo === 'medalha') {
-      corpo = '<path d="M72 8l28 70 28-70z" fill="#dc2626"/><path d="M72 8l14 0 14 70z" fill="#b91c1c"/><circle cx="100" cy="140" r="64" fill="' + esc2 + '"/><circle cx="100" cy="140" r="56" fill="' + base + '"/><circle cx="100" cy="140" r="46" fill="none" stroke="' + esc2 + '" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/>' +
-        (grande ? '<text x="100" y="' + (t2 ? 138 : 144) + '" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="' + Math.min(fs1, 12) + '" fill="' + tx + '">' + l1 + '</text>' + (t2 ? '<text x="100" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="' + Math.min(fs2, 9) + '" fill="' + tx + '" opacity=".85">' + l2 + '</text>' : '') : '<text x="100" y="152" text-anchor="middle" font-size="40" fill="' + tx + '">★</text>');
-    } else if (tipo === 'placa') {
-      corpo = '<rect x="14" y="44" width="172" height="136" rx="14" fill="' + esc2 + '"/><rect x="22" y="52" width="156" height="120" rx="9" fill="' + base + '"/><rect x="30" y="60" width="140" height="104" rx="6" fill="none" stroke="' + esc2 + '" stroke-width="2" opacity=".6"/>' +
-        '<circle cx="34" cy="64" r="3" fill="' + esc2 + '"/><circle cx="166" cy="64" r="3" fill="' + esc2 + '"/><circle cx="34" cy="160" r="3" fill="' + esc2 + '"/><circle cx="166" cy="160" r="3" fill="' + esc2 + '"/>' +
-        (grande ? '<text x="100" y="' + (t2 ? 108 : 118) + '" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="' + Math.min(fs1 + 3, 16) + '" fill="' + tx + '">' + l1 + '</text>' + (t2 ? '<text x="100" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="' + fs2 + '" fill="' + tx + '" opacity=".85">' + l2 + '</text>' : '') : '<rect x="56" y="100" width="88" height="8" rx="4" fill="' + tx + '" opacity=".7"/><rect x="72" y="118" width="56" height="6" rx="3" fill="' + tx + '" opacity=".45"/>') + '<rect x="90" y="180" width="20" height="30" fill="' + esc2 + '"/><rect x="64" y="208" width="72" height="12" rx="4" fill="' + esc2 + '"/>';
-    } else if (tipo === 'chaveiro') {
-      corpo = '<circle cx="100" cy="34" r="22" fill="none" stroke="#94a3b8" stroke-width="7"/><rect x="92" y="52" width="16" height="22" rx="4" fill="#94a3b8"/><rect x="40" y="72" width="120" height="104" rx="22" fill="' + esc2 + '"/><rect x="46" y="78" width="108" height="92" rx="18" fill="' + base + '"/><circle cx="100" cy="86" r="5" fill="' + esc2 + '"/>' +
-        (grande ? '<text x="100" y="' + (t2 ? 124 : 132) + '" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="' + Math.min(fs1, 12) + '" fill="' + tx + '">' + l1 + '</text>' + (t2 ? '<text x="100" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="' + Math.min(fs2, 9) + '" fill="' + tx + '" opacity=".85">' + l2 + '</text>' : '') : '<rect x="62" y="116" width="76" height="8" rx="4" fill="' + tx + '" opacity=".7"/>');
-    } else {
-      corpo = '<path d="M100 22l22 44 48 7-35 34 8 48-43-23-43 23 8-48-35-34 48-7z" fill="' + base + '"/><path d="M100 22l22 44 48 7-35 34 8 48-43-23z" fill="' + esc2 + '" opacity=".25"/>' +
-        '<text x="100" y="212" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="' + (grande ? 14 : 12) + '" fill="#475569">' + (grande ? esc(t1 || 'Sua ideia aqui') : '') + '</text>';
-    }
-    return '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia da peça">' + corpo + '</svg>';
-  }
-
-  function montarPecas() {
-    $('pecas').innerHTML = PECAS.map(function (p) {
-      return '<button type="button" class="peca" data-id="' + p.id + '" aria-pressed="' + (estado.peca === p.id) + '">' + desenho(p.id, '#64748b', '', '', false) + p.nome + '</button>';
-    }).join('');
-  }
-  function montarCores() {
-    $('cores').innerHTML = CORES.map(function (c, i) {
-      return '<button type="button" class="cor" data-i="' + i + '" style="background:' + c.h + '" title="' + c.n + '" aria-label="' + c.n + '" aria-pressed="' + (estado.cor === i) + '"></button>';
-    }).join('');
-    $('corNome').textContent = 'Cor escolhida: ' + CORES[estado.cor].n;
-  }
-  function nomePeca() { return PECAS.filter(function (p) { return p.id === estado.peca; })[0].nome; }
-  function atualizar() {
-    var t1 = $('txt1').value.trim(), t2 = $('txt2').value.trim(), q = Math.max(1, parseInt($('qtd').value, 10) || 1);
-    $('ct1').textContent = $('txt1').value.length + '/40'; $('ct2').textContent = $('txt2').value.length + '/40';
-    $('arte').innerHTML = desenho(estado.peca, CORES[estado.cor].h, t1, t2, true);
-    var linhas = [['Peça', nomePeca()], ['Cor', CORES[estado.cor].n], ['Texto', t1 ? (t2 ? t1 + ' / ' + t2 : t1) : '—'], ['Quantidade', q + (q === 1 ? ' peça' : ' peças')]];
-    if ($('logo').checked) linhas.push(['Logo/arte', 'Sim, envio no WhatsApp']);
-    if ($('prazo').value) linhas.push(['Prazo', dataBr($('prazo').value)]);
-    $('resumo').innerHTML = linhas.map(function (l) { return '<div><span>' + l[0] + '</span><span>' + esc(l[1]) + '</span></div>'; }).join('');
-  }
-  function dataBr(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
-
-  function mensagem() {
-    var t1 = $('txt1').value.trim(), t2 = $('txt2').value.trim(), nome = $('nome').value.trim(), obs = $('obs').value.trim(), q = Math.max(1, parseInt($('qtd').value, 10) || 1);
-    var m = ['Olá! Quero um orçamento de personalizado pelo site (cliente3d.com.br/personalizados):', '',
-      '• Peça: ' + nomePeca(), '• Cor: ' + CORES[estado.cor].n, '• Quantidade: ' + q];
-    if (t1) m.push('• Texto da placa: "' + t1 + '"' + (t2 ? ' / "' + t2 + '"' : ''));
-    if ($('prazo').value) m.push('• Preciso para: ' + dataBr($('prazo').value));
-    m.push('• Tenho logo/arte para enviar: ' + ($('logo').checked ? 'sim' : 'não'));
-    if (obs) m.push('• Observações: ' + obs);
-    if (nome) m.push('', 'Meu nome: ' + nome);
-    return m.join('\n');
-  }
-  function enviar() {
-    var erro = $('erro');
-    if (!$('nome').value.trim()) { erro.textContent = 'Informe seu nome para continuarmos.'; erro.style.display = 'block'; $('nome').focus(); return; }
-    erro.style.display = 'none';
-    window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagem()), '_blank', 'noopener');
-  }
-
-  $('pecas').addEventListener('click', function (e) { var b = e.target.closest('.peca'); if (!b) return; estado.peca = b.dataset.id; montarPecas(); atualizar(); });
-  $('cores').addEventListener('click', function (e) { var b = e.target.closest('.cor'); if (!b) return; estado.cor = +b.dataset.i; montarCores(); atualizar(); });
-  ['txt1', 'txt2', 'qtd', 'prazo', 'logo', 'nome', 'obs'].forEach(function (id) { $(id).addEventListener('input', atualizar); $(id).addEventListener('change', atualizar); });
-  $('menos').addEventListener('click', function () { $('qtd').value = Math.max(1, (parseInt($('qtd').value, 10) || 1) - 1); atualizar(); });
-  $('mais').addEventListener('click', function () { $('qtd').value = Math.min(9999, (parseInt($('qtd').value, 10) || 0) + 1); atualizar(); });
-  $('enviar').addEventListener('click', enviar);
-  var oi = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pelo site cliente3d.com.br/personalizados e tenho uma dúvida.');
+  var WHATS = '5547984988380', $ = function (id) { return document.getElementById(id); };
+  var oi = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e tenho uma dúvida.');
   $('zapFinal').href = oi; $('zapFlut').href = oi; $('zapFinal').target = '_blank'; $('zapFlut').target = '_blank'; $('zapFinal').rel = 'noopener'; $('zapFlut').rel = 'noopener';
   $('ano').textContent = new Date().getFullYear();
-  var hoje = new Date(); hoje.setDate(hoje.getDate() + 1); $('prazo').min = hoje.toISOString().slice(0, 10);
-  montarPecas(); montarCores(); atualizar();
 })();
 </script>
 </body>
