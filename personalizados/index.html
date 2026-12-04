@@ -156,6 +156,14 @@
   .pqtd { display:flex; align-items:center; gap:10px; }
   .pqtd button { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--linha); background:#fff; font-size:20px; cursor:pointer; }
   .pqtd input { width:70px; text-align:center; }
+  .sw { display:flex; flex-wrap:wrap; gap:8px; }
+  .sw button { display:flex; align-items:center; gap:7px; border:1.5px solid var(--linha); background:#fff; border-radius:999px; padding:6px 12px 6px 7px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; color:var(--tinta); }
+  .sw button i { width:20px; height:20px; border-radius:50%; border:1px solid rgba(15,23,42,.25); display:block; }
+  .sw button[aria-pressed="true"] { border-color:var(--azul); box-shadow:0 0 0 2px rgba(29,78,216,.25); }
+  .chk { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:14px; background:#f1f5f9; border-radius:12px; padding:10px 12px; cursor:pointer; }
+  .chk input { width:auto; margin-top:3px; }
+  .tot-prod { display:flex; justify-content:space-between; align-items:baseline; margin-top:16px; font-weight:700; }
+  .tot-prod b { font-size:22px; }
   .carrinho-flut { position:fixed; left:16px; bottom:16px; z-index:30; background:var(--azul-esc); color:#fff; border:0; border-radius:999px; padding:13px 18px; font:inherit; font-weight:700; cursor:pointer; box-shadow:0 10px 24px -8px rgba(11,59,143,.7); display:none; }
   .carrinho-flut.tem { display:inline-flex; gap:8px; align-items:center; }
   .item-car { display:flex; gap:10px; border-bottom:1px solid var(--linha); padding:10px 0; }
@@ -350,6 +358,7 @@
   var WHATS = '5547984988380', UID_LOJA = 'M6ftG5GlyYQXnbaD3DYQtvjEo2N2', CHAVE = 'c3d_pedido_v1';
   var CATS = ['Troféus', 'Brindes', 'Chaveiros', 'Acessórios para casa', 'Projetos', 'Decoração'];
   var ICONES = { 'Troféus': '🏆', 'Brindes': '🎁', 'Chaveiros': '🔑', 'Acessórios para casa': '🏠', 'Projetos': '🧩', 'Decoração': '✨' };
+  var COR_HEX = { 'preto': '#1f2937', 'branco': '#f8fafc', 'azul': '#2563eb', 'azul claro': '#38bdf8', 'azul marinho': '#1e3a8a', 'vermelho': '#dc2626', 'verde': '#16a34a', 'verde claro': '#86efac', 'amarelo': '#facc15', 'laranja': '#f97316', 'rosa': '#ec4899', 'roxo': '#7c3aed', 'lilás': '#c4b5fd', 'cinza': '#94a3b8', 'marrom': '#92400e', 'bege': '#e7d3b0', 'dourado': '#d4a017', 'dourada': '#d4a017', 'prata': '#cbd5e1', 'prateado': '#cbd5e1', 'bronze': '#b4783c', 'madeira': '#a16a3a', 'transparente': '#e2e8f0', 'vinho': '#7f1d1d', 'turquesa': '#14b8a6' };
   var produtos = [], catAtual = 'Todos', carrinho = [];
   try { carrinho = JSON.parse(localStorage.getItem(CHAVE) || '[]') || []; } catch (e) { carrinho = []; }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); } catch (e) {} }
@@ -401,21 +410,31 @@
     var campos = [];
     p.opcoes.forEach(function (o, i) {
       var l = el('label', '', o.nome); l.setAttribute('for', 'op' + i); j.appendChild(l);
+      if (o.lista && /cor/i.test(o.nome)) {
+        var sw = el('div', 'sw'), hid = { value: o.lista[0], tagName: 'HIDDEN' }; sw.id = 'op' + i; sw.setAttribute('role', 'group');
+        o.lista.forEach(function (v, k) { var b = el('button'); b.type = 'button'; var sp = document.createElement('i'); sp.style.background = COR_HEX[v.toLowerCase()] || '#cbd5e1'; b.appendChild(sp); b.appendChild(document.createTextNode(v)); b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false'); b.onclick = function () { hid.value = v; sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }; sw.appendChild(b); });
+        j.appendChild(sw); campos.push({ nome: o.nome, c: hid }); return;
+      }
       var c; if (o.lista) { c = document.createElement('select'); o.lista.forEach(function (v) { var op = document.createElement('option'); op.textContent = v; c.appendChild(op); }); } else { c = document.createElement('input'); c.type = 'text'; c.maxLength = 80; c.placeholder = 'Digite aqui'; }
       c.id = 'op' + i; j.appendChild(c); campos.push({ nome: o.nome, c: c });
     });
     var lo = el('label', '', 'Observações (opcional)'); lo.setAttribute('for', 'opObs'); j.appendChild(lo);
     var obs = document.createElement('textarea'); obs.id = 'opObs'; obs.rows = 2; obs.maxLength = 300; obs.placeholder = 'Ex: prazo, logo para enviar, detalhes da arte…'; j.appendChild(obs);
+    var lg = el('label', 'chk'), lgc = document.createElement('input'); lgc.type = 'checkbox'; lg.appendChild(lgc); lg.appendChild(el('span', '', 'Tenho logo ou arte para enviar. Eu mando pela conversa do WhatsApp.')); j.appendChild(lg);
     j.appendChild(el('label', '', 'Quantidade'));
     var q = el('div', 'pqtd'), m = el('button', '', '−'), n = document.createElement('input'), mais = el('button', '', '+');
     m.type = mais.type = 'button'; n.type = 'number'; n.min = 1; n.max = 999; n.value = 1; n.setAttribute('aria-label', 'Quantidade');
     m.onclick = function () { n.value = Math.max(1, (parseInt(n.value) || 1) - 1); }; mais.onclick = function () { n.value = Math.min(999, (parseInt(n.value) || 1) + 1); };
     q.appendChild(m); q.appendChild(n); q.appendChild(mais); j.appendChild(q);
+    var tp = el('div', 'tot-prod'), tv = document.createElement('b'); tp.appendChild(el('span', '', 'Total')); tp.appendChild(tv); j.appendChild(tp);
+    function atualizaTot() { var qq = Math.max(1, parseInt(n.value) || 1); tv.textContent = p.preco > 0 ? brl(p.preco * qq) : 'Sob consulta'; }
+    ['click', 'input', 'change'].forEach(function (ev) { q.addEventListener(ev, atualizaTot); }); atualizaTot();
     var add = el('button', 'btn btn-verde', '🛒 Adicionar ao pedido'); add.type = 'button'; add.style.cssText = 'width:100%;margin-top:18px';
     add.onclick = function () {
       var vals = {}, falta = null;
       campos.forEach(function (k) { var v = k.c.value.trim(); if (!v && !falta && k.c.tagName === 'INPUT') falta = k.nome; vals[k.nome] = v; });
       if (falta && !confirm('Você não preencheu “' + falta + '”. Adicionar mesmo assim?')) return;
+      if (lgc.checked) vals['Logo/arte'] = 'vou enviar pelo WhatsApp';
       carrinho.push({ id: p.id, nome: p.nome, preco: p.preco, foto: p.foto && p.foto.length < 200000 ? p.foto : '', opcoes: vals, obs: obs.value.trim(), qtd: Math.max(1, parseInt(n.value) || 1) });
       salvar(); pintarFlut(); fechar($('ovProd')); abrirCarrinho();
     };
