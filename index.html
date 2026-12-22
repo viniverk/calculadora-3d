@@ -712,6 +712,11 @@
                 <button onclick="mudarAba('marca')" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition hover:bg-surface2 text-inkmute item-menu-btn" data-aba="marca"><span class="text-lg">🎨</span><span class="whitespace-nowrap label-texto font-medium">Minha marca</span></button>
                 </div></div>
 
+                <a id="lnkPainelLoja" href="loja/admin.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition hover:bg-violet-500/10 text-ink border border-violet-200 font-medium hidden mt-3">
+                    <span class="text-lg">🛍️</span>
+                    <span class="whitespace-nowrap label-texto">Painel da loja</span>
+                </a>
+
                 <button id="abaPrecBtn" onclick="mudarAba('precificacao')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition hover:bg-gold2/10 text-gold2 border border-gold2/20 font-medium hidden item-menu-btn mt-3" data-aba="precificacao">
                     <span class="text-lg">📐</span>
                     <span class="whitespace-nowrap label-texto">Precificação (admin)</span>
@@ -975,7 +980,7 @@
                     <label class="flex items-start gap-2 cursor-pointer select-none"><input type="checkbox" id="projPersAtivo" class="mt-1 h-4 w-4 accent-violet-600"><span class="text-sm text-ink"><span class="font-medium">🎨 O cliente pode personalizar este produto</span><span class="block text-[11px] text-inkmute">Mostra os campos abaixo na loja (nome, cor, texto…). Sem marcar, o cliente só adiciona ao pedido.</span></span></label>
                     <label class="flex items-start gap-2 cursor-pointer select-none"><input type="checkbox" id="projPersExemplo" class="mt-1 h-4 w-4 accent-violet-600"><span class="text-sm text-ink"><span class="font-medium">💬 Mostrar como modelo de exemplo (só orçamento)</span><span class="block text-[11px] text-inkmute">Sai da lista de produtos e aparece em “Modelos personalizados de exemplo”, com botão para pedir orçamento no WhatsApp (sem carrinho).</span></span></label>
                     <div id="persCampos" class="hidden"><label class="block text-xs font-medium mb-1 text-inkmute">O que o cliente pode personalizar (uma opção por linha)</label><textarea id="projPersOpcoes" rows="4" class="w-full bg-surface p-2 rounded border border-line text-sm text-ink" placeholder="Nome na plaquinha&#10;Cor: Azul, Vermelho, Preto, Branco&#10;Tamanho: Pequeno, Médio, Grande"></textarea><p class="text-[11px] text-inkmute mt-1">Linha só com o nome = campo de texto. Linha com “Nome: opção, opção” = lista para escolher (opções de “Cor” viram bolinhas coloridas).</p></div>
-                    <p class="text-[11px] text-inkmute">Todo projeto aparece na loja, a não ser que você marque “Não mostrar no Portfólio e na Revenda”. Foto e preço de venda vêm deste projeto.</p>
+                    <p class="text-[11px] text-inkmute">O que vai para o site você escolhe no <a href="loja/admin.html" class="underline font-medium">Painel da loja</a>. Foto e preço de venda vêm deste projeto.</p>
                 </div>
 <div>
                     <label class="block text-sm font-medium mb-1">Link de Download do Arquivo (.3mf)</label>
@@ -1994,7 +1999,7 @@
         const projOcultarPortfolio = document.getElementById('projOcultarPortfolio');
         const persQ = (id) => document.getElementById(id);
         persQ('projPersAtivo').addEventListener('change', () => persQ('persCampos').classList.toggle('hidden', !persQ('projPersAtivo').checked));
-        function persLer(proj) { const a = !!(proj && proj.loja_pers); persQ('projPersAtivo').checked = a; persQ('persCampos').classList.toggle('hidden', !a); persQ('projPersCat').value = (proj && proj.pers_categoria) || 'Troféus'; persQ('projPersDesc').value = (proj && proj.pers_descricao) || ''; persQ('projPersOpcoes').value = (proj && proj.pers_opcoes) || ''; persQ('projPersExemplo').checked = !!(proj && proj.loja_exemplo); }
+        function persLer(proj) { const a = !!(proj && proj.loja_pers); persQ('projPersAtivo').checked = a; persQ('persCampos').classList.toggle('hidden', !a); persQ('projPersCat').value = (proj && proj.pers_categoria) || 'Outros'; persQ('projPersDesc').value = (proj && proj.pers_descricao) || ''; persQ('projPersOpcoes').value = (proj && proj.pers_opcoes) || ''; persQ('projPersExemplo').checked = !!(proj && proj.loja_exemplo); }
         const projQuantidadeEstoque = document.getElementById('projQuantidadeEstoque');
         const projCanalVenda = document.getElementById('projCanalVenda');
 
@@ -2730,9 +2735,9 @@
             }
 
             if (perfil && perfil.role === 'admin') {
-                abaAdminBtn.classList.remove('hidden'); abaPrecBtn.classList.remove('hidden'); document.getElementById('persBox').classList.remove('hidden'); document.getElementById('btnShopee').classList.remove('hidden');
+                abaAdminBtn.classList.remove('hidden'); abaPrecBtn.classList.remove('hidden'); document.getElementById('lnkPainelLoja').classList.remove('hidden'); document.getElementById('persBox').classList.remove('hidden'); document.getElementById('btnShopee').classList.remove('hidden');
             } else {
-                abaAdminBtn.classList.add('hidden'); abaPrecBtn.classList.add('hidden'); document.getElementById('persBox').classList.add('hidden'); document.getElementById('btnShopee').classList.add('hidden');
+                abaAdminBtn.classList.add('hidden'); abaPrecBtn.classList.add('hidden'); document.getElementById('lnkPainelLoja').classList.add('hidden'); document.getElementById('persBox').classList.add('hidden'); document.getElementById('btnShopee').classList.add('hidden');
             }
             return true;
         }
@@ -5566,7 +5571,7 @@
             const proj = projetosCacheLocal.find(p => p.id === id); if (!proj) return;
             if (proj.kit) {
                 if (!confirm(`Duplicar o kit "${proj.nome_projeto}"?`)) return;
-                try { const { id: _i, quantidade_estoque: _q, ...resto } = proj; await colecao('projetos_3d').add({ ...resto, nome_projeto: proj.nome_projeto + ' (cópia)', quantidade_estoque: 0, user_id: usuarioAtual.uid, created_at: new Date().toISOString() }); } catch (e) { alert(e.message); return; }
+                try { const { id: _i, quantidade_estoque: _q, loja_ativa: _la, loja_exemplo: _le, loja_destaque: _ld, loja_ordem: _lo, loja_nome: _ln, loja_preco: _lp, ...resto } = proj; await colecao('projetos_3d').add({ ...resto, nome_projeto: proj.nome_projeto + ' (cópia)', quantidade_estoque: 0, user_id: usuarioAtual.uid, created_at: new Date().toISOString() }); } catch (e) { alert(e.message); return; }
                 carregarProjetos3d(); return;
             }
             if (!confirm(`Duplicar "${proj.nome_projeto}" para uma nova impressão? O estoque só será descontado quando a cópia for marcada como Projeto Finalizado.`)) return;

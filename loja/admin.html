@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da loja | Cliente 3D</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --papel:#f5f0e8; --card:#fffdf9; --tinta:#1c2733; --suave:#6b7480; --linha:#e3dccf; --laranja:#f2603a; --petroleo:#12333f; --verde:#15803d; --ouro:#e0a526; --verm:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--papel); color:var(--tinta); line-height:1.45; }
+  h1,h2,h3 { font-family:'Space Grotesk','Inter',sans-serif; margin:0; letter-spacing:-.02em; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  [hidden] { display:none !important; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  header { position:sticky; top:0; z-index:20; background:var(--petroleo); color:#fff; }
+  header .wrap { display:flex; align-items:center; gap:10px; min-height:60px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+  header h1 { font-size:1.15rem; margin-right:auto; }
+  header a, header button { color:#fff; background:rgba(255,255,255,.12); border:0; border-radius:999px; padding:8px 14px; font-size:.85rem; font-weight:600; text-decoration:none; }
+  .btn { border:1px solid var(--linha); background:#fff; border-radius:11px; padding:10px 16px; font-weight:700; font-size:.88rem; }
+  .btn.pri { background:var(--tinta); border-color:var(--tinta); color:#fff; }
+  .btn.ok { background:var(--verde); border-color:var(--verde); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  input[type=text], input[type=email], input[type=password], input[type=number], input[type=search], select, textarea { width:100%; border:1px solid var(--linha); border-radius:11px; background:#fff; padding:10px 12px; }
+  :focus-visible { outline:2px solid var(--laranja); outline-offset:1px; }
+  .caixa { max-width:380px; margin:12vh auto; background:var(--card); border:1px solid var(--linha); border-radius:20px; padding:26px; display:grid; gap:12px; }
+  .caixa p { margin:0; color:var(--suave); font-size:.92rem; }
+  .erro { color:var(--verm) !important; }
+  .nums { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:18px 0 14px; }
+  .num { background:var(--card); border:1px solid var(--linha); border-radius:16px; padding:12px 14px; text-align:left; }
+  .num b { display:block; font-family:'Space Grotesk',sans-serif; font-size:1.7rem; line-height:1.1; }
+  .num span { font-size:.8rem; color:var(--suave); font-weight:600; }
+  .num.on { border-color:var(--tinta); box-shadow:inset 0 0 0 1px var(--tinta); }
+  .barra { display:grid; grid-template-columns:1fr 220px auto; gap:10px; align-items:center; }
+  .lote { position:sticky; top:68px; z-index:10; margin-top:12px; background:var(--tinta); color:#fff; border-radius:14px; padding:10px 12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .lote b { margin-right:auto; }
+  .lote select { width:auto; color:var(--tinta); padding:8px 10px; }
+  .lote .btn { padding:8px 12px; }
+  .lista { display:grid; gap:10px; margin:14px 0 60px; }
+  .item { display:grid; grid-template-columns:auto 72px minmax(0,1fr) 190px 290px auto; gap:14px; align-items:center; background:var(--card); border:1px solid var(--linha); border-radius:16px; padding:10px 14px; }
+  .item.no { border-left:5px solid var(--verde); }
+  .item.ex { border-left:5px solid var(--ouro); }
+  .item > input { width:19px; height:19px; accent-color:var(--laranja); }
+  .foto { width:72px; height:72px; border-radius:12px; background:#ecdfcf; overflow:hidden; display:grid; place-items:center; font-size:.68rem; color:var(--suave); text-align:center; }
+  .foto img { width:100%; height:100%; object-fit:cover; }
+  .nome { font-weight:700; overflow-wrap:anywhere; }
+  .sub { font-size:.8rem; color:var(--suave); }
+  .onde { display:grid; grid-template-columns:repeat(3,1fr); background:#eee7da; border-radius:11px; padding:3px; gap:3px; }
+  .onde button { border:0; background:none; border-radius:9px; padding:8px 4px; font-size:.79rem; font-weight:700; color:var(--suave); }
+  .onde button.on { background:#fff; color:var(--tinta); box-shadow:0 1px 3px rgba(0,0,0,.14); }
+  .onde button.on[data-v=produto] { background:var(--verde); color:#fff; }
+  .onde button.on[data-v=exemplo] { background:var(--ouro); color:#241a00; }
+  .acoes { display:flex; gap:6px; }
+  .estrela { width:40px; padding:0; font-size:1.1rem; color:var(--suave); }
+  .estrela.on { color:var(--ouro); border-color:var(--ouro); }
+  .vazio { text-align:center; color:var(--suave); padding:50px 16px; background:var(--card); border:1px dashed var(--linha); border-radius:18px; }
+  .veu { position:fixed; inset:0; background:rgba(16,27,37,.5); z-index:40; }
+  .gaveta { position:fixed; top:0; right:0; height:100%; width:min(460px,100%); background:var(--card); z-index:50; display:flex; flex-direction:column; }
+  .gaveta .topo, .gaveta .pe { display:flex; gap:10px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--linha); }
+  .gaveta .topo h2 { font-size:1.1rem; margin-right:auto; }
+  .gaveta .pe { border:0; border-top:1px solid var(--linha); justify-content:flex-end; }
+  .campos { flex:1; overflow:auto; padding:16px 18px; display:grid; gap:14px; align-content:start; }
+  .campos label { display:grid; gap:5px; font-size:.82rem; font-weight:700; }
+  .campos label small { font-weight:500; color:var(--suave); }
+  .campos label.linha { display:flex; gap:10px; align-items:center; font-size:.92rem; }
+  .campos label.linha input { width:19px; height:19px; accent-color:var(--laranja); }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--tinta); color:#fff; padding:10px 18px; border-radius:999px; font-size:.88rem; font-weight:600; z-index:70; max-width:92vw; }
+  .toast.ruim { background:var(--verm); }
+  @media (max-width:980px) {
+    .nums { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .barra { grid-template-columns:1fr; }
+    .item { grid-template-columns:auto 64px minmax(0,1fr); gap:10px; }
+    .item .cat, .item .onde, .item .acoes { grid-column:1 / -1; }
+    .foto { width:64px; height:64px; }
+    .lote { position:static; }
+  }
+</style>
+</head>
+<body>
+
+<div id="entrada" class="wrap">
+  <div class="caixa">
+    <h2>Painel da loja</h2>
+    <p id="msgEntrada">Verificando seu acesso…</p>
+    <div id="formEntrada" hidden style="display:grid;gap:10px">
+      <button class="btn pri" id="btnGoogle" type="button">Entrar com Google</button>
+      <p style="text-align:center">ou com e-mail e senha</p>
+      <form id="formSenha" style="display:grid;gap:10px">
+        <input type="email" id="email" placeholder="E-mail" autocomplete="username" required>
+        <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+    <button class="btn" id="btnTrocar" type="button" hidden>Sair desta conta</button>
+  </div>
+</div>
+
+<div id="painel" hidden>
+  <header><div class="wrap"><h1>🛍️ Painel da loja</h1><a href="./" target="_blank" rel="noopener">Ver loja ↗</a><a href="../">Voltar ao app</a><button id="btnSair" type="button">Sair</button></div></header>
+  <div class="wrap">
+    <div class="nums" id="nums"></div>
+    <div class="barra">
+      <input type="search" id="busca" placeholder="Buscar pelo nome…" aria-label="Buscar">
+      <select id="filtroCat" aria-label="Categoria"></select>
+      <button class="btn" id="btnTodos" type="button">Selecionar todos da lista</button>
+    </div>
+    <div class="lote" id="lote" hidden>
+      <b id="nSel"></b>
+      <button class="btn ok" type="button" data-lote="produto">Colocar à venda</button>
+      <button class="btn" type="button" data-lote="exemplo">Usar como exemplo</button>
+      <button class="btn" type="button" data-lote="fora">Tirar do site</button>
+      <select id="loteCat" aria-label="Mudar categoria dos selecionados"></select>
+      <button class="btn" type="button" id="btnLimpar">Limpar seleção</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </div>
+</div>
+
+<div class="veu" id="veu" hidden></div>
+<aside class="gaveta" id="gaveta" hidden aria-label="Editar produto na loja">
+  <div class="topo"><h2>Editar na loja</h2><button class="btn" type="button" id="btnFechar" aria-label="Fechar">✕</button></div>
+  <form id="formProd" style="display:contents">
+    <div class="campos">
+      <div class="sub" id="edOrigem"></div>
+      <label>Onde aparece<select id="edOnde"><option value="fora">Fora do site</option><option value="produto">Produto à venda</option><option value="exemplo">Modelo de exemplo (“trabalhos que já fizemos”)</option></select></label>
+      <label>Nome na loja <small>Vazio = usa o nome do projeto</small><input type="text" id="edNome" maxlength="90"></label>
+      <label>Preço na loja (R$) <small>Vazio = usa o preço de venda do projeto</small><input type="number" id="edPreco" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Categoria<select id="edCat"></select></label>
+      <label>Descrição para o cliente<textarea id="edDesc" rows="4" maxlength="600"></textarea></label>
+      <label class="linha"><input type="checkbox" id="edPers"> O cliente pode personalizar</label>
+      <label id="edOpcoesBox" hidden>O que ele pode personalizar <small>Uma opção por linha. “Cor: Azul, Preto” vira uma lista para escolher.</small><textarea id="edOpcoes" rows="4" placeholder="Nome&#10;Cor: Azul, Preto, Branco"></textarea></label>
+      <label class="linha"><input type="checkbox" id="edDestaque"> Mostrar em destaque</label>
+      <label>Posição <small>1 aparece primeiro. Vazio = ordem alfabética.</small><input type="number" id="edOrdem" min="1" step="1" inputmode="numeric"></label>
+    </div>
+    <div class="pe"><button class="btn" type="button" id="btnCancelar">Cancelar</button><button class="btn pri" type="submit" id="btnSalvar">Salvar</button></div>
+  </form>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  var UID_LOJA = 'M6ftG5GlyYQXnbaD3DYQtvjEo2N2';
+  var CATS = ['Troféus', 'Brindes', 'Chaveiros', 'Acessórios para casa', 'Projetos', 'Decoração', 'Outros'];
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function brl(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
+  function toast(t, ruim) { var x = $('toast'); x.textContent = t; x.className = 'toast' + (ruim ? ' ruim' : ''); x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, ruim ? 6000 : 2000); }
+
+  if (!window.firebase) { $('msgEntrada').textContent = 'Não consegui carregar o Firebase. Confira a internet e recarregue a página.'; return; }
+  firebase.initializeApp({ apiKey: "AIzaSyD_lFHCahBrkWONtbGgBdwgFsE7P048DpQ", authDomain: "gestor3d-v2-62ed3.firebaseapp.com", projectId: "gestor3d-v2-62ed3", appId: "1:640949441230:web:1275691efa1b188068769f" });
+  var auth = firebase.auth(), db = firebase.firestore();
+
+  var itens = [], filtro = 'todos', busca = '', cat = '', sel = {}, editando = null;
+
+  function onde(x) { return x.loja_exemplo ? 'exemplo' : (x.loja_ativa ? 'produto' : 'fora'); }
+  function camposOnde(v) { return { loja_ativa: v === 'produto', loja_exemplo: v === 'exemplo' }; }
+  function nomeDe(x) { return x.loja_nome || x.nome_projeto || 'Sem nome'; }
+  function precoDe(x) { var p = parseFloat(x.loja_preco); return p > 0 ? p : (parseFloat(x.preco_venda_total) || 0); }
+  function catDe(x) { return CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros'; }
+  function temFoto(x) { return /^(data:image\/|https:\/\/)/.test(x.imagem_base64 || ''); }
+
+  var FILTROS = [
+    ['todos', 'Todos os projetos', function () { return true; }],
+    ['produto', 'À venda', function (x) { return onde(x) === 'produto'; }],
+    ['exemplo', 'Exemplos', function (x) { return onde(x) === 'exemplo'; }],
+    ['fora', 'Fora do site', function (x) { return onde(x) === 'fora'; }],
+    ['semfoto', 'Sem foto', function (x) { return !temFoto(x); }]
+  ];
+  function visiveis() {
+    var f = FILTROS.filter(function (z) { return z[0] === filtro; })[0][2], t = busca.trim().toLowerCase();
+    return itens.filter(function (i) {
+      var x = i.d;
+      return f(x) && (!cat || catDe(x) === cat) && (!t || (nomeDe(x) + ' ' + (x.nome_projeto || '')).toLowerCase().indexOf(t) >= 0);
+    });
+  }
+  function pintar() {
+    var nums = $('nums'); nums.textContent = '';
+    FILTROS.forEach(function (f) {
+      var b = el('button', 'num' + (filtro === f[0] ? ' on' : '')); b.type = 'button';
+      b.appendChild(el('b', '', itens.filter(function (i) { return f[2](i.d); }).length)); b.appendChild(el('span', '', f[1]));
+      b.onclick = function () { filtro = f[0]; sel = {}; pintar(); }; nums.appendChild(b);
+    });
+    var lista = $('lista'), vis = visiveis(); lista.textContent = '';
+    if (!vis.length) lista.appendChild(el('div', 'vazio', itens.length ? 'Nenhum projeto neste filtro.' : 'Você ainda não tem projetos cadastrados no app.'));
+    vis.forEach(function (i) { lista.appendChild(linha(i)); });
+    pintarLote();
+  }
+  function pintarLote() {
+    var n = Object.keys(sel).length; $('lote').hidden = !n; $('nSel').textContent = n + (n === 1 ? ' selecionado' : ' selecionados');
+  }
+  function linha(i) {
+    var x = i.d, o = onde(x), d = el('div', 'item' + (o === 'produto' ? ' no' : o === 'exemplo' ? ' ex' : ''));
+    var ck = document.createElement('input'); ck.type = 'checkbox'; ck.checked = !!sel[i.id]; ck.setAttribute('aria-label', 'Selecionar ' + nomeDe(x));
+    ck.onchange = function () { if (ck.checked) sel[i.id] = 1; else delete sel[i.id]; pintarLote(); }; d.appendChild(ck);
+    var f = el('div', 'foto'); if (temFoto(x)) { var im = document.createElement('img'); im.src = x.imagem_base64; im.alt = ''; im.loading = 'lazy'; f.appendChild(im); } else f.textContent = 'sem foto'; d.appendChild(f);
+    var t = el('div'); t.appendChild(el('div', 'nome', nomeDe(x)));
+    t.appendChild(el('div', 'sub', (precoDe(x) > 0 ? brl(precoDe(x)) : 'Sem preço (sob consulta)') + (x.loja_pers ? ' · personalizável' : '') + (parseInt(x.quantidade_estoque) > 0 ? ' · ' + parseInt(x.quantidade_estoque) + ' em estoque' : '')));
+    d.appendChild(t);
+    var sc = el('select', 'cat'); sc.setAttribute('aria-label', 'Categoria de ' + nomeDe(x)); CATS.forEach(function (c) { var op = el('option', '', c); sc.appendChild(op); }); sc.value = catDe(x);
+    sc.onchange = function () { gravar([i], { pers_categoria: sc.value }, 'Categoria salva'); }; d.appendChild(sc);
+    var seg = el('div', 'onde');
+    [['fora', 'Fora'], ['produto', 'À venda'], ['exemplo', 'Exemplo']].forEach(function (v) {
+      var b = el('button', o === v[0] ? 'on' : '', v[1]); b.type = 'button'; b.setAttribute('data-v', v[0]); b.setAttribute('aria-pressed', o === v[0]);
+      b.onclick = function () { if (o !== v[0]) gravar([i], camposOnde(v[0]), v[0] === 'fora' ? 'Saiu do site' : 'Está no site'); }; seg.appendChild(b);
+    });
+    d.appendChild(seg);
+    var ac = el('div', 'acoes'), es = el('button', 'btn estrela' + (x.loja_destaque ? ' on' : ''), x.loja_destaque ? '★' : '☆'); es.type = 'button'; es.title = 'Destaque'; es.setAttribute('aria-label', 'Destaque'); es.setAttribute('aria-pressed', !!x.loja_destaque);
+    es.onclick = function () { gravar([i], { loja_destaque: !x.loja_destaque }, x.loja_destaque ? 'Destaque removido' : 'Em destaque'); };
+    var ed = el('button', 'btn', 'Editar'); ed.type = 'button'; ed.onclick = function () { abrir(i); };
+    ac.appendChild(es); ac.appendChild(ed); d.appendChild(ac);
+    return d;
+  }
+
+  // grava no Firestore (só os campos da loja) e atualiza a tela
+  function gravar(lista, campos, msg) {
+    var partes = [];
+    for (var k = 0; k < lista.length; k += 400) partes.push(lista.slice(k, k + 400));
+    return partes.reduce(function (antes, parte) {
+      return antes.then(function () {
+        var lote = db.batch();
+        parte.forEach(function (i) { lote.update(db.collection('projetos_3d').doc(i.id), campos); });
+        return lote.commit().then(function () { parte.forEach(function (i) { Object.assign(i.d, campos); }); });
+      });
+    }, Promise.resolve()).then(function () { pintar(); toast(msg); return true; })
+      .catch(function (e) { pintar(); toast('Não salvou: ' + e.message, true); return false; });
+  }
+  function selecionados() { return itens.filter(function (i) { return sel[i.id]; }); }
+
+  function abrir(i) {
+    editando = i; var x = i.d;
+    $('edOrigem').textContent = 'Projeto: ' + (x.nome_projeto || 'Sem nome') + ' · preço no app ' + brl(x.preco_venda_total);
+    $('edOnde').value = onde(x); $('edNome').value = x.loja_nome || ''; $('edPreco').value = parseFloat(x.loja_preco) > 0 ? x.loja_preco : '';
+    $('edCat').value = catDe(x); $('edDesc').value = x.pers_descricao || ''; $('edPers').checked = !!x.loja_pers; $('edOpcoes').value = x.pers_opcoes || '';
+    $('edOpcoesBox').hidden = !x.loja_pers; $('edDestaque').checked = !!x.loja_destaque; $('edOrdem').value = x.loja_ordem > 0 ? x.loja_ordem : '';
+    $('veu').hidden = false; $('gaveta').hidden = false;
+  }
+  function fechar() { editando = null; $('veu').hidden = true; $('gaveta').hidden = true; }
+  $('formProd').addEventListener('submit', function (e) {
+    e.preventDefault(); if (!editando) return;
+    var preco = parseFloat($('edPreco').value), ordem = parseInt($('edOrdem').value, 10);
+    var campos = Object.assign(camposOnde($('edOnde').value), {
+      loja_nome: $('edNome').value.trim(), loja_preco: preco > 0 ? preco : null, pers_categoria: $('edCat').value, pers_descricao: $('edDesc').value.trim(),
+      loja_pers: $('edPers').checked, pers_opcoes: $('edOpcoes').value.trim(), loja_destaque: $('edDestaque').checked, loja_ordem: ordem > 0 ? ordem : null
+    });
+    var b = $('btnSalvar'); b.disabled = true;
+    gravar([editando], campos, 'Salvo').then(function (ok) { b.disabled = false; if (ok) fechar(); });
+  });
+  $('edPers').onchange = function () { $('edOpcoesBox').hidden = !this.checked; };
+  $('btnFechar').onclick = $('btnCancelar').onclick = $('veu').onclick = fechar;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+
+  CATS.forEach(function (c) { $('edCat').appendChild(el('option', '', c)); });
+  [['', 'Todas as categorias']].concat(CATS.map(function (c) { return [c, c]; })).forEach(function (c) { var o = el('option', '', c[1]); o.value = c[0]; $('filtroCat').appendChild(o); });
+  [['', 'Mudar categoria…']].concat(CATS.map(function (c) { return [c, c]; })).forEach(function (c) { var o = el('option', '', c[1]); o.value = c[0]; $('loteCat').appendChild(o); });
+  $('busca').oninput = function () { busca = this.value; sel = {}; pintar(); };
+  $('filtroCat').onchange = function () { cat = this.value; sel = {}; pintar(); };
+  $('btnTodos').onclick = function () { visiveis().forEach(function (i) { sel[i.id] = 1; }); pintar(); };
+  $('btnLimpar').onclick = function () { sel = {}; pintar(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lote]'), function (b) {
+    b.onclick = function () {
+      var l = selecionados(), v = b.getAttribute('data-lote'); if (!l.length) return;
+      if (!confirm((v === 'fora' ? 'Tirar do site ' : v === 'produto' ? 'Colocar à venda ' : 'Mostrar como exemplo ') + l.length + (l.length === 1 ? ' item?' : ' itens?'))) return;
+      gravar(l, camposOnde(v), 'Pronto').then(function (ok) { if (ok) { sel = {}; pintar(); } });
+    };
+  });
+  $('loteCat').onchange = function () {
+    var v = this.value, l = selecionados(); this.value = ''; if (!v || !l.length) return;
+    gravar(l, { pers_categoria: v }, 'Categoria salva');
+  };
+
+  // acesso: só a conta dona da loja
+  function mostrarEntrada(msg, podeEntrar, podeSair) {
+    $('painel').hidden = true; fechar(); $('entrada').hidden = false; $('msgEntrada').textContent = msg;
+    $('formEntrada').hidden = !podeEntrar; $('btnTrocar').hidden = !podeSair;
+  }
+  function falha(e) { $('msgEntrada').textContent = 'Não entrou: ' + e.message; $('msgEntrada').className = 'erro'; }
+  $('btnGoogle').onclick = function () { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(falha); };
+  $('formSenha').onsubmit = function (e) { e.preventDefault(); auth.signInWithEmailAndPassword($('email').value.trim(), $('senha').value).catch(falha); };
+  $('btnSair').onclick = $('btnTrocar').onclick = function () { auth.signOut(); };
+  auth.onAuthStateChanged(function (u) {
+    $('msgEntrada').className = ''; itens = []; sel = {};
+    if (!u) return mostrarEntrada('Entre com a conta de admin do Cliente 3D.', true, false);
+    if (u.uid !== UID_LOJA) return mostrarEntrada('Esta conta não é a do admin da loja.', false, true);
+    mostrarEntrada('Carregando seus projetos…', false, false);
+    db.collection('projetos_3d').where('user_id', '==', UID_LOJA).get().then(function (s) {
+      s.forEach(function (d) { itens.push({ id: d.id, d: d.data() }); });
+      itens.sort(function (a, b) { return nomeDe(a.d).localeCompare(nomeDe(b.d), 'pt-BR'); });
+      $('entrada').hidden = true; $('painel').hidden = false; pintar();
+    }).catch(function (e) { mostrarEntrada('Não consegui carregar: ' + e.message, false, true); });
+  });
+})();
+</script>
+</body>
+</html>

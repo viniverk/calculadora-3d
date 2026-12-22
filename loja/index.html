@@ -11,447 +11,321 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cliente3d.com.br/loja/">
 <meta property="og:image" content="https://cliente3d.com.br/icons/icon-512.png">
-<meta name="theme-color" content="#f4f1ec">
+<meta name="theme-color" content="#f5f0e8">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-  :root { --azul:#f2603a; --azul-esc:#c2410c; --verde:#0f9d6e; --verde-esc:#0a7a55; --coral:#f2603a; --tinta:#2a1d17; --suave:#7a665b; --linha:#f0e2d8; --fundo:#f4f1ec; --cor:#f2603a; --cor-esc:#d94a26; --cor2:#12b3a8; --cor2-esc:#0b857c; --amarelo:#ffc21a; --navy:#10223a; --papel:#ffffff; --verde-wpp:#16a34a; --card:#fff; --raio:18px; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--tinta); background:var(--fundo); line-height:1.55; -webkit-text-size-adjust:100%; }
-  h1,h2,h3 { font-family:'Space Grotesk','Inter',sans-serif; line-height:1.15; margin:0; letter-spacing:-.01em; }
-  a { color:inherit; }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; font:inherit; font-weight:700; border-radius:999px; padding:14px 26px; text-decoration:none; transition:transform .15s, box-shadow .15s, background .15s; }
-  .btn:active { transform:scale(.98); }
-  .btn-verde { background:var(--verde); color:#fff; box-shadow:0 8px 20px -8px rgba(15,157,110,.7); }
-  .btn-verde:hover { background:var(--verde-esc); }
-  .btn-borda { background:#fff; color:var(--azul-esc); border:2px solid var(--azul-esc); }
-  .btn-borda:hover { background:#f5f0ff; }
-  header.topo { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linha); }
-  .topo .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; height:60px; }
-  .marca { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; text-decoration:none; }
-  .marca img { height:34px; width:34px; border-radius:9px; }
-  .topo nav { display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600; }
-  .topo nav a { text-decoration:none; color:var(--suave); }
-  .topo nav a:hover { color:var(--azul); }
-  @media (max-width:640px) { .topo nav .oculta-mob { display:none; } }
-  .hero { background:linear-gradient(135deg,#2e1065 0%,#6d28d9 58%,#f97316 150%); color:#fff; padding:56px 0 64px; position:relative; overflow:hidden; }
-  .hero::after { content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%); }
-  .hero .wrap { position:relative; z-index:1; display:grid; gap:32px; grid-template-columns:1.15fr .85fr; align-items:center; }
-  .selo { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); padding:6px 12px; border-radius:999px; }
-  .hero h1 { font-size:clamp(30px,5vw,48px); margin:14px 0 14px; }
-  .hero p.lead { font-size:clamp(16px,2.2vw,19px); opacity:.95; max-width:34em; margin:0 0 24px; }
-  .hero .acoes { display:flex; flex-wrap:wrap; gap:12px; }
-  .hero .btn-borda { background:transparent; color:#fff; border-color:rgba(255,255,255,.8); }
-  .hero .btn-borda:hover { background:rgba(255,255,255,.12); }
-  .hero ul { list-style:none; padding:0; margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; font-weight:600; }
-  .hero ul li::before { content:"✓ "; color:#7ef0c4; }
-  .hero-arte { display:flex; justify-content:center; }
-  .hero-arte svg { width:min(300px,70vw); filter:drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
-  @media (max-width:820px) { .hero .wrap { grid-template-columns:1fr; } .hero-arte { order:-1; } .hero-arte svg { width:180px; } }
-  section { padding:56px 0; }
-  .titulo-sec { text-align:center; max-width:640px; margin:0 auto 32px; }
-  .titulo-sec .peq { font-size:13px; font-weight:700; color:var(--azul); letter-spacing:.08em; text-transform:uppercase; }
-  .titulo-sec h2 { font-size:clamp(24px,4vw,34px); margin-top:8px; }
-  .titulo-sec p { color:var(--suave); margin:10px 0 0; }
-  .passos { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .passo { background:var(--card); border:1px solid var(--linha); border-radius:var(--raio); padding:22px; }
-  .passo .num { width:38px; height:38px; border-radius:50%; background:#ede9fe; color:var(--azul-esc); font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-family:'Space Grotesk',sans-serif; }
-  .passo h3 { font-size:18px; margin-bottom:6px; }
-  .passo p { margin:0; color:var(--suave); font-size:15px; }
-  @media (max-width:760px) { .passos { grid-template-columns:1fr; } }
-  /* configurador */
-  .conf { display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:start; }
-  @media (max-width:900px) { .conf { grid-template-columns:1fr; } }
-  .bloco { background:var(--fundo); border:1px solid var(--linha); border-radius:var(--raio); padding:18px; margin-bottom:14px; }
-  .bloco > h3 { font-size:16px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
-  .bloco > h3 span { width:24px; height:24px; border-radius:50%; background:var(--azul); color:#fff; font-size:13px; display:inline-flex; align-items:center; justify-content:center; }
-  .pecas { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
-  .peca { background:#fff; border:2px solid var(--linha); border-radius:14px; padding:12px 8px; cursor:pointer; text-align:center; font:inherit; font-weight:600; font-size:14px; color:var(--tinta); transition:border-color .15s, box-shadow .15s; }
-  .peca svg { width:54px; height:54px; display:block; margin:0 auto 6px; }
-  .peca[aria-pressed="true"] { border-color:var(--azul); box-shadow:0 0 0 3px rgba(29,78,216,.15); }
-  .cores { display:flex; flex-wrap:wrap; gap:10px; }
-  .cor { width:40px; height:40px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--linha); cursor:pointer; padding:0; }
-  .cor[aria-pressed="true"] { box-shadow:0 0 0 3px var(--azul); }
-  .cor-nome { font-size:13px; color:var(--suave); margin:8px 0 0; }
-  label.campo { display:block; font-size:13px; font-weight:600; margin-bottom:12px; }
-  label.campo small { font-weight:400; color:var(--suave); }
-  .campo input[type=text], .campo input[type=date], .campo textarea { width:100%; margin-top:5px; font:inherit; font-size:16px; padding:11px 12px; border:1.5px solid var(--linha); border-radius:12px; background:#fff; color:var(--tinta); }
-  .campo input:focus, .campo textarea:focus { outline:none; border-color:var(--azul); box-shadow:0 0 0 3px rgba(29,78,216,.12); }
-  .campo textarea { resize:vertical; min-height:72px; }
-  .contador { float:right; font-weight:400; color:var(--suave); }
-  .linha2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:520px) { .linha2 { grid-template-columns:1fr; } }
-  .qtd { display:flex; align-items:stretch; margin-top:5px; max-width:200px; }
-  .qtd button { width:46px; border:1.5px solid var(--linha); background:#fff; font-size:22px; font-weight:700; cursor:pointer; color:var(--azul-esc); }
-  .qtd button:first-child { border-radius:12px 0 0 12px; } .qtd button:last-child { border-radius:0 12px 12px 0; }
-  .qtd input { width:100%; text-align:center; border:1.5px solid var(--linha); border-left:0; border-right:0; font:inherit; font-size:18px; font-weight:700; }
-  .check { display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:500; cursor:pointer; }
-  .check input { margin-top:3px; width:18px; height:18px; accent-color:var(--azul); }
-  .previa { position:sticky; top:76px; background:linear-gradient(180deg,#eff6ff,#fff); border:1px solid #bfdbfe; border-radius:var(--raio); padding:18px; text-align:center; }
-  .previa .tela { background:#fff; border-radius:14px; border:1px dashed #bfdbfe; padding:10px; }
-  .previa svg { width:100%; max-height:300px; }
-  .resumo { text-align:left; font-size:14px; margin:14px 0; }
-  .resumo div { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--linha); }
-  .resumo div span:first-child { color:var(--suave); }
-  .resumo div span:last-child { font-weight:700; text-align:right; word-break:break-word; }
-  .previa .btn { width:100%; }
-  .previa .nota { font-size:12px; color:var(--suave); margin:10px 0 0; }
-  .erro { color:#b91c1c; font-size:13px; font-weight:600; margin:8px 0 0; display:none; }
-  /* conteúdo */
-  .usos { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
-  .uso { background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:18px; }
-  .uso b { display:block; font-size:17px; margin:6px 0 4px; font-family:'Space Grotesk',sans-serif; }
-  .uso p { margin:0; font-size:14px; color:var(--suave); }
-  .uso .ic { font-size:28px; }
-  table.comp { width:100%; border-collapse:collapse; background:#fff; border-radius:var(--raio); overflow:hidden; border:1px solid var(--linha); font-size:14px; }
-  .comp th, .comp td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--linha); vertical-align:top; }
-  .comp th { background:#f1f5f9; font-size:13px; }
-  .comp td.dest, .comp th.dest { background:#ecfdf5; font-weight:600; }
-  .rolagem { overflow-x:auto; }
-  details.faq { background:#fff; border:1px solid var(--linha); border-radius:14px; padding:0 16px; margin-bottom:10px; }
-  details.faq summary { cursor:pointer; padding:15px 0; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; }
-  details.faq summary::after { content:"+"; font-size:22px; color:var(--azul); line-height:1; }
-  details.faq[open] summary::after { content:"–"; }
-  details.faq p { margin:0 0 16px; color:var(--suave); font-size:15px; }
-  .final { background:linear-gradient(135deg,#2e1065,#7c3aed); color:#fff; text-align:center; border-radius:24px; padding:40px 20px; }
-  .final h2 { font-size:clamp(24px,4vw,32px); }
-  .final p { opacity:.92; margin:10px auto 22px; max-width:34em; }
-  footer { padding:32px 0 90px; color:var(--suave); font-size:13px; text-align:center; }
-  footer a { color:var(--azul); text-decoration:none; font-weight:600; }
-  .zap-flutuante { position:fixed; right:16px; bottom:16px; z-index:30; background:var(--verde); color:#fff; border-radius:999px; padding:13px 18px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px -8px rgba(0,0,0,.45); display:flex; gap:8px; align-items:center; }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
+  :root { --papel:#f5f0e8; --card:#fffdf9; --tinta:#1c2733; --suave:#6b7480; --linha:#e3dccf; --laranja:#f2603a; --laranja-esc:#d4471f; --petroleo:#12333f; --verde:#16a34a; --ouro:#e0a526; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--tinta); background:var(--papel); line-height:1.5; -webkit-text-size-adjust:100%; }
+  h1,h2,h3 { font-family:'Space Grotesk','Inter',sans-serif; line-height:1.1; margin:0; letter-spacing:-.02em; }
+  a { color:inherit; } button { font:inherit; cursor:pointer; }
+  img { max-width:100%; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 20px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 
+  /* topo */
+  .top { position:sticky; top:0; z-index:30; background:rgba(245,240,232,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--linha); }
+  .top .wrap { display:flex; align-items:center; gap:16px; height:64px; }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.2rem; white-space:nowrap; }
+  .logo img { width:36px; height:36px; border-radius:10px; }
+  .logo em { font-style:normal; color:var(--laranja); }
+  .busca { flex:1; max-width:460px; margin:0 auto; position:relative; }
+  .busca input { width:100%; border:1px solid var(--linha); background:#fff; border-radius:999px; padding:10px 16px 10px 40px; font:inherit; font-size:.92rem; color:var(--tinta); }
+  .busca input:focus { outline:2px solid var(--laranja); border-color:transparent; }
+  .busca::before { content:"⌕"; position:absolute; left:15px; top:50%; transform:translateY(-52%); font-size:1.2rem; color:var(--suave); }
+  .acoes { display:flex; gap:8px; margin-left:auto; }
+  .ib { position:relative; width:42px; height:42px; border-radius:50%; border:1px solid var(--linha); background:#fff; font-size:1.1rem; display:grid; place-items:center; }
+  .ib b { position:absolute; top:-4px; right:-4px; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:var(--laranja); color:#fff; font-size:.7rem; display:grid; place-items:center; }
+  .ib.escuro { background:var(--petroleo); border-color:var(--petroleo); color:#fff; }
+  .catnav { border-top:1px solid var(--linha); }
+  .catnav .wrap { display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; height:44px; align-items:center; }
+  .catnav .wrap::-webkit-scrollbar { display:none; }
+  .catnav button { background:none; border:0; padding:0; height:44px; font-size:.88rem; font-weight:600; color:var(--suave); white-space:nowrap; border-bottom:2px solid transparent; }
+  .catnav button:hover { color:var(--tinta); }
+  .catnav button.on { color:var(--tinta); border-bottom-color:var(--laranja); }
 
-  /* ===== VITRINE (estilo PopZin, paleta de personalizados) ===== */
-  .pz-promo { background:var(--navy); color:#fff; text-align:center; font-size:.85rem; padding:8px 12px; font-weight:700; font-family:'Nunito',sans-serif; }
-  .pz-promo small { display:block; font-weight:400; opacity:.9; }
-  header.pz-header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--linha); font-family:'Nunito',sans-serif; }
-  .pz-topo { max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:10px 18px; gap:12px; }
-  .pz-logo { display:flex; align-items:center; gap:10px; text-decoration:none; font-family:'Baloo 2',cursive; font-weight:800; font-size:1.45rem; color:var(--tinta); }
-  .pz-logo img { height:44px; width:44px; border-radius:12px; display:block; }
-  .pz-logo em { font-style:normal; color:var(--cor); }
-  .pz-acoes { display:flex; gap:8px; }
-  .pz-ic { background:var(--fundo); border:1px solid var(--linha); border-radius:999px; padding:8px 14px; font:inherit; font-weight:700; font-size:.95rem; color:var(--tinta); cursor:pointer; text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
-  .pz-ic b { background:var(--cor); color:#fff; border-radius:999px; padding:0 7px; margin-left:4px; font-size:.8rem; }
-  @media (max-width:560px) { .pz-topo { padding:8px 12px; } .pz-logo { font-size:1.15rem; } .pz-logo img { height:36px; width:36px; } .pz-ic { padding:7px 10px; font-size:.86rem; } .pz-ic .lg { display:none; } }
-  .pz-wrap { max-width:1200px; margin:auto; padding:0 18px; font-family:'Nunito',sans-serif; }
-  .pz-hero { max-width:1200px; margin:24px auto 8px; padding:30px 38px; border-radius:28px; background:radial-gradient(circle at 85% 40%,#2a4a63 0%,#14263a 48%,#0d1a28 100%); color:#fff; display:flex; align-items:center; gap:28px; overflow:hidden; position:relative; font-family:'Nunito',sans-serif; }
-  .pz-hero::before { content:""; position:absolute; right:-80px; top:-80px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(242,96,58,.45),transparent 65%); }
-  .pz-hero > * { position:relative; }
-  .pz-hero .txt { flex:1; }
-  .pz-hero h1 { font-family:'Baloo 2',cursive; font-size:clamp(1.8rem,4.2vw,3rem); line-height:1.08; }
-  .pz-hero h1 em { font-style:normal; color:var(--amarelo); }
-  .pz-hero p { opacity:.92; margin-top:10px; max-width:520px; }
-  .pz-hero .cta { display:inline-block; margin-top:18px; background:var(--amarelo); color:var(--navy); font-weight:800; border-radius:999px; padding:11px 24px; text-decoration:none; }
-  .pz-hero .cta2 { display:inline-block; margin:18px 0 0 10px; color:#fff; font-weight:700; text-decoration:underline; }
-  .pz-hero .arte svg { width:min(330px,38vw); height:auto; display:block; filter:drop-shadow(0 18px 24px rgba(0,0,0,.4)); }
-  @media (max-width:700px) { .pz-hero { flex-direction:column-reverse; text-align:center; padding:20px 16px; margin:14px 12px 6px; border-radius:20px; } .pz-hero .arte svg { width:210px; } .pz-hero .cta2 { margin-left:0; display:block; } }
-  .pz-passos { display:flex; gap:10px; overflow-x:auto; margin:18px 0 4px; scrollbar-width:none; }
-  .pz-passos::-webkit-scrollbar { display:none; }
-  .pz-passos div { flex:1 0 220px; background:#fff; border:1px solid var(--linha); border-radius:16px; padding:12px 14px; font-size:.88rem; color:var(--suave); }
-  .pz-passos b { display:block; color:var(--tinta); font-family:'Baloo 2',cursive; font-size:1rem; }
-  .pz-controles { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0 14px; }
-  .pz-abas { display:flex; gap:6px; flex-wrap:wrap; }
-  .pz-aba { background:#fff; border:1px solid var(--linha); border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; color:var(--tinta); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
-  .pz-aba svg { width:20px; height:20px; }
-  .pz-aba.ativa { background:var(--cor); border-color:var(--cor); color:#fff; }
-  .pz-aba small { opacity:.65; font-weight:700; }
-  .pz-controles select, .pz-controles input { border:1px solid var(--linha); border-radius:12px; padding:9px 12px; font:inherit; font-size:.92rem; background:#fff; color:var(--tinta); }
-  .pz-controles input { flex:1; min-width:180px; }
-  .pz-cont { color:var(--suave); font-size:.9rem; margin-bottom:10px; }
-  .pz-grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:16px; margin-bottom:40px; }
-  @media (max-width:640px) { .pz-wrap { padding:0 10px; } .pz-grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
-  .pz-card { background:#fff; border-radius:18px; border:1px solid var(--linha); overflow:hidden; display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; }
-  .pz-card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(242,96,58,.18); }
-  .pz-foto { position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:4.2rem; overflow:hidden; background:#fdeee3; cursor:pointer; border:0; padding:0; width:100%; }
-  .pz-foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .pz-fav { position:absolute; top:8px; right:8px; background:#fff; border-radius:50%; width:36px; height:36px; font-size:1.1rem; box-shadow:0 2px 6px rgba(0,0,0,.12); border:0; cursor:pointer; z-index:2; }
-  .pz-selos { position:absolute; top:8px; left:8px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; z-index:2; }
-  .pz-selo { background:var(--cor); color:#fff; font-size:.7rem; font-weight:800; border-radius:8px; padding:3px 8px; font-family:'Nunito',sans-serif; }
-  .pz-selo.pers { background:linear-gradient(135deg,#14263a,#2a4a63); box-shadow:0 0 0 2px #ffcf3d; }
-  .pz-selo.est { background:var(--cor2); }
-  .pz-selo.enc { background:#ff8a00; }
-  .pz-info { padding:10px 12px 12px; display:flex; flex-direction:column; gap:3px; flex:1; }
-  .pz-col { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--suave); font-weight:800; }
-  .pz-nome { font-weight:800; font-size:.98rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; background:none; border:0; padding:0; text-align:left; font-family:inherit; color:var(--tinta); }
-  .pz-nome:hover { color:var(--cor); text-decoration:underline; }
-  .pz-desc { font-size:.82rem; color:var(--suave); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .pz-cores { display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 2px; }
-  .pz-cores i { width:18px; height:18px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--linha); display:block; }
-  .pz-preco { margin-top:auto; padding-top:4px; line-height:1.2; font-weight:800; font-size:1.15rem; font-family:'Nunito',sans-serif; }
-  .pz-preco small { font-weight:600; font-size:.75rem; color:var(--suave); }
-  .pz-btn { background:var(--cor); color:#fff; border-radius:12px; padding:10px; font:inherit; font-weight:800; margin-top:8px; width:100%; font-size:.92rem; border:0; cursor:pointer; text-align:center; text-decoration:none; display:block; }
-  .pz-btn:hover { background:var(--cor-esc); }
-  .pz-btn.sec { background:#fff; color:var(--tinta); border:1px solid var(--linha); }
-  .pz-btn.sec:hover { background:var(--fundo); }
-  .pz-btn.zap { background:#25d366; }
-  .pz-btn.ok, .pz-btn.ok:hover { background:var(--verde); }
-  .pz-exemplo .pz-nome { cursor:default; }
-  .pz-exemplo .pz-btn.zap { background:var(--verde-esc); margin-top:auto; }
-  .pz-exemplo .pz-btn.zap:hover { background:#075c40; }
-  .pz-exemplo .pz-info { display:flex; flex-direction:column; flex:1; }
-  .pz-exemplo .pz-desc { margin-bottom:8px; }
-  #exemplos .pz-grade { margin-top:8px; }
-  @media (max-width:640px) { .pz-card .pz-btn .lg { display:none; } }
-  @media (max-width:640px) { .pz-card { border-radius:14px; } .pz-card:hover { transform:none; } .pz-info { padding:9px 9px 10px; } .pz-nome { font-size:.88rem; } .pz-preco { font-size:1rem; } .pz-btn { padding:8px 4px; font-size:.82rem; border-radius:10px; } .pz-foto { font-size:3rem; } }
-  .pz-vazio { grid-column:1/-1; text-align:center; color:var(--suave); padding:40px; }
+  /* hero */
+  .hero { padding:44px 0 30px; }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; }
+  .hero .sel { display:inline-flex; align-items:center; gap:8px; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--laranja-esc); }
+  .hero .sel::before { content:""; width:28px; height:2px; background:var(--laranja); }
+  .hero h1 { font-family:'Bebas Neue','Space Grotesk',sans-serif; font-weight:400; font-size:clamp(3rem,8vw,6.2rem); line-height:.92; letter-spacing:.005em; margin:14px 0 16px; text-transform:uppercase; }
+  .hero h1 em { font-style:normal; color:var(--laranja); }
+  .hero p { color:#4a5560; font-size:1.06rem; max-width:520px; }
+  .hero .bt { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:12px; padding:13px 22px; font-weight:700; text-decoration:none; border:1px solid transparent; font-size:.95rem; }
+  .btn.pri { background:var(--tinta); color:#fff; } .btn.pri:hover { background:var(--laranja); }
+  .btn.sec { background:#fff; border-color:var(--linha); color:var(--tinta); } .btn.sec:hover { border-color:var(--tinta); }
+  .btn.zap { background:#16a34a; color:#fff; } .btn.zap:hover { background:#128a3f; }
+  .mosaico { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:200px 200px; gap:12px; }
+  .mosaico > * { border-radius:22px; overflow:hidden; position:relative; background:#ecdfcf; display:grid; place-items:center; font-size:3.4rem; border:0; padding:0; cursor:pointer; }
+  .mosaico > :first-child { grid-row:1 / 3; }
+  .mosaico > :nth-child(2) { background:#dbe8e6; } .mosaico > :nth-child(3) { background:#f7d9c9; }
+  .mosaico img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .mosaico span.leg { position:absolute; left:10px; bottom:10px; background:rgba(255,253,249,.94); font-size:.74rem; font-weight:700; border-radius:999px; padding:4px 11px; }
+  .faixa { background:var(--petroleo); color:#e8efef; }
+  .faixa .wrap { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; padding-top:14px; padding-bottom:14px; font-size:.86rem; font-weight:600; }
+  .faixa span::before { content:"✓ "; color:var(--ouro); }
+
+  /* seções */
+  section { padding:54px 0; }
+  .tit { margin-bottom:24px; display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .tit .peq { display:block; font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--laranja-esc); margin-bottom:6px; }
+  .tit h2 { font-size:clamp(1.6rem,3.4vw,2.3rem); }
+  .tit p { margin:6px 0 0; color:var(--suave); max-width:560px; }
+
+  /* destaques */
+  .rola { display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x proximity; scrollbar-width:thin; }
+  .rola .card { flex:0 0 min(280px,72vw); scroll-snap-align:start; }
+
+  /* catálogo */
+  .cat { display:grid; grid-template-columns:230px 1fr; gap:34px; align-items:start; }
+  .lado { position:sticky; top:122px; display:grid; gap:24px; }
+  .lado h4 { margin:0 0 8px; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--suave); }
+  .lado ul { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+  .lado li button { width:100%; text-align:left; background:none; border:0; padding:8px 10px; border-radius:10px; font-size:.92rem; font-weight:500; display:flex; justify-content:space-between; gap:8px; color:var(--tinta); }
+  .lado li button:hover { background:#ece4d6; }
+  .lado li button.on { background:var(--tinta); color:#fff; font-weight:700; }
+  .lado li button small { opacity:.6; font-weight:600; }
+  .lado label.ck { display:flex; gap:8px; align-items:center; font-size:.9rem; padding:5px 2px; cursor:pointer; }
+  .lado input[type=checkbox] { accent-color:var(--laranja); width:17px; height:17px; }
+  .barra { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .barra .n { color:var(--suave); font-size:.9rem; }
+  .barra select { border:1px solid var(--linha); background:#fff; border-radius:10px; padding:8px 12px; font:inherit; font-size:.88rem; }
+  .grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+  .vazio { grid-column:1/-1; padding:50px 20px; text-align:center; color:var(--suave); background:var(--card); border:1px dashed var(--linha); border-radius:20px; }
+
+  .card { background:var(--card); border:1px solid var(--linha); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 18px 34px rgba(28,39,51,.12); }
+  .cf { position:relative; aspect-ratio:1; background:#ecdfcf; border:0; padding:0; display:grid; place-items:center; font-size:4rem; overflow:hidden; width:100%; }
+  .cf img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+  .card:hover .cf img { transform:scale(1.05); }
+  .cf .chip { position:absolute; left:12px; top:12px; background:rgba(255,253,249,.94); font-size:.72rem; font-weight:700; border-radius:999px; padding:4px 11px; z-index:2; }
+  .cf .fav { position:absolute; right:10px; top:10px; width:36px; height:36px; border-radius:50%; background:rgba(255,253,249,.94); border:0; font-size:1rem; z-index:2; }
+  .cf .ver { position:absolute; left:0; right:0; bottom:0; background:linear-gradient(transparent,rgba(18,51,63,.82)); color:#fff; font-weight:700; font-size:.86rem; padding:28px 14px 12px; text-align:left; opacity:0; transition:opacity .2s; z-index:2; }
+  .card:hover .ver { opacity:1; }
+  .cc { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .cc h3 { font-size:1.04rem; line-height:1.25; font-weight:700; background:none; border:0; padding:0; text-align:left; cursor:pointer; color:var(--tinta); letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .cc h3:hover { color:var(--laranja-esc); }
+  .meta { font-size:.8rem; color:var(--suave); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .meta .d { display:inline-flex; align-items:center; gap:5px; } .meta .d::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--verde); } .meta .d.enc::before { background:var(--ouro); }
+  .cores { display:flex; gap:5px; } .cores i { width:15px; height:15px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px var(--linha); display:block; }
+  .dsc { font-size:.84rem; color:#5b6571; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .pr { margin-top:auto; padding-top:6px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.3rem; }
+  .pr small { font:600 .74rem 'Inter',sans-serif; color:var(--suave); margin-left:4px; }
+  .cc .btn { width:100%; padding:11px; border-radius:11px; font-size:.9rem; background:var(--petroleo); color:#fff; border:0; margin-top:6px; }
+  .cc .btn:hover { background:var(--laranja); } .cc .btn.ok { background:var(--verde); }
+  .cc .btn.zap { background:#16a34a; }
+
+  /* troféus */
+  .trof { background:var(--petroleo); color:#fff; padding:0; overflow:hidden; }
+  .trof .wrap { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
+  .trof .tx { padding:56px 0; }
+  .trof h2 { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:clamp(2.6rem,6vw,4.6rem); line-height:.95; text-transform:uppercase; }
+  .trof h2 em { font-style:normal; color:var(--ouro); display:block; }
+  .trof p { color:#c9d8db; max-width:460px; margin:14px 0 20px; }
+  .trof ul { list-style:none; display:flex; gap:8px; flex-wrap:wrap; padding:0; margin:0 0 24px; }
+  .trof li { border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:5px 14px; font-size:.84rem; font-weight:600; }
+  .trof .btn { background:var(--ouro); color:#241a00; }
+  .trof .ft { align-self:end; text-align:center; } .trof .ft img { max-height:430px; width:auto; display:block; margin:0 auto; filter:drop-shadow(0 20px 30px rgba(0,0,0,.4)); }
+
+  /* exemplos */
+  .ex { background:#fff; border-top:1px solid var(--linha); border-bottom:1px solid var(--linha); }
+  .exg { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .exg .card .cf { aspect-ratio:4/5; }
+
+  /* como */
+  .passos { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:p; }
+  .passo { background:var(--card); border:1px solid var(--linha); border-radius:20px; padding:24px; }
+  .passo::before { counter-increment:p; content:"0" counter(p); font-family:'Bebas Neue',sans-serif; font-size:2.6rem; color:var(--laranja); line-height:1; display:block; margin-bottom:6px; }
+  .passo b { display:block; font-size:1.05rem; margin-bottom:4px; } .passo p { margin:0; color:var(--suave); font-size:.92rem; }
+  .faq { background:var(--card); border:1px solid var(--linha); border-radius:14px; padding:2px 18px; margin-bottom:10px; }
+  .faq summary { cursor:pointer; font-weight:700; padding:14px 0; list-style:none; display:flex; justify-content:space-between; gap:10px; } .faq summary::after { content:"+"; color:var(--laranja); font-size:1.3rem; line-height:1; } .faq[open] summary::after { content:"−"; }
+  .faq p { margin:0 0 14px; color:var(--suave); font-size:.94rem; }
+  .final { background:var(--tinta); color:#fff; border-radius:26px; padding:44px 24px; text-align:center; }
+  .final h2 { font-size:clamp(1.6rem,3.5vw,2.3rem); } .final p { color:#c3ccd5; max-width:520px; margin:10px auto 22px; }
+  footer { background:#101b25; color:#aebbc6; padding:34px 0 110px; font-size:.88rem; text-align:center; }
+  footer a { color:#e6edf3; text-decoration:none; margin:0 8px; } footer p { margin:8px 0; }
+
   /* página do produto */
-  #pagProd { display:none; font-family:'Nunito',sans-serif; }
+  #pagProd { display:none; padding:20px 0 60px; }
   body.pp-aberta #pagProd { display:block; }
   body.pp-aberta main > :not(#pagProd) { display:none !important; }
-  .pp-topo { max-width:1040px; margin:16px auto 12px; padding:0 18px; }
-  .pp-topo .pz-btn { width:auto; display:inline-block; padding:8px 18px; margin:0; }
-  .pp-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; max-width:1040px; margin:0 auto 40px; padding:0 18px; }
-  .pp-foto { position:sticky; top:84px; border-radius:20px; overflow:hidden; height:min(460px,60vh); display:flex; align-items:center; justify-content:center; font-size:6rem; background:#fdeee3; }
-  .pp-foto::before { content:""; position:absolute; inset:-30px; background:var(--bg) center/cover no-repeat; filter:blur(24px) brightness(.95) saturate(1.1); opacity:.55; }
+  .pp-voltar { background:none; border:0; font-weight:700; padding:6px 0; margin-bottom:12px; color:var(--suave); }
+  .pp-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:34px; align-items:start; }
+  .pp-foto { position:sticky; top:130px; border-radius:24px; overflow:hidden; aspect-ratio:1; max-height:78vh; background:#ecdfcf; display:grid; place-items:center; font-size:6rem; }
+  .pp-foto::before { content:""; position:absolute; inset:-30px; background:var(--bg) center/cover no-repeat; filter:blur(26px) brightness(.95); opacity:.6; }
   .pp-foto img { position:relative; width:100%; height:100%; object-fit:contain; }
-  .pp-info { display:grid; gap:10px; background:#fff; border:1px solid var(--linha); border-radius:20px; padding:18px; }
-  .pp-info h1 { margin:0; font-family:'Baloo 2',cursive; font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.15; }
-  .pp-preco { font-weight:800; font-size:1.6rem; }
-  .pp-preco small { font-size:.85rem; color:var(--suave); font-weight:600; }
-  .pp-info label.ro { display:block; font-weight:800; font-size:.85rem; margin:4px 0 4px; color:var(--tinta); }
-  .pp-info input[type=text], .pp-info select, .pp-info textarea { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--linha); border-radius:12px; background:#fff; color:var(--tinta); }
-  .pp-info input:focus, .pp-info select:focus, .pp-info textarea:focus { outline:2px solid var(--cor); border-color:var(--cor); }
-  .pp-qtd { display:flex; align-items:center; gap:10px; }
-  .pp-qtd button { width:38px; height:38px; border-radius:12px; border:1px solid var(--linha); background:#fff; font-size:1.2rem; font-weight:800; cursor:pointer; }
-  .pp-qtd b { min-width:28px; text-align:center; font-size:1.1rem; }
-  .pp-total { display:flex; justify-content:space-between; align-items:baseline; font-weight:800; margin-top:4px; }
-  .pp-total b { font-size:1.4rem; }
-  .pp-acoes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .pp-acoes .pz-btn { margin:0; padding:11px 8px; font-size:.95rem; }
-  .pp-desc { border-top:1px solid var(--linha); padding-top:12px; margin-top:4px; line-height:1.55; font-size:.92rem; white-space:pre-line; }
-  .sw { display:flex; flex-wrap:wrap; gap:8px; }
-  .sw button { display:flex; align-items:center; gap:7px; border:1.5px solid var(--linha); background:#fff; border-radius:999px; padding:6px 12px 6px 7px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; color:var(--tinta); }
-  .sw button i { width:20px; height:20px; border-radius:50%; border:1px solid rgba(15,23,42,.25); display:block; }
-  .sw button[aria-pressed="true"] { border-color:var(--cor); box-shadow:0 0 0 2px rgba(242,96,58,.3); }
-  .chk { display:flex; gap:10px; align-items:flex-start; font-size:14px; background:var(--fundo); border:1px dashed var(--linha); border-radius:12px; padding:10px 12px; cursor:pointer; }
-  .chk input { width:auto !important; margin-top:3px; accent-color:var(--cor); }
-  @media (max-width:820px) { .pp-grid { grid-template-columns:1fr; gap:14px; } .pp-foto { position:relative; top:0; height:min(340px,80vw); } .pp-info { padding:14px; } }
-  /* carrinho (gaveta) */
-  .pz-veu { position:fixed; inset:0; background:rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.2s; z-index:40; }
-  .pz-veu.aberto { opacity:1; pointer-events:auto; }
-  .pz-gaveta { position:fixed; top:0; right:0; height:100%; width:min(420px,100%); background:#fff; z-index:50; transform:translateX(100%); transition:.25s; display:flex; flex-direction:column; font-family:'Nunito',sans-serif; }
-  .pz-gaveta.aberto { transform:none; }
-  .g-topo { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid var(--linha); }
-  .g-topo h3 { font-family:'Baloo 2',cursive; font-size:1.4rem; }
-  .g-itens { flex:1; overflow:auto; padding:12px 18px; }
-  .g-item { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--linha); }
-  .g-item .mini { width:56px; height:56px; border-radius:12px; background:#fdeee3; flex:0 0 56px; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:1.6rem; }
-  .g-item .mini img { width:100%; height:100%; object-fit:cover; }
-  .g-item .tx { flex:1; min-width:0; font-size:.9rem; }
-  .g-item .tx small { display:block; color:var(--suave); }
-  .g-item .rm { background:none; border:0; color:#dc2626; font-weight:800; cursor:pointer; font:inherit; }
-  .g-q { display:flex; align-items:center; gap:6px; margin-top:4px; }
-  .g-q button { width:26px; height:26px; border-radius:8px; background:var(--fundo); border:1px solid var(--linha); font-weight:800; cursor:pointer; }
-  .g-rodape { padding:16px 18px; border-top:1px solid var(--linha); display:grid; gap:8px; font-size:.92rem; }
-  .g-rodape textarea { width:100%; padding:9px; border-radius:10px; border:1px solid var(--linha); font:inherit; }
-  .g-linha { display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; }
-  .pz-toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--tinta); color:#fff; padding:10px 18px; border-radius:999px; font-weight:700; transition:.25s; z-index:60; font-family:'Nunito',sans-serif; }
-  .pz-toast.on { transform:translateX(-50%) translateY(0); }
-  .pz-rodape { background:var(--navy); color:#f6ebe4; padding:30px 18px 100px; text-align:center; font-size:.9rem; font-family:'Nunito',sans-serif; }
-  .pz-rodape .links { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:10px; }
-  .pz-rodape a { text-decoration:none; opacity:.9; }
+  .pp-info { display:grid; gap:12px; }
+  .pp-info h1 { font-size:clamp(1.7rem,3.4vw,2.5rem); }
+  .pp-col { font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--laranja-esc); }
+  .pp-preco { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.9rem; } .pp-preco small { font:600 .86rem 'Inter'; color:var(--suave); }
+  .selos { display:flex; gap:8px; flex-wrap:wrap; } .selo { font-size:.74rem; font-weight:700; border-radius:999px; padding:4px 12px; background:#fff; border:1px solid var(--linha); } .selo.p { background:var(--petroleo); color:#fff; border-color:var(--petroleo); }
+  .pp-box { background:var(--card); border:1px solid var(--linha); border-radius:20px; padding:18px; display:grid; gap:10px; }
+  .pp-info label.ro { font-weight:700; font-size:.85rem; }
+  .pp-info input[type=text], .pp-info select, .pp-info textarea { width:100%; font:inherit; padding:11px 12px; border:1.5px solid var(--linha); border-radius:12px; background:#fff; color:var(--tinta); }
+  .pp-info input:focus, .pp-info select:focus, .pp-info textarea:focus { outline:2px solid var(--laranja); border-color:transparent; }
+  .sw { display:flex; flex-wrap:wrap; gap:8px; } .sw button { display:flex; align-items:center; gap:7px; border:1.5px solid var(--linha); background:#fff; border-radius:999px; padding:6px 13px 6px 7px; font-size:.84rem; font-weight:600; } .sw button i { width:20px; height:20px; border-radius:50%; border:1px solid rgba(15,23,42,.25); display:block; } .sw button[aria-pressed="true"] { border-color:var(--laranja); box-shadow:0 0 0 2px rgba(242,96,58,.28); }
+  .chk { display:flex; gap:10px; align-items:flex-start; font-size:.88rem; background:#fff; border:1px dashed var(--linha); border-radius:12px; padding:10px 12px; cursor:pointer; } .chk input { width:auto !important; margin-top:3px; accent-color:var(--laranja); }
+  .pp-qtd { display:flex; align-items:center; gap:10px; font-weight:600; } .pp-qtd button { width:38px; height:38px; border-radius:11px; border:1px solid var(--linha); background:#fff; font-size:1.2rem; font-weight:700; } .pp-qtd b { min-width:28px; text-align:center; }
+  .pp-total { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; } .pp-total b { font-family:'Space Grotesk'; font-size:1.5rem; }
+  .pp-ac { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .pp-ac .btn { width:100%; }
+  .pp-desc { white-space:pre-line; color:#46515c; font-size:.95rem; }
+  .pp-nota { font-size:.78rem; color:var(--suave); margin:0; }
 
-  /* ===== TEMA CLARO PREMIUM (inspirado em catálogos 3D escuros, mas leve) ===== */
-  body { background:var(--fundo); }
-  header.pz-header { background:rgba(244,241,236,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(16,34,58,.08); }
-  .pz-logo { font-family:'Inter','Nunito',sans-serif; letter-spacing:-.02em; font-weight:800; }
-  .pz-ic { background:#fff; border:1px solid rgba(16,34,58,.1); }
-  #btnCarrinho.pz-ic { background:var(--navy); color:#fff; border-color:var(--navy); }
-  #btnCarrinho.pz-ic b { background:var(--cor); }
-  .pz-hero2 { max-width:820px; margin:0 auto; padding:64px 18px 34px; text-align:center; font-family:'Inter','Nunito',sans-serif; }
-  .pz-hero2 .eyebrow { display:inline-block; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--cor-esc); background:rgba(242,96,58,.1); border-radius:999px; padding:6px 14px; }
-  .pz-hero2 h1 { font-family:'Inter','Nunito',sans-serif; font-size:clamp(2rem,5.4vw,3.5rem); line-height:1.06; letter-spacing:-.035em; font-weight:800; color:var(--navy); margin:18px 0 14px; }
-  .pz-hero2 h1 em { font-style:normal; background:linear-gradient(100deg,#f2603a,#f59e0b); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .pz-hero2 p { color:#4b5a6b; font-size:1.05rem; line-height:1.6; max-width:640px; margin:0 auto; }
-  .pz-hero2-acoes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px; }
-  .pz-cta { background:var(--navy); color:#fff; font-weight:800; border-radius:999px; padding:13px 26px; text-decoration:none; font-family:'Inter',sans-serif; box-shadow:0 8px 20px rgba(16,34,58,.22); }
-  .pz-cta.sec { background:#fff; color:var(--navy); box-shadow:none; border:1px solid rgba(16,34,58,.15); }
-  .pz-passos { margin-top:6px; }
-  .pz-passos div { border-radius:18px; border:1px solid rgba(16,34,58,.08); }
-  .pz-passos b { font-family:'Inter',sans-serif; letter-spacing:-.01em; }
-  .pz-aba { border:1px solid rgba(16,34,58,.12); font-family:'Inter',sans-serif; font-size:.9rem; }
-  .pz-aba.ativa { background:var(--navy); border-color:var(--navy); }
-  .pz-aba.ativa small { opacity:.8; }
-  .pz-grade { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
-  .pz-card { background:#fff; border:1px solid rgba(16,34,58,.08); border-radius:20px; box-shadow:0 1px 2px rgba(16,34,58,.04); font-family:'Inter','Nunito',sans-serif; }
-  .pz-card:hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(16,34,58,.12); }
-  .pz-foto { aspect-ratio:4/3; background:linear-gradient(160deg,#fde8dc,#f6dcc9); }
-  .pz-chip { position:absolute; top:12px; left:12px; z-index:2; background:rgba(255,255,255,.92); color:var(--navy); font-size:.72rem; font-weight:800; border-radius:999px; padding:5px 11px; box-shadow:0 2px 8px rgba(16,34,58,.12); font-family:'Inter',sans-serif; }
-  .pz-badge-est { position:absolute; left:12px; bottom:12px; z-index:2; font-size:.7rem; font-weight:800; border-radius:999px; padding:4px 10px; color:#fff; background:var(--cor2); }
-  .pz-badge-est.enc { background:#475569; }
-  .pz-info { padding:16px 18px 18px; gap:6px; }
-  .pz-nome { font-size:1.08rem; font-weight:800; letter-spacing:-.015em; }
-  .pz-meta { font-size:.84rem; color:#64748b; }
-  .pz-preco { font-size:1.45rem; font-weight:800; letter-spacing:-.02em; color:var(--navy); padding-top:8px; }
-  .pz-preco small { font-size:.74rem; font-weight:600; color:#64748b; letter-spacing:0; }
-  .pz-sub { font-size:.8rem; color:#64748b; }
-  .pz-btn { background:var(--navy); border-radius:12px; padding:12px; font-family:'Inter',sans-serif; }
-  .pz-btn:hover { background:var(--cor); }
-  .pz-btn.sec { background:#fff; color:var(--navy); }
-  .pz-btn.sec:hover { background:var(--fundo); }
-  .pp-info, .pp-foto { border-radius:22px; }
-  .pp-info h1 { font-family:'Inter',sans-serif; letter-spacing:-.03em; font-weight:800; }
-  /* Topo em abas: catálogo | troféus (design do story) */
-  .pz-destaques { max-width:1180px; margin:0 auto 10px; padding:18px 18px 0; }
-  .pz-dest-abas { display:flex; justify-content:center; gap:6px; margin:0 auto 12px; background:#fff; border:1px solid rgba(16,34,58,.1); border-radius:999px; padding:4px; width:max-content; max-width:100%; }
-  .pz-dest-abas button { border:0; background:transparent; font:inherit; font-family:'Inter',sans-serif; font-weight:700; font-size:.9rem; color:var(--navy); padding:10px 18px; min-height:44px; border-radius:999px; cursor:pointer; }
-  .pz-dest-abas button[aria-selected="true"] { background:var(--navy); color:#fff; }
-  .pz-dest-abas button.ouro[aria-selected="true"] { background:#0C0E10; color:#C9A227; }
-  .pz-dest-abas button:focus-visible { outline:3px solid var(--cor); outline-offset:2px; }
-  .pz-destaques [role="tabpanel"][hidden] { display:none; }
-  .pz-destaques .pz-hero2 { padding:18px 18px 10px; min-height:240px; box-sizing:border-box; }
-  .pz-destaques .pz-hero2 h1 { font-size:clamp(1.7rem,4vw,2.6rem); margin:12px 0 10px; }
-  .pz-destaques .pz-hero2 p { font-size:.98rem; line-height:1.55; }
-  .pz-destaques .pz-hero2-acoes { margin-top:16px; }
-  .pz-trofeus { --ouro:#C9A227; background:#0C0E10; color:#F4F1EA; border-radius:24px; padding:22px 36px; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; font-family:'Inter',sans-serif; overflow:hidden; min-height:240px; box-sizing:border-box; }
-  .pz-trofeus h2 { margin:0; font-family:'Bebas Neue','Inter',sans-serif; font-weight:400; line-height:.9; display:flex; align-items:baseline; flex-wrap:wrap; gap:0 14px; }
-  .pz-trofeus h2 .t1 { font-size:clamp(3rem,6vw,4.6rem); color:#F4F1EA; }
-  .pz-trofeus h2 .t2 { font-size:clamp(1.6rem,3vw,2.3rem); color:var(--ouro); letter-spacing:1px; }
-  .pz-trofeus p { margin:8px 0 0; font-size:1rem; line-height:1.45; color:#D9D4CA; max-width:520px; }
-  .pz-trofeus-linha { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
-  .pz-trofeus-chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0; }
-  .pz-trofeus-chips li { border:2px solid var(--ouro); border-radius:999px; padding:6px 14px; font-weight:600; font-size:.88rem; }
-  .pz-trofeus-cta { display:inline-flex; align-items:center; gap:10px; min-height:44px; background:var(--ouro); color:#141210; border-radius:999px; padding:8px 20px; font-weight:800; font-size:1rem; text-decoration:none; }
-  .pz-trofeus-cta:hover { background:#E3C04A; }
-  .pz-trofeus-cta span { font-family:'Bebas Neue','Inter',sans-serif; font-weight:400; font-size:1.35rem; line-height:1; letter-spacing:.5px; }
-  .pz-trofeus-foto { position:relative; width:210px; height:200px; display:flex; align-items:center; justify-content:center; }
-  .pz-trofeus-foto::before { content:""; position:absolute; width:200px; height:200px; border-radius:50%; background:var(--ouro); }
-  .pz-trofeus-foto img { position:relative; width:180px; height:auto; }
-  @media (max-width:700px) { .pz-destaques { padding-top:12px; } .pz-dest-abas button { padding:10px 14px; font-size:.85rem; } .pz-trofeus { position:relative; display:block; padding:18px 16px 16px; min-height:0; } .pz-trofeus h2 { flex-direction:column; align-items:flex-start; padding-right:104px; } .pz-trofeus p { font-size:.92rem; padding-right:96px; } .pz-trofeus-foto { position:absolute; top:16px; right:12px; width:100px; height:100px; } .pz-trofeus-foto::before { width:96px; height:96px; } .pz-trofeus-foto img { width:88px; } .pz-trofeus-chips li { font-size:.8rem; padding:5px 11px; } .pz-trofeus-cta { width:100%; justify-content:center; white-space:nowrap; font-size:.92rem; padding:8px 12px; box-sizing:border-box; } .pz-trofeus-cta span { font-size:1.2rem; } }
-  @media (max-width:640px) { .pz-hero2 { padding:36px 14px 22px; } .pz-grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .pz-card { border-radius:16px; } .pz-info { padding:11px 11px 12px; } .pz-nome { font-size:.92rem; } .pz-preco { font-size:1.1rem; } .pz-chip { top:8px; left:8px; font-size:.64rem; padding:3px 8px; } .pz-badge-est { left:8px; bottom:8px; font-size:.62rem; } .pz-foto { aspect-ratio:1; } }
+  /* gaveta */
+  .veu { position:fixed; inset:0; background:rgba(16,27,37,.5); opacity:0; pointer-events:none; transition:.2s; z-index:50; } .veu.aberto { opacity:1; pointer-events:auto; }
+  .gaveta { position:fixed; top:0; right:0; height:100%; width:min(430px,100%); background:var(--card); z-index:60; transform:translateX(100%); transition:.25s; display:flex; flex-direction:column; } .gaveta.aberto { transform:none; }
+  .g-topo { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--linha); } .g-topo h3 { font-size:1.3rem; }
+  .g-itens { flex:1; overflow:auto; padding:8px 20px; }
+  .g-item { display:flex; gap:12px; padding:14px 0; border-bottom:1px dashed var(--linha); }
+  .g-item .mini { width:60px; height:60px; border-radius:12px; background:#ecdfcf; flex:0 0 60px; overflow:hidden; display:grid; place-items:center; font-size:1.6rem; } .g-item .mini img { width:100%; height:100%; object-fit:cover; }
+  .g-item .tx { flex:1; min-width:0; font-size:.9rem; } .g-item .tx small { display:block; color:var(--suave); }
+  .g-q { display:flex; align-items:center; gap:6px; margin-top:6px; } .g-q button { width:26px; height:26px; border-radius:8px; background:#fff; border:1px solid var(--linha); font-weight:700; }
+  .rm { background:none; border:0; color:#dc2626; font-weight:700; }
+  .g-rodape { padding:16px 20px 20px; border-top:1px solid var(--linha); display:grid; gap:10px; }
+  .g-linha { display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem; }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(90px); background:var(--tinta); color:#fff; padding:10px 20px; border-radius:999px; font-weight:600; font-size:.9rem; transition:.25s; z-index:90; } .toast.on { transform:translateX(-50%) translateY(0); }
+  .zap-flut { position:fixed; right:16px; bottom:18px; z-index:40; background:#16a34a; color:#fff; border-radius:999px; padding:13px 20px; font-weight:700; text-decoration:none; box-shadow:0 10px 26px rgba(0,0,0,.22); }
+
+  @media (max-width:980px) {
+    .hero .wrap, .trof .wrap { grid-template-columns:1fr; } .mosaico { grid-template-rows:160px 160px; }
+    .trof .tx { padding:40px 0 10px; }
+    .cat { grid-template-columns:1fr; } .lado { display:none; }
+    .grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .exg { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .passos { grid-template-columns:1fr; } .pp-grid { grid-template-columns:1fr; gap:18px; } .pp-foto { position:relative; top:0; max-height:none; }
+    .busca { display:none; } .acoes { margin-left:auto; }
+    body .top .wrap.busca-mob { display:block; }
+  }
+  .top .wrap.busca-mob { display:none; height:auto; padding-bottom:10px; } .busca-mob .busca { display:block; max-width:none; }
+  @media (max-width:560px) { section { padding:38px 0; } .wrap { padding:0 14px; } .cc { padding:11px 12px 13px; } .cc h3 { font-size:.94rem; } .pr { font-size:1.12rem; } .hero { padding-top:26px; } .logo { font-size:1.05rem; } .cf .ver { display:none; } }
 </style>
 </head>
 <body>
-
-<header class="pz-header">
-  <div class="pz-topo">
-    <a class="pz-logo" href="../?site=1"><img src="../icons/icon-192.png" alt="" width="44" height="44"><span>Cliente <em>3D</em></span></a>
-    <div class="pz-acoes">
-      <button class="pz-ic" id="btnFavs" type="button" aria-label="Favoritos">🤍 <b id="nFavs">0</b></button>
-      <button class="pz-ic" id="btnCarrinho" type="button" aria-label="Meu pedido">🛒 <span class="lg">Meu pedido</span> <b id="nCarrinho">0</b></button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../?site=1"><img src="../icons/icon-192.png" alt="" width="36" height="36"><span>Cliente <em>3D</em></span></a>
+    <div class="busca"><label class="sr" for="busca">Buscar produto</label><input id="busca" type="search" placeholder="Buscar troféu, chaveiro, brinde…"></div>
+    <div class="acoes">
+      <button class="ib" id="btnFavs" type="button" aria-label="Favoritos">🤍<b id="nFavs">0</b></button>
+      <button class="ib escuro" id="btnCarrinho" type="button" aria-label="Meu pedido">🛒<b id="nCarrinho">0</b></button>
     </div>
   </div>
+  <div class="wrap busca-mob"><div class="busca"><label class="sr" for="buscaM">Buscar produto</label><input id="buscaM" type="search" placeholder="Buscar troféu, chaveiro, brinde…"></div></div>
+  <nav class="catnav" aria-label="Categorias"><div class="wrap" id="catNav"></div></nav>
 </header>
 
 <main>
-<div class="pz-destaques">
-  <div class="pz-dest-abas" role="tablist" aria-label="Destaques da loja">
-    <button type="button" role="tab" id="abaCatalogo" aria-controls="painelCatalogo" aria-selected="true">Peças personalizadas</button>
-    <button type="button" role="tab" id="abaTrofeus" class="ouro" aria-controls="trofeus" aria-selected="false" tabindex="-1">Troféus em 3D</button>
-  </div>
-<section class="pz-hero2" role="tabpanel" id="painelCatalogo" aria-labelledby="abaCatalogo">
-  <span class="eyebrow">Catálogo pronto · feito sob medida</span>
-  <h1>Peças personalizadas em 3D: escolha, personalize e <em>peça na hora</em></h1>
-  <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua ideia. O pedido sai pronto no WhatsApp e confirmamos valor e prazo antes de produzir.</p>
-  <div class="pz-hero2-acoes"><a class="pz-cta" href="#vitrine">Ver produtos</a><a class="pz-cta sec" href="#exemplos">Modelos personalizados</a></div>
-</section>
-<section class="pz-trofeus" role="tabpanel" id="trofeus" aria-labelledby="abaTrofeus" hidden>
-  <div>
-    <h2><span class="t1">TROFÉUS</span><span class="t2">PERSONALIZADOS EM 3D</span></h2>
-    <p>Com a sua logo, nas suas cores. Para grupos, eventos, campeonatos e empresas.</p>
-    <div class="pz-trofeus-linha">
-      <ul class="pz-trofeus-chips"><li>Sua logo</li><li>Suas cores</li><li>Seu texto</li></ul>
-      <a class="pz-trofeus-cta" id="zapTrofeus" href="https://wa.me/5547984988380" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"></path></svg><span>FAÇA SEU ORÇAMENTO</span> (47) 98498-8380</a>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="sel">Impressão 3D sob medida</span>
+      <h1>Peças com a <em>sua cara</em>, feitas em 3D</h1>
+      <p>Troféus, brindes, chaveiros, acessórios para casa, projetos e decoração com o seu nome, a sua cor e a sua logo. Escolha, personalize e envie o pedido pelo WhatsApp.</p>
+      <div class="bt"><a class="btn pri" href="#vitrine">Ver produtos</a><a class="btn sec" href="#trofeus">Troféus personalizados</a></div>
     </div>
+    <div class="mosaico" id="mosaico" aria-label="Destaques"></div>
   </div>
-  <div class="pz-trofeus-foto"><img src="../media/trofeu-personalizado.png" alt="Troféu personalizado impresso em 3D, multicolorido, com base preta" width="1320" height="1429"></div>
 </section>
-</div>
+<div class="faixa"><div class="wrap"><span>Sua logo, suas cores</span><span>Pedido pelo WhatsApp</span><span>Valor e prazo confirmados antes de produzir</span><span>Uma unidade ou lote</span></div></div>
 
-<div class="pz-wrap" id="vitrine">
-  <div class="pz-passos"><div><b>1 · Escolha</b>Veja os modelos e toque no que gostou.</div><div><b>2 · Personalize</b>Nome, cor, texto ou logo, do seu jeito.</div><div><b>3 · Peça no WhatsApp</b>O pedido já vai pronto. Confirmamos valor e prazo.</div></div>
-  <div class="pz-controles">
-    <div class="pz-abas" id="abas"></div>
-    <select id="selOrdem" aria-label="Ordenar"><option value="rel">Ordenar: destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">A → Z</option></select>
-    <input id="busca" type="search" placeholder="🔍 Buscar produto..." aria-label="Buscar produto">
-  </div>
-  <div class="pz-cont" id="contagem"></div>
-  <div class="pz-grade" id="grade"><div class="pz-vazio">Carregando produtos…</div></div>
-</div>
-
-<section id="pagProd" aria-label="Detalhes do produto"></section>
-
-<section id="exemplos" aria-labelledby="exemplosTit">
+<section id="destaques" hidden>
   <div class="wrap">
-    <div class="titulo-sec"><span class="peq">Feito sob medida</span><h2 id="exemplosTit">Modelos personalizados de exemplo</h2><p>Veja alguns trabalhos e peça um parecido, com o seu nome, a sua logo e as suas cores. O orçamento é pelo WhatsApp.</p></div>
-    <div class="pz-grade" id="gradeExemplos"></div>
+    <div class="tit"><div><span class="peq">Em evidência</span><h2>Destaques da loja</h2></div></div>
+    <div class="rola" id="rolaDest"></div>
   </div>
 </section>
 
-<section>
+<section id="vitrine">
   <div class="wrap">
-    <div class="titulo-sec"><span class="peq">Para todo tipo de ocasião</span><h2>Onde um personalizado faz diferença</h2></div>
-    <div class="usos">
-      <div class="uso"><span class="ic">🏢</span><b>Empresas</b><p>Tempo de casa, metas batidas, lançamentos, equipe destaque do mês.</p></div>
-      <div class="uso"><span class="ic">⚽</span><b>Esportes e torneios</b><p>Campeonatos, peladas, corridas, e-sports e premiações de escolinhas.</p></div>
-      <div class="uso"><span class="ic">🎓</span><b>Formaturas e escolas</b><p>Homenagens a professores, turmas e melhores alunos.</p></div>
-      <div class="uso"><span class="ic">⛪</span><b>Igrejas e clubes</b><p>Reconhecimento de voluntários, aniversários e confraternizações.</p></div>
-      <div class="uso"><span class="ic">🎁</span><b>Brindes e lembranças</b><p>Chaveiros, placas e peças com o nome ou a marca do seu evento.</p></div>
+    <div class="tit"><div><span class="peq">Catálogo</span><h2>Todos os produtos</h2></div></div>
+    <div class="cat">
+      <aside class="lado" aria-label="Filtros">
+        <div><h4>Categorias</h4><ul id="ladoCats"></ul></div>
+        <div><h4>Mostrar</h4>
+          <label class="ck"><input type="checkbox" id="fPronta"> Pronta entrega</label>
+          <label class="ck"><input type="checkbox" id="fPers"> Personalizáveis</label>
+        </div>
+      </aside>
+      <div>
+        <div class="barra"><span class="n" id="contagem"></span>
+          <select id="selOrdem" aria-label="Ordenar"><option value="rel">Destaques primeiro</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">A → Z</option></select></div>
+        <div class="grade" id="grade"><div class="vazio">Carregando produtos…</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section style="background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)">
+<section class="trof" id="trofeus">
   <div class="wrap">
-    <div class="titulo-sec"><span class="peq">Por que em 3D?</span><h2>Mais liberdade que o troféu comum</h2></div>
-    <div class="rolagem">
-      <table class="comp">
-        <thead><tr><th></th><th>Acrílico</th><th>Metal fundido</th><th class="dest">Impressão 3D</th></tr></thead>
-        <tbody>
-          <tr><td><b>Formato</b></td><td>Cortes retos e simples</td><td>Depende de molde</td><td class="dest">Formas criativas, até com a sua marca</td></tr>
-          <tr><td><b>Quantidade</b></td><td>Costuma ter pedido mínimo</td><td>Compensa só em grandes lotes</td><td class="dest">Serve para uma unidade ou para um lote</td></tr>
-          <tr><td><b>Personalização</b></td><td>Gravação limitada</td><td>Gravação sob consulta</td><td class="dest">Cor, texto e logo à escolha</td></tr>
-          <tr><td><b>Peso</b></td><td>Leve e frágil</td><td>Pesado</td><td class="dest">Leve e resistente</td></tr>
-        </tbody>
-      </table>
+    <div class="tx">
+      <h2>Troféus <em>personalizados em 3D</em></h2>
+      <p>Com a sua logo, nas suas cores. Para grupos, eventos, campeonatos e empresas.</p>
+      <ul><li>Sua logo</li><li>Suas cores</li><li>Seu texto</li></ul>
+      <a class="btn" id="zapTrofeus" href="#" target="_blank" rel="noopener">💬 Pedir orçamento de troféus</a>
+    </div>
+    <div class="ft"><img src="../media/trofeu-personalizado.png" alt="Troféu personalizado impresso em 3D, multicolorido, com base preta" width="1320" height="1429" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="ex" id="exemplos" hidden>
+  <div class="wrap">
+    <div class="tit"><div><span class="peq">Feito sob medida</span><h2>Trabalhos que já fizemos</h2><p>Veja alguns modelos e peça um parecido, com o seu nome, a sua logo e as suas cores. O orçamento é pelo WhatsApp.</p></div></div>
+    <div class="exg" id="gradeExemplos"></div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="tit"><div><span class="peq">Simples assim</span><h2>Como pedir</h2></div></div>
+    <div class="passos">
+      <div class="passo"><b>Escolha</b><p>Navegue pelos produtos e toque no que você gostou.</p></div>
+      <div class="passo"><b>Personalize</b><p>Nome, cor, texto ou logo, do seu jeito.</p></div>
+      <div class="passo"><b>Peça no WhatsApp</b><p>O pedido já vai pronto. Confirmamos valor e prazo antes de produzir.</p></div>
     </div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap" style="max-width:800px">
-    <div class="titulo-sec"><span class="peq">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:820px">
+    <div class="tit"><div><span class="peq">Dúvidas</span><h2>Perguntas frequentes</h2></div></div>
     <details class="faq"><summary>Como funciona o pedido?</summary><p>Você escolhe um produto ou um modelo de exemplo e envia o pedido pelo WhatsApp. Nós conferimos os detalhes, passamos o valor e o prazo, e só começamos a produzir depois da sua aprovação.</p></details>
     <details class="faq"><summary>Posso pedir só uma unidade?</summary><p>Pode. Informe a quantidade que precisa, seja uma peça ou um lote para um evento, e fazemos o orçamento para esse número.</p></details>
-    <details class="faq"><summary>Como coloco minha logo?</summary><p>Marque a opção “Tenho uma logo ou arte” e, na conversa do WhatsApp, envie a imagem (PNG ou JPG; se tiver, vetor também ajuda). Nós avaliamos como aplicar na peça.</p></details>
+    <details class="faq"><summary>Como coloco minha logo?</summary><p>Marque a opção “Tenho logo ou arte” e, na conversa do WhatsApp, envie a imagem (PNG ou JPG; se tiver, vetor também ajuda). Nós avaliamos como aplicar na peça.</p></details>
     <details class="faq"><summary>Quais cores existem?</summary><p>Trabalhamos com vários filamentos, então se precisar de um tom específico, escreva nas observações e confirmamos a disponibilidade.</p></details>
-    <details class="faq"><summary>Qual é o prazo?</summary><p>Depende do tamanho, da quantidade e da fila de produção. Se você tem uma data de evento, informe no campo de prazo para avisarmos logo se dá certo.</p></details>
+    <details class="faq"><summary>Qual é o prazo?</summary><p>Depende do tamanho, da quantidade e da fila de produção. Se você tem uma data de evento, informe nas observações para avisarmos logo se dá certo.</p></details>
     <details class="faq"><summary>Vocês criam um formato exclusivo?</summary><p>Criamos sim. Chame no WhatsApp e conte o que imagina. Podemos modelar uma peça única para a sua marca ou ocasião.</p></details>
     <details class="faq"><summary>O material resiste?</summary><p>As peças são impressas em filamentos resistentes, como PETG, próprios para uso e exposição. Só evite deixar dentro de carro fechado ao sol por muito tempo.</p></details>
   </div>
 </section>
 
 <section style="padding-top:0">
-  <div class="wrap">
-    <div class="final">
-      <h2>Ficou com alguma dúvida?</h2>
-      <p>Fale com a gente. Ajudamos a escolher o formato, o tamanho e a quantidade certa para o seu evento.</p>
-      <a class="btn btn-verde" id="zapFinal" href="#">💬 Chamar no WhatsApp</a>
-    </div>
-  </div>
+  <div class="wrap"><div class="final"><h2>Ficou com alguma dúvida?</h2><p>Fale com a gente. Ajudamos a escolher o formato, o tamanho e a quantidade certa para o seu evento.</p><a class="btn zap" id="zapFinal" href="#" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a></div></div>
 </section>
+
+<section id="pagProd" aria-label="Detalhes do produto"><div class="wrap" id="ppConteudo"></div></section>
 </main>
 
-<footer class="pz-rodape">
-  <div class="links"><a href="../?site=1">🏠 Início do site</a><a id="lnkZap" href="#" target="_blank" rel="noopener">💬 WhatsApp</a><a href="https://instagram.com/cliente3d" target="_blank" rel="noopener">📸 @cliente3d</a><a href="#exemplos">💬 Modelos personalizados</a></div>
-  <p><b>Cliente 3D</b> · peças personalizadas impressas em 3D · <a href="../?site=1">Conheça o app para quem tem impressora 3D</a></p>
-  <p>© <span id="ano"></span> Cliente 3D. Imagens ilustrativas.</p>
+<footer>
+  <div class="wrap">
+    <p><a href="../?site=1">Início do site</a><a id="lnkZap" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/cliente3d" target="_blank" rel="noopener">@cliente3d</a></p>
+    <p><b>Cliente 3D</b> · peças personalizadas impressas em 3D · <a href="../?site=1">Conheça o app para quem tem impressora 3D</a></p>
+    <p>© <span id="ano"></span> Cliente 3D. Imagens ilustrativas.</p>
+  </div>
 </footer>
+<a class="zap-flut" id="zapFlut" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬 WhatsApp</a>
 
-<a class="zap-flutuante" id="zapFlut" href="#" aria-label="Falar no WhatsApp">💬 WhatsApp</a>
-
-<div class="pz-veu" id="veu"></div>
-<aside class="pz-gaveta" id="gaveta" aria-label="Meu pedido">
-  <div class="g-topo"><h3 id="gTitulo">🛒 Meu pedido</h3><button class="pz-ic" id="gFechar" type="button" aria-label="Fechar">✕</button></div>
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Meu pedido">
+  <div class="g-topo"><h3>🛒 Meu pedido</h3><button class="ib" id="gFechar" type="button" aria-label="Fechar">✕</button></div>
   <div class="g-itens" id="gItens"></div>
   <div class="g-rodape" id="gRodape"></div>
 </aside>
-<div class="pz-toast" id="toast"></div>
+<div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -460,17 +334,8 @@
   var WHATS = '5547984988380', UID_LOJA = 'M6ftG5GlyYQXnbaD3DYQtvjEo2N2', CHAVE = 'c3d_pedido_v1', CHFAV = 'c3d_favs_v1';
   var CATS = ['Troféus', 'Brindes', 'Chaveiros', 'Acessórios para casa', 'Projetos', 'Decoração', 'Outros'];
   var ICONES = { 'Troféus': '🏆', 'Brindes': '🎁', 'Chaveiros': '🔑', 'Acessórios para casa': '🏠', 'Projetos': '🧩', 'Decoração': '✨', 'Outros': '📦' };
-  var ICO = {
-    'Troféus': '<svg viewBox="0 0 52 52"><path d="M15 8h22v13c0 8-5 13-11 13s-11-5-11-13z" fill="#f59e0b"/><path d="M15 12H8c0 7 3 11 8 12M37 12h7c0 7-3 11-8 12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><rect x="23" y="33" width="6" height="6" fill="#d97706"/><rect x="15" y="38" width="22" height="6" rx="2" fill="#14263a"/></svg>',
-    'Brindes': '<svg viewBox="0 0 52 52"><rect x="8" y="20" width="36" height="24" rx="4" fill="#12b3a8"/><rect x="6" y="14" width="40" height="9" rx="3" fill="#5eead4"/><rect x="23" y="14" width="6" height="30" fill="#fde68a"/><path d="M26 14c-4-8-12-6-10-2s8 3 10 2zM26 14c4-8 12-6 10-2s-8 3-10 2z" fill="#f2603a"/></svg>',
-    'Chaveiros': '<svg viewBox="0 0 52 52"><circle cx="26" cy="10" r="6" fill="none" stroke="#94a3b8" stroke-width="3"/><path d="M26 16v6" stroke="#94a3b8" stroke-width="3"/><rect x="11" y="22" width="30" height="24" rx="8" fill="#f2603a"/><text x="26" y="41" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="17" fill="#fff">A</text></svg>',
-    'Acessórios para casa': '<svg viewBox="0 0 52 52"><path d="M8 24L26 8l18 16v20H8z" fill="#12b3a8"/><rect x="21" y="30" width="10" height="14" rx="2" fill="#fff"/><path d="M5 25L26 6l21 19" fill="none" stroke="#0b857c" stroke-width="3" stroke-linecap="round"/></svg>',
-    'Projetos': '<svg viewBox="0 0 52 52"><path d="M8 20h14v-6a5 5 0 0 1 10 0v6h12v12h-6a5 5 0 0 0 0 10h6v4H8z" fill="#14263a"/></svg>',
-    'Decoração': '<svg viewBox="0 0 52 52"><path d="M18 22h16l-3 22H21z" fill="#fdba74"/><rect x="16" y="18" width="20" height="6" rx="3" fill="#f2603a"/><path d="M26 18c-1-8-6-10-10-10 1 6 4 9 10 10zM26 18c1-9 6-11 11-10-1 7-5 10-11 10z" fill="#34d399"/></svg>',
-    'Outros': '<svg viewBox="0 0 52 52"><path d="M26 6l18 10v20L26 46 8 36V16z" fill="#f59e0b"/><path d="M26 6l18 10-18 10L8 16z" fill="#fcd34d"/><path d="M26 26v20" stroke="#b45309" stroke-width="2"/></svg>'
-  };
   var COR_HEX = { 'preto': '#1f2937', 'branco': '#f8fafc', 'azul': '#2563eb', 'azul claro': '#38bdf8', 'azul marinho': '#1e3a8a', 'vermelho': '#dc2626', 'verde': '#16a34a', 'verde claro': '#86efac', 'amarelo': '#facc15', 'laranja': '#f97316', 'rosa': '#ec4899', 'roxo': '#7c3aed', 'lilás': '#c4b5fd', 'cinza': '#94a3b8', 'marrom': '#92400e', 'bege': '#e7d3b0', 'dourado': '#d4a017', 'dourada': '#d4a017', 'prata': '#cbd5e1', 'prateado': '#cbd5e1', 'bronze': '#b4783c', 'madeira': '#a16a3a', 'transparente': '#e2e8f0', 'vinho': '#7f1d1d', 'turquesa': '#14b8a6' };
-  var exemplos = [], produtos = [], catAtual = 'Todos', busca = '', ordem = 'rel', carrinho = [], favs = [], scrollVolta = 0;
+  var exemplos = [], produtos = [], catAtual = 'Todos', busca = '', ordem = 'rel', fPronta = false, fPers = false, carrinho = [], favs = [], scrollVolta = 0, pagAtual = null;
   try { carrinho = JSON.parse(localStorage.getItem(CHAVE) || '[]') || []; } catch (e) { carrinho = []; }
   try { favs = JSON.parse(localStorage.getItem(CHFAV) || '[]') || []; } catch (e) { favs = []; }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(carrinho)); localStorage.setItem(CHFAV, JSON.stringify(favs)); } catch (e) {} }
@@ -484,87 +349,95 @@
     return String(txt || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
       var i = l.indexOf(':'); if (i < 0) return { nome: l, lista: null };
       var lista = l.slice(i + 1).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-      return lista.length ? { nome: l.slice(0, i).trim(), lista: lista } : { nome: l.slice(0, i).trim(), lista: null };
+      return { nome: l.slice(0, i).trim(), lista: lista.length ? lista : null };
     });
   }
   function coresDe(p) { var o = p.opcoes.filter(function (x) { return x.lista && /cor/i.test(x.nome); })[0]; return o ? o.lista : []; }
   function isFav(id) { return favs.indexOf(id) >= 0; }
-  function pintarContadores() {
-    var n = carrinho.reduce(function (a, i) { return a + i.qtd; }, 0); $('nCarrinho').textContent = n; $('nFavs').textContent = favs.length;
-  }
-  // ---------- lista
-  function pintarAbas() {
+  function pintarContadores() { $('nCarrinho').textContent = carrinho.reduce(function (a, i) { return a + i.qtd; }, 0); $('nFavs').textContent = favs.length; }
+  function bolinhas(cs) { var cb = el('div', 'cores'); cs.slice(0, 7).forEach(function (n) { var i = document.createElement('i'); i.style.background = COR_HEX[n.toLowerCase()] || '#cbd5e1'; i.title = n; cb.appendChild(i); }); return cb; }
+  function precoEl(p) { var pr = el('div', 'pr'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', 'a partir de')); } else pr.appendChild(el('small', '', 'Valor sob consulta')); return pr; }
+
+  // ---------- navegação e filtros
+  function pintarNavegacao() {
     var usadas = CATS.filter(function (c) { return produtos.some(function (p) { return p.cat === c; }); });
-    var box = $('abas'); box.textContent = '';
     var itens = [['Todos', produtos.length]].concat(usadas.map(function (c) { return [c, produtos.filter(function (p) { return p.cat === c; }).length]; }));
     if (favs.length) itens.push(['Favoritos', produtos.filter(function (p) { return isFav(p.id); }).length]);
+    var nav = $('catNav'), lado = $('ladoCats'); nav.textContent = ''; lado.textContent = '';
     itens.forEach(function (it) {
-      var b = el('button', 'pz-aba' + (it[0] === catAtual ? ' ativa' : '')); b.type = 'button';
-      if (ICO[it[0]]) { var sp = document.createElement('span'); sp.innerHTML = ICO[it[0]]; b.appendChild(sp.firstChild); } else if (it[0] === 'Favoritos') b.appendChild(document.createTextNode('❤️'));
-      b.appendChild(document.createTextNode(it[0])); b.appendChild(el('small', '', it[1]));
-      b.onclick = function () { catAtual = it[0]; pintarAbas(); pintarGrade(); }; box.appendChild(b);
+      var on = it[0] === catAtual, ir = function () { catAtual = it[0]; if (document.body.classList.contains('pp-aberta')) voltarLoja(true); pintarNavegacao(); pintarGrade(); if (nav.contains(this)) $('vitrine').scrollIntoView(); };
+      var b = el('button', on ? 'on' : '', (it[0] === 'Favoritos' ? '❤️ ' : '') + it[0]); b.type = 'button'; b.onclick = ir; nav.appendChild(b);
+      var li = document.createElement('li'), b2 = el('button', on ? 'on' : '', it[0]); b2.type = 'button'; b2.appendChild(el('small', '', it[1])); b2.onclick = ir; li.appendChild(b2); lado.appendChild(li);
     });
   }
   function filtrados() {
     var t = busca.trim().toLowerCase();
-    var l = produtos.filter(function (p) { return (catAtual === 'Todos' || (catAtual === 'Favoritos' ? isFav(p.id) : p.cat === catAtual)) && (!t || p.nome.toLowerCase().indexOf(t) >= 0 || p.desc.toLowerCase().indexOf(t) >= 0 || p.cat.toLowerCase().indexOf(t) >= 0); });
+    var l = produtos.filter(function (p) {
+      if (catAtual === 'Favoritos' ? !isFav(p.id) : (catAtual !== 'Todos' && p.cat !== catAtual)) return false;
+      if (fPronta && !(p.estoque > 0)) return false; if (fPers && !p.opcoes.length) return false;
+      return !t || p.nome.toLowerCase().indexOf(t) >= 0 || p.desc.toLowerCase().indexOf(t) >= 0 || p.cat.toLowerCase().indexOf(t) >= 0;
+    });
     if (ordem === 'menor') l.sort(function (a, b) { return a.preco - b.preco; });
     else if (ordem === 'maior') l.sort(function (a, b) { return b.preco - a.preco; });
     else if (ordem === 'az') l.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+    else l.sort(function (a, b) { return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0) || a.ordem - b.ordem || a.nome.localeCompare(b.nome, 'pt-BR'); });
     return l;
+  }
+  function cartao(p) {
+    var c = el('article', 'card');
+    var f = el('button', 'cf'); f.type = 'button'; f.setAttribute('aria-label', 'Ver ' + p.nome); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.onclick = function () { abrirProduto(p.id); };
+    f.appendChild(el('span', 'chip', p.cat));
+    var fv = el('span', 'fav', isFav(p.id) ? '❤️' : '🤍'); fv.setAttribute('role', 'button'); fv.setAttribute('aria-label', 'Favoritar'); fv.onclick = function (e) { e.stopPropagation(); alternaFav(p.id); }; f.appendChild(fv);
+    f.appendChild(el('span', 'ver', p.opcoes.length ? 'Personalizar →' : 'Ver detalhes →')); c.appendChild(f);
+    var b = el('div', 'cc'), h = el('h3', '', p.nome); h.setAttribute('role', 'link'); h.tabIndex = 0; h.onclick = function () { abrirProduto(p.id); }; h.onkeydown = function (e) { if (e.key === 'Enter') abrirProduto(p.id); }; b.appendChild(h);
+    var m = el('div', 'meta'); m.appendChild(el('span', 'd' + (p.estoque > 0 ? '' : ' enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); if (p.opcoes.length) m.appendChild(el('span', '', 'Personalizável')); b.appendChild(m);
+    var cs = coresDe(p); if (cs.length) b.appendChild(bolinhas(cs));
+    if (p.desc) b.appendChild(el('div', 'dsc', p.desc));
+    b.appendChild(precoEl(p));
+    var bt = el('button', 'btn', ''); bt.type = 'button';
+    if (p.opcoes.length) { bt.textContent = 'Personalizar'; bt.onclick = function () { abrirProduto(p.id); }; } else { rotuloAdd(bt); bt.onclick = function () { adicionarDireto(p, bt); }; }
+    b.appendChild(bt); c.appendChild(b); return c;
   }
   function pintarGrade() {
     var g = $('grade'); g.textContent = ''; var lista = filtrados();
     $('contagem').textContent = produtos.length ? lista.length + (lista.length === 1 ? ' produto' : ' produtos') : '';
-    if (!lista.length) { g.appendChild(el('div', 'pz-vazio', produtos.length ? 'Nada por aqui. Tente outra busca, veja os modelos personalizados ou chame no WhatsApp.' : 'Em breve novos produtos por aqui. Enquanto isso, veja os modelos personalizados abaixo ou chame no WhatsApp!')); return; }
-    lista.forEach(function (p) {
-      var c = el('div', 'pz-card');
-      var f = el('button', 'pz-foto'); f.type = 'button'; f.setAttribute('aria-label', 'Ver ' + p.nome); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.onclick = function () { abrirProduto(p.id); };
-      f.appendChild(el('span', 'pz-chip', p.cat));
-      f.appendChild(el('span', 'pz-badge-est' + (p.estoque > 0 ? '' : ' enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda'));
-      var fv = el('button', 'pz-fav', isFav(p.id) ? '❤️' : '🤍'); fv.type = 'button'; fv.setAttribute('aria-label', 'Favoritar'); fv.onclick = function (e) { e.stopPropagation(); alternaFav(p.id); }; f.appendChild(fv); c.appendChild(f);
-      var inf = el('div', 'pz-info');
-      var nm = el('button', 'pz-nome', p.nome); nm.type = 'button'; nm.onclick = function () { abrirProduto(p.id); }; inf.appendChild(nm);
-      var cs = coresDe(p), meta = [p.opcoes.length ? 'Personalizável' : 'Modelo pronto']; if (cs.length) meta.push(cs.length + ' cores disponíveis');
-      inf.appendChild(el('div', 'pz-meta', meta.join(' · ')));
-      if (cs.length) { var cb = el('div', 'pz-cores'); cs.slice(0, 8).forEach(function (n) { var i = document.createElement('i'); i.style.background = COR_HEX[n.toLowerCase()] || '#cbd5e1'; i.title = n; cb.appendChild(i); }); inf.appendChild(cb); }
-      var pr = el('div', 'pz-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(el('small', '', 'Valor sob consulta')); inf.appendChild(pr);
-      if (p.desc) inf.appendChild(el('div', 'pz-desc', p.desc));
-      var bt = el('button', 'pz-btn', p.opcoes.length ? 'Personalizar' : ''); bt.type = 'button'; if (!p.opcoes.length) rotuloAdd(bt);
-      bt.onclick = p.opcoes.length ? function () { abrirProduto(p.id); } : function () { adicionarDireto(p, bt); };
-      inf.appendChild(bt);
-      c.appendChild(inf); g.appendChild(c);
-    });
+    if (!lista.length) { g.appendChild(el('div', 'vazio', produtos.length ? 'Nada por aqui. Tente outra busca ou chame no WhatsApp.' : 'Em breve novos produtos por aqui. Enquanto isso, chame no WhatsApp e peça o seu orçamento!')); return; }
+    lista.forEach(function (p) { g.appendChild(cartao(p)); });
   }
-  // Modelos personalizados de exemplo: vitrine, só orçamento no WhatsApp (sem carrinho)
+  function pintarDestaques() {
+    var d = produtos.filter(function (p) { return p.destaque; }).sort(function (a, b) { return a.ordem - b.ordem; });
+    $('destaques').hidden = !d.length; var r = $('rolaDest'); r.textContent = ''; d.forEach(function (p) { r.appendChild(cartao(p)); });
+  }
+  function pintarMosaico() {
+    var m = $('mosaico'); m.textContent = '';
+    var base = produtos.filter(function (p) { return p.destaque && srcOk(p.foto); }); produtos.forEach(function (p) { if (base.length < 3 && srcOk(p.foto) && base.indexOf(p) < 0) base.push(p); });
+    var fallback = [['🏆', 'Troféus'], ['🔑', 'Chaveiros'], ['🎁', 'Brindes']];
+    for (var i = 0; i < 3; i++) {
+      var p = base[i], t = p ? el('button', '') : el('div', ''); if (p) { t.type = 'button'; t.setAttribute('aria-label', 'Ver ' + p.nome); t.onclick = (function (id) { return function () { abrirProduto(id); }; })(p.id); t.appendChild(img(p.foto, p.nome)); t.appendChild(el('span', 'leg', p.nome)); } else { t.textContent = fallback[i][0]; t.appendChild(el('span', 'leg', fallback[i][1])); }
+      m.appendChild(t);
+    }
+  }
   function pintarExemplos() {
-    var g = $('gradeExemplos'); g.textContent = '';
-    var lista = exemplos.length ? exemplos : [{ id: '', nome: 'Troféu personalizado', foto: '../media/trofeu-personalizado.png', cat: 'Troféus', desc: 'Com a sua logo, nas suas cores. Para grupos, eventos, campeonatos e empresas.' }];
-    lista.forEach(function (p) {
-      var c = el('div', 'pz-card pz-exemplo');
-      var f = el('div', 'pz-foto'); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.appendChild(el('span', 'pz-chip', p.cat)); f.appendChild(el('span', 'pz-badge-est enc', 'Sob encomenda')); c.appendChild(f);
-      var inf = el('div', 'pz-info');
-      inf.appendChild(el('div', 'pz-nome', p.nome));
-      inf.appendChild(el('div', 'pz-meta', 'Exemplo · feito sob medida'));
-      if (p.desc) inf.appendChild(el('div', 'pz-desc', p.desc));
-      var a = el('a', 'pz-btn zap', '💬 Pedir orçamento');
-      a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vi o modelo de exemplo “' + p.nome + '” na loja da Cliente 3D e quero um orçamento de um personalizado parecido.');
-      a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Pedir orçamento de ' + p.nome + ' no WhatsApp');
-      inf.appendChild(a); c.appendChild(inf); g.appendChild(c);
+    $('exemplos').hidden = !exemplos.length; var g = $('gradeExemplos'); g.textContent = '';
+    exemplos.forEach(function (p) {
+      var c = el('article', 'card'), f = el('div', 'cf'); f.appendChild(img(p.foto, p.nome, ICONES[p.cat])); f.appendChild(el('span', 'chip', p.cat)); c.appendChild(f);
+      var b = el('div', 'cc'); b.appendChild(el('h3', '', p.nome)); if (p.desc) b.appendChild(el('div', 'dsc', p.desc));
+      var a = el('a', 'btn zap', '💬 Pedir um parecido'); a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vi o modelo “' + p.nome + '” na loja da Cliente 3D e quero um orçamento de um personalizado parecido.'); a.target = '_blank'; a.rel = 'noopener';
+      b.appendChild(a); c.appendChild(b); g.appendChild(c);
     });
   }
-  // Modelo pronto (sem opções): vai direto para o carrinho, somando se já estiver lá
   function adicionarDireto(p, bt) {
     var ja = carrinho.filter(function (it) { return it.id === p.id && !Object.keys(it.opcoes || {}).length && !it.obs; })[0];
     if (ja) ja.qtd = Math.min(999, (ja.qtd || 1) + 1);
     else carrinho.push({ id: p.id, nome: p.nome, preco: p.preco, foto: srcOk(p.foto) && p.foto.length < 200000 ? p.foto : '', opcoes: {}, obs: '', qtd: 1 });
-    salvar(); pintarContadores(); toast('Adicionado ao carrinho ✓');
+    salvar(); pintarContadores(); toast('Adicionado ao pedido ✓');
     if (bt) { bt.textContent = '✓ Adicionado'; bt.classList.add('ok'); setTimeout(function () { rotuloAdd(bt); bt.classList.remove('ok'); }, 1400); }
   }
-  function rotuloAdd(bt) { bt.textContent = '🛒 Adicionar'; bt.appendChild(el('span', 'lg', ' ao carrinho')); bt.setAttribute('aria-label', 'Adicionar ao carrinho'); }
-  function alternaFav(id) { var i = favs.indexOf(id); if (i >= 0) favs.splice(i, 1); else { favs.push(id); toast('❤️ Adicionado aos favoritos'); } salvar(); pintarContadores(); if (catAtual === 'Favoritos' && !favs.length) catAtual = 'Todos'; pintarAbas(); if (document.body.classList.contains('pp-aberta')) { var p = produtos.filter(function (z) { return z.id === pagAtual; })[0]; if (p) pintarProduto(p); } else pintarGrade(); }
+  function rotuloAdd(bt) { bt.textContent = 'Adicionar ao pedido'; }
+  function repintar() { pintarNavegacao(); pintarGrade(); pintarDestaques(); if (document.body.classList.contains('pp-aberta')) { var p = produtos.filter(function (z) { return z.id === pagAtual; })[0]; if (p) pintarProduto(p); } }
+  function alternaFav(id) { var i = favs.indexOf(id); if (i >= 0) favs.splice(i, 1); else { favs.push(id); toast('❤️ Adicionado aos favoritos'); } salvar(); pintarContadores(); if (catAtual === 'Favoritos' && !favs.length) catAtual = 'Todos'; repintar(); }
+
   // ---------- página do produto
-  var pagAtual = null;
   function abrirProduto(id, semHistorico) {
     var p = produtos.filter(function (z) { return z.id === id; })[0]; if (!p) return;
     if (!document.body.classList.contains('pp-aberta')) scrollVolta = window.pageYOffset;
@@ -579,31 +452,34 @@
   }
   window.addEventListener('popstate', function () { var id = new URLSearchParams(location.search).get('produto'); if (id) abrirProduto(id, true); else if (document.body.classList.contains('pp-aberta')) voltarLoja(true); });
   function pintarProduto(p) {
-    var box = $('pagProd'); box.textContent = '';
-    var tp = el('div', 'pp-topo'), vb = el('button', 'pz-btn sec', '← Voltar à loja'); vb.type = 'button'; vb.onclick = function () { voltarLoja(); }; tp.appendChild(vb); box.appendChild(tp);
+    var box = $('ppConteudo'); box.textContent = '';
+    var vb = el('button', 'pp-voltar', '← Voltar à loja'); vb.type = 'button'; vb.onclick = function () { voltarLoja(); }; box.appendChild(vb);
     var gr = el('div', 'pp-grid'); box.appendChild(gr);
     var fo = el('div', 'pp-foto'); if (srcOk(p.foto) && p.foto.length < 400000) fo.style.setProperty('--bg', 'url("' + p.foto + '")'); fo.appendChild(img(p.foto, p.nome, ICONES[p.cat])); gr.appendChild(fo);
     var info = el('div', 'pp-info'); gr.appendChild(info);
-    info.appendChild(el('span', 'pz-col', p.cat)); info.appendChild(el('h1', '', p.nome));
-    var pr = el('div', 'pp-preco'); if (p.preco > 0) { if (p.opcoes.length) pr.appendChild(el('small', '', 'a partir de ')); pr.appendChild(document.createTextNode(brl(p.preco))); } else pr.appendChild(document.createTextNode('Valor sob consulta')); info.appendChild(pr);
-    var sl = el('div', 'pz-selos'); sl.style.cssText = 'position:static;flex-direction:row;flex-wrap:wrap'; if (p.opcoes.length) sl.appendChild(el('span', 'pz-selo pers', '🎨 Personalizável')); sl.appendChild(el('span', 'pz-selo ' + (p.estoque > 0 ? 'est' : 'enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); info.appendChild(sl);
+    info.appendChild(el('span', 'pp-col', p.cat)); info.appendChild(el('h1', '', p.nome));
+    var pr = el('div', 'pp-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(document.createTextNode('Valor sob consulta')); info.appendChild(pr);
+    var sl = el('div', 'selos'); if (p.opcoes.length) sl.appendChild(el('span', 'selo p', '🎨 Personalizável')); sl.appendChild(el('span', 'selo', p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); info.appendChild(sl);
+    if (p.desc) info.appendChild(el('div', 'pp-desc', p.desc));
+    var caixa = el('div', 'pp-box'); info.appendChild(caixa);
     var campos = [];
     p.opcoes.forEach(function (o, i) {
-      var l = el('label', 'ro', o.nome); l.setAttribute('for', 'op' + i); info.appendChild(l);
+      var l = el('label', 'ro', o.nome); l.setAttribute('for', 'op' + i); caixa.appendChild(l);
       if (o.lista && /cor/i.test(o.nome)) {
         var sw = el('div', 'sw'), hid = { value: o.lista[0], tagName: 'HIDDEN' }; sw.id = 'op' + i; sw.setAttribute('role', 'group');
         o.lista.forEach(function (v, k) { var b = el('button'); b.type = 'button'; var sp = document.createElement('i'); sp.style.background = COR_HEX[v.toLowerCase()] || '#cbd5e1'; b.appendChild(sp); b.appendChild(document.createTextNode(v)); b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false'); b.onclick = function () { hid.value = v; sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }; sw.appendChild(b); });
-        info.appendChild(sw); campos.push({ nome: o.nome, c: hid }); return;
+        caixa.appendChild(sw); campos.push({ nome: o.nome, c: hid }); return;
       }
       var c; if (o.lista) { c = document.createElement('select'); o.lista.forEach(function (v) { var op = document.createElement('option'); op.textContent = v; c.appendChild(op); }); } else { c = document.createElement('input'); c.type = 'text'; c.maxLength = 80; c.placeholder = 'Digite aqui'; }
-      c.id = 'op' + i; info.appendChild(c); campos.push({ nome: o.nome, c: c });
+      c.id = 'op' + i; caixa.appendChild(c); campos.push({ nome: o.nome, c: c });
     });
-    var obs = document.createElement('textarea'); obs.rows = 2; obs.maxLength = 300; obs.id = 'opObs'; obs.placeholder = 'Observações (prazo, detalhes da arte...)';
-    var lo = el('label', 'ro', 'Observações (opcional)'); lo.setAttribute('for', 'opObs'); info.appendChild(lo); info.appendChild(obs);
-    var lg = el('label', 'chk'), lgc = document.createElement('input'); lgc.type = 'checkbox'; lg.appendChild(lgc); lg.appendChild(el('span', '', 'Tenho logo ou arte para enviar. Mando pela conversa do WhatsApp.')); info.appendChild(lg);
+    var obs = document.createElement('textarea'); obs.rows = 2; obs.maxLength = 300; obs.id = 'opObs'; obs.placeholder = 'Prazo, detalhes da arte…';
+    var lo = el('label', 'ro', 'Observações (opcional)'); lo.setAttribute('for', 'opObs'); caixa.appendChild(lo); caixa.appendChild(obs);
+    var lgc = document.createElement('input'); lgc.type = 'checkbox';
+    if (p.opcoes.length) { var lg = el('label', 'chk'); lg.appendChild(lgc); lg.appendChild(el('span', '', 'Tenho logo ou arte para enviar. Mando pela conversa do WhatsApp.')); caixa.appendChild(lg); }
     var q = el('div', 'pp-qtd'), m = el('button', '', '−'), n = el('b', '', '1'), mais = el('button', '', '+'); m.type = mais.type = 'button'; var qtd = 1;
-    q.appendChild(el('span', '', 'Quantidade')); q.appendChild(m); q.appendChild(n); q.appendChild(mais); info.appendChild(q);
-    var tt = el('div', 'pp-total'), tv = document.createElement('b'); tt.appendChild(el('span', '', 'Total')); tt.appendChild(tv); info.appendChild(tt);
+    q.appendChild(el('span', '', 'Quantidade')); q.appendChild(m); q.appendChild(n); q.appendChild(mais); caixa.appendChild(q);
+    var tt = el('div', 'pp-total'), tv = document.createElement('b'); tt.appendChild(el('span', '', 'Total')); tt.appendChild(tv); caixa.appendChild(tt);
     function atual() { n.textContent = qtd; tv.textContent = p.preco > 0 ? brl(p.preco * qtd) : 'Sob consulta'; }
     m.onclick = function () { qtd = Math.max(1, qtd - 1); atual(); }; mais.onclick = function () { qtd = Math.min(999, qtd + 1); atual(); }; atual();
     function montar() {
@@ -613,16 +489,16 @@
       if (lgc.checked) vals['Logo/arte'] = 'vou enviar pelo WhatsApp';
       return { id: p.id, nome: p.nome, preco: p.preco, foto: srcOk(p.foto) && p.foto.length < 200000 ? p.foto : '', opcoes: vals, obs: obs.value.trim(), qtd: qtd };
     }
-    var ac = el('div', 'pp-acoes'), add = el('button', 'pz-btn', 'Adicionar 🛒'), zap = el('button', 'pz-btn zap', '💬 Pedir só este'); add.type = zap.type = 'button';
+    var ac = el('div', 'pp-ac'), add = el('button', 'btn pri', 'Adicionar ao pedido'), zap = el('button', 'btn zap', '💬 Pedir só este'); add.type = zap.type = 'button';
     add.onclick = function () { var it = montar(); if (!it) return; carrinho.push(it); salvar(); pintarContadores(); toast('Adicionado ao pedido ✓'); abrirGaveta(); };
     zap.onclick = function () { var it = montar(); if (!it) return; window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagem([it])), '_blank', 'noopener'); };
-    ac.appendChild(add); ac.appendChild(zap); info.appendChild(ac);
-    var ac2 = el('div', 'pp-acoes'), fv = el('button', 'pz-btn sec', isFav(p.id) ? '❤️ Nos favoritos' : '🤍 Favoritar'), cp = el('button', 'pz-btn sec', '🔗 Copiar link'); fv.type = cp.type = 'button';
+    ac.appendChild(add); ac.appendChild(zap); caixa.appendChild(ac);
+    var ac2 = el('div', 'pp-ac'), fv = el('button', 'btn sec', isFav(p.id) ? '❤️ Nos favoritos' : '🤍 Favoritar'), cp = el('button', 'btn sec', '🔗 Copiar link'); fv.type = cp.type = 'button';
     fv.onclick = function () { alternaFav(p.id); }; cp.onclick = function () { var u = location.origin + location.pathname + '?produto=' + encodeURIComponent(p.id); if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link copiado ✓'); }, function () { prompt('Copie o link:', u); }); else prompt('Copie o link:', u); };
-    ac2.appendChild(fv); ac2.appendChild(cp); info.appendChild(ac2);
-    if (p.desc) { var d = el('div', 'pp-desc'); d.appendChild(el('b', '', 'Sobre este produto')); d.appendChild(document.createElement('br')); d.appendChild(document.createTextNode(p.desc)); info.appendChild(d); }
-    info.appendChild(el('p', '', 'O valor pode mudar conforme a personalização. Confirmamos tudo no WhatsApp antes de produzir.')).style.cssText = 'font-size:.78rem;color:var(--suave)';
+    ac2.appendChild(fv); ac2.appendChild(cp); caixa.appendChild(ac2);
+    caixa.appendChild(el('p', 'pp-nota', 'O valor pode mudar conforme a personalização. Confirmamos tudo no WhatsApp antes de produzir.'));
   }
+
   // ---------- pedido (gaveta)
   function totalCar() { return carrinho.reduce(function (a, i) { return a + i.preco * i.qtd; }, 0); }
   function mensagem(itens) {
@@ -636,7 +512,7 @@
   }
   function pintarGaveta() {
     var it = $('gItens'), rd = $('gRodape'); it.textContent = ''; rd.textContent = '';
-    if (!carrinho.length) { it.appendChild(el('p', '', 'Seu pedido está vazio. Escolha um produto para começar.')).style.cssText = 'color:var(--suave);padding:16px 0'; return; }
+    if (!carrinho.length) { var v = el('p', '', 'Seu pedido está vazio. Escolha um produto para começar.'); v.style.cssText = 'color:var(--suave);padding:16px 0'; it.appendChild(v); return; }
     carrinho.forEach(function (i, k) {
       var r = el('div', 'g-item'), mi = el('div', 'mini'); mi.appendChild(img(i.foto, i.nome, '📦')); r.appendChild(mi);
       var t = el('div', 'tx'); t.appendChild(el('b', '', i.nome));
@@ -648,50 +524,44 @@
       var rm = el('button', 'rm', '✕'); rm.type = 'button'; rm.setAttribute('aria-label', 'Remover'); rm.onclick = function () { carrinho.splice(k, 1); salvar(); pintarContadores(); pintarGaveta(); }; r.appendChild(rm); it.appendChild(r);
     });
     if (totalCar() > 0) { var tl = el('div', 'g-linha'); tl.appendChild(el('span', '', 'Total estimado')); tl.appendChild(el('span', '', brl(totalCar()))); rd.appendChild(tl); }
-    var nota = el('p', '', 'O valor pode mudar conforme a personalização. Confirmamos tudo no WhatsApp antes de produzir.'); nota.style.cssText = 'font-size:.78rem;color:var(--suave)'; rd.appendChild(nota);
-    var env = el('a', 'pz-btn zap', '📲 Enviar pedido pelo WhatsApp'); env.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagem(carrinho)); env.target = '_blank'; env.rel = 'noopener'; rd.appendChild(env);
-    var mais = el('button', 'pz-btn sec', '← Continuar escolhendo'); mais.type = 'button'; mais.onclick = fecharGaveta; rd.appendChild(mais);
-    var lim = el('button', '', 'Esvaziar pedido'); lim.type = 'button'; lim.style.cssText = 'background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem'; lim.onclick = function () { if (confirm('Esvaziar todo o pedido?')) { carrinho = []; salvar(); pintarContadores(); pintarGaveta(); } }; rd.appendChild(lim);
+    var nota = el('p', 'pp-nota', 'O valor pode mudar conforme a personalização. Confirmamos tudo no WhatsApp antes de produzir.'); rd.appendChild(nota);
+    var env = el('a', 'btn zap', '📲 Enviar pedido pelo WhatsApp'); env.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagem(carrinho)); env.target = '_blank'; env.rel = 'noopener'; rd.appendChild(env);
+    var mais = el('button', 'btn sec', 'Continuar escolhendo'); mais.type = 'button'; mais.onclick = fecharGaveta; rd.appendChild(mais);
+    var lim = el('button', '', 'Esvaziar pedido'); lim.type = 'button'; lim.style.cssText = 'background:none;border:0;color:var(--suave);text-decoration:underline;font-size:.82rem'; lim.onclick = function () { if (confirm('Esvaziar todo o pedido?')) { carrinho = []; salvar(); pintarContadores(); pintarGaveta(); } }; rd.appendChild(lim);
   }
   function abrirGaveta() { pintarGaveta(); $('gaveta').classList.add('aberto'); $('veu').classList.add('aberto'); }
   function fecharGaveta() { $('gaveta').classList.remove('aberto'); $('veu').classList.remove('aberto'); }
   $('btnCarrinho').onclick = abrirGaveta; $('gFechar').onclick = fecharGaveta; $('veu').onclick = fecharGaveta;
-  $('btnFavs').onclick = function () { if (!favs.length) return toast('Toque no 🤍 de um produto para favoritar'); if (document.body.classList.contains('pp-aberta')) voltarLoja(); catAtual = 'Favoritos'; pintarAbas(); pintarGrade(); document.getElementById('vitrine').scrollIntoView(); };
+  $('btnFavs').onclick = function () { if (!favs.length) return toast('Toque no 🤍 de um produto para favoritar'); if (document.body.classList.contains('pp-aberta')) voltarLoja(true); catAtual = 'Favoritos'; pintarNavegacao(); pintarGrade(); $('vitrine').scrollIntoView(); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharGaveta(); });
-  $('busca').addEventListener('input', function () { busca = this.value; pintarGrade(); });
+  function aoBuscar() { busca = this.value; $('busca').value = busca; $('buscaM').value = busca; if (document.body.classList.contains('pp-aberta')) voltarLoja(true); pintarGrade(); }
+  $('busca').addEventListener('input', aoBuscar); $('buscaM').addEventListener('input', aoBuscar);
   $('selOrdem').addEventListener('change', function () { ordem = this.value; pintarGrade(); });
+  $('fPronta').addEventListener('change', function () { fPronta = this.checked; pintarGrade(); }); $('fPers').addEventListener('change', function () { fPers = this.checked; pintarGrade(); });
   pintarContadores();
-  // produtos vêm do cadastro do admin (todo projeto não escondido do Portfólio)
+
+  // ---------- produtos: só os que o admin escolheu no painel (loja/admin.html)
+  function viraItem(d) {
+    var x = d.data(), preco = parseFloat(x.loja_preco); if (!(preco > 0)) preco = parseFloat(x.preco_venda_total) || 0;
+    return { id: d.id, nome: x.loja_nome || x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: preco, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', estoque: parseInt(x.quantidade_estoque) || 0, opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [], destaque: !!x.loja_destaque, ordem: isFinite(parseFloat(x.loja_ordem)) ? parseFloat(x.loja_ordem) : 9999, exemplo: !!x.loja_exemplo };
+  }
+  function fim() {
+    favs = favs.filter(function (id) { return produtos.some(function (p) { return p.id === id; }); });
+    exemplos.sort(function (a, b) { return a.ordem - b.ordem || a.nome.localeCompare(b.nome, 'pt-BR'); });
+    pintarContadores(); pintarNavegacao(); pintarGrade(); pintarDestaques(); pintarMosaico(); pintarExemplos();
+    var pid = new URLSearchParams(location.search).get('produto'); if (pid) abrirProduto(pid, true);
+  }
   try {
     firebase.initializeApp({ apiKey: "AIzaSyD_lFHCahBrkWONtbGgBdwgFsE7P048DpQ", authDomain: "gestor3d-v2-62ed3.firebaseapp.com", projectId: "gestor3d-v2-62ed3", appId: "1:640949441230:web:1275691efa1b188068769f" });
-    firebase.firestore().collection('projetos_3d').where('user_id', '==', UID_LOJA).get().then(function (snap) {
-      snap.forEach(function (d) { var x = d.data(); if (x.visibilidade_portfolio === 'esconder') return; var item = { id: d.id, nome: x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: parseFloat(x.preco_venda_total) || 0, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', estoque: parseInt(x.quantidade_estoque) || 0, opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [] }; (x.loja_exemplo ? exemplos : produtos).push(item); });
-      produtos.sort(function (a, b) { return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.nome.localeCompare(b.nome, 'pt-BR'); });
-      favs = favs.filter(function (id) { return produtos.some(function (p) { return p.id === id; }); });
-      exemplos.sort(function (a, b) { return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.nome.localeCompare(b.nome, 'pt-BR'); });
-      pintarContadores(); pintarAbas(); pintarGrade(); pintarExemplos();
-      var pid = new URLSearchParams(location.search).get('produto'); if (pid) abrirProduto(pid, true);
-    }).catch(function () { pintarExemplos(); $('grade').textContent = ''; $('grade').appendChild(el('div', 'pz-vazio', 'Não consegui carregar os produtos agora. Você ainda pode chamar no WhatsApp e pedir o seu orçamento.')); });
-  } catch (e) { pintarGrade(); pintarExemplos(); }
-  (function () {
-    var abas = [$('abaCatalogo'), $('abaTrofeus')];
-    function ativar(i, foco) { abas.forEach(function (b, j) { var on = i === j; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); if (foco) abas[i].focus(); }
-    abas.forEach(function (b, i) {
-      b.onclick = function () { ativar(i); };
-      b.onkeydown = function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ativar((i + 1) % 2, true); } };
-    });
-    if (location.hash === '#trofeus') ativar(1);
-  })();
+    var col = firebase.firestore().collection('projetos_3d'), vistos = {};
+    Promise.all([col.where('user_id', '==', UID_LOJA).where('loja_ativa', '==', true).get(), col.where('user_id', '==', UID_LOJA).where('loja_exemplo', '==', true).get()]).then(function (rs) {
+      rs.forEach(function (snap) { snap.forEach(function (d) { if (vistos[d.id]) return; vistos[d.id] = 1; var it = viraItem(d); (it.exemplo ? exemplos : produtos).push(it); }); });
+      fim();
+    }).catch(function () { pintarExemplos(); pintarMosaico(); $('grade').textContent = ''; $('grade').appendChild(el('div', 'vazio', 'Não consegui carregar os produtos agora. Você ainda pode chamar no WhatsApp e pedir o seu orçamento.')); });
+  } catch (e) { pintarGrade(); pintarMosaico(); }
+  var oi = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e quero tirar uma dúvida.');
+  $('zapFinal').href = oi; $('zapFlut').href = oi; $('lnkZap').href = oi;
   $('zapTrofeus').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e quero um orçamento de troféus personalizados.');
-  $('lnkZap').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e quero tirar uma dúvida.'); $('lnkZap').target = '_blank';
-})();
-</script>
-
-<script>
-(function () {
-  var WHATS = '5547984988380', $ = function (id) { return document.getElementById(id); };
-  var oi = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Vim pela loja da Cliente 3D e tenho uma dúvida.');
-  $('zapFinal').href = oi; $('zapFlut').href = oi; $('zapFinal').target = '_blank'; $('zapFlut').target = '_blank'; $('zapFinal').rel = 'noopener'; $('zapFlut').rel = 'noopener';
   $('ano').textContent = new Date().getFullYear();
 })();
 </script>
