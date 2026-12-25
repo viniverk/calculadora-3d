@@ -46,6 +46,7 @@
   .item.no { border-left:5px solid var(--verde); }
   .item.ex { border-left:5px solid var(--ouro); }
   .item > input { width:19px; height:19px; accent-color:var(--laranja); }
+  .item select.ent { display:block; width:auto; max-width:100%; margin-top:6px; padding:5px 8px; font-size:.8rem; font-weight:600; }
   .foto { width:72px; height:72px; border-radius:12px; background:#ecdfcf; overflow:hidden; display:grid; place-items:center; font-size:.68rem; color:var(--suave); text-align:center; }
   .foto img { width:100%; height:100%; object-fit:cover; }
   .nome { font-weight:700; overflow-wrap:anywhere; }
@@ -114,6 +115,7 @@
       <button class="btn ok" type="button" data-lote="produto">Colocar à venda</button>
       <button class="btn" type="button" data-lote="exemplo">Usar como exemplo</button>
       <button class="btn" type="button" data-lote="fora">Tirar do site</button>
+      <select id="loteEnt" aria-label="Mudar entrega dos selecionados"><option value="-">Mudar entrega…</option><option value="pronta">Pronta entrega</option><option value="encomenda">Sob encomenda</option><option value="">Automática (pelo estoque)</option></select>
       <select id="loteCat" aria-label="Mudar categoria dos selecionados"></select>
       <button class="btn" type="button" id="btnLimpar">Limpar seleção</button>
     </div>
@@ -128,6 +130,7 @@
     <div class="campos">
       <div class="sub" id="edOrigem"></div>
       <label>Onde aparece<select id="edOnde"><option value="fora">Fora do site</option><option value="produto">Produto à venda</option><option value="exemplo">Modelo de exemplo (“trabalhos que já fizemos”)</option></select></label>
+      <label>Entrega<select id="edEntrega"><option value="">Automática (pelo estoque do app)</option><option value="pronta">Pronta entrega</option><option value="encomenda">Sob encomenda</option></select></label>
       <label>Nome na loja <small>Vazio = usa o nome do projeto</small><input type="text" id="edNome" maxlength="90"></label>
       <label>Preço na loja (R$) <small>Vazio = usa o preço de venda do projeto</small><input type="number" id="edPreco" min="0" step="0.01" inputmode="decimal"></label>
       <label>Categoria<select id="edCat"></select></label>
@@ -203,7 +206,11 @@
     var f = el('div', 'foto'); if (temFoto(x)) { var im = document.createElement('img'); im.src = x.imagem_base64; im.alt = ''; im.loading = 'lazy'; f.appendChild(im); } else f.textContent = 'sem foto'; d.appendChild(f);
     var t = el('div'); t.appendChild(el('div', 'nome', nomeDe(x)));
     t.appendChild(el('div', 'sub', (precoDe(x) > 0 ? brl(precoDe(x)) : 'Sem preço (sob consulta)') + (x.loja_pers ? ' · personalizável' : '') + (parseInt(x.quantidade_estoque) > 0 ? ' · ' + parseInt(x.quantidade_estoque) + ' em estoque' : '')));
-    d.appendChild(t);
+    var sn = el('select', 'ent'); sn.setAttribute('aria-label', 'Entrega de ' + nomeDe(x));
+    [['', 'Automática: ' + (parseInt(x.quantidade_estoque) > 0 ? 'pronta' : 'encomenda')], ['pronta', 'Pronta entrega'], ['encomenda', 'Sob encomenda']].forEach(function (v) { var op = el('option', '', v[1]); op.value = v[0]; sn.appendChild(op); });
+    sn.value = x.loja_entrega || '';
+    sn.onchange = function () { gravar([i], { loja_entrega: sn.value }, 'Entrega salva'); };
+    t.appendChild(sn); d.appendChild(t);
     var sc = el('select', 'cat'); sc.setAttribute('aria-label', 'Categoria de ' + nomeDe(x)); CATS.forEach(function (c) { var op = el('option', '', c); sc.appendChild(op); }); sc.value = catDe(x);
     sc.onchange = function () { gravar([i], { pers_categoria: sc.value }, 'Categoria salva'); }; d.appendChild(sc);
     var seg = el('div', 'onde');
@@ -237,7 +244,7 @@
   function abrir(i) {
     editando = i; var x = i.d;
     $('edOrigem').textContent = 'Projeto: ' + (x.nome_projeto || 'Sem nome') + ' · preço no app ' + brl(x.preco_venda_total);
-    $('edOnde').value = onde(x); $('edNome').value = x.loja_nome || ''; $('edPreco').value = parseFloat(x.loja_preco) > 0 ? x.loja_preco : '';
+    $('edOnde').value = onde(x); $('edEntrega').value = x.loja_entrega || ''; $('edNome').value = x.loja_nome || ''; $('edPreco').value = parseFloat(x.loja_preco) > 0 ? x.loja_preco : '';
     $('edCat').value = catDe(x); $('edDesc').value = x.pers_descricao || ''; $('edPers').checked = !!x.loja_pers; $('edOpcoes').value = x.pers_opcoes || '';
     $('edOpcoesBox').hidden = !x.loja_pers; $('edDestaque').checked = !!x.loja_destaque; $('edOrdem').value = x.loja_ordem > 0 ? x.loja_ordem : '';
     $('veu').hidden = false; $('gaveta').hidden = false;
@@ -248,7 +255,7 @@
     var preco = parseFloat($('edPreco').value), ordem = parseInt($('edOrdem').value, 10);
     var campos = Object.assign(camposOnde($('edOnde').value), {
       loja_nome: $('edNome').value.trim(), loja_preco: preco > 0 ? preco : null, pers_categoria: $('edCat').value, pers_descricao: $('edDesc').value.trim(),
-      loja_pers: $('edPers').checked, pers_opcoes: $('edOpcoes').value.trim(), loja_destaque: $('edDestaque').checked, loja_ordem: ordem > 0 ? ordem : null
+      loja_entrega: $('edEntrega').value, loja_pers: $('edPers').checked, pers_opcoes: $('edOpcoes').value.trim(), loja_destaque: $('edDestaque').checked, loja_ordem: ordem > 0 ? ordem : null
     });
     var b = $('btnSalvar'); b.disabled = true;
     gravar([editando], campos, 'Salvo').then(function (ok) { b.disabled = false; if (ok) fechar(); });
@@ -271,6 +278,10 @@
       gravar(l, camposOnde(v), 'Pronto').then(function (ok) { if (ok) { sel = {}; pintar(); } });
     };
   });
+  $('loteEnt').onchange = function () {
+    var v = this.value, l = selecionados(); this.value = '-'; if (v === '-' || !l.length) return;
+    gravar(l, { loja_entrega: v }, 'Entrega salva');
+  };
   $('loteCat').onchange = function () {
     var v = this.value, l = selecionados(); this.value = ''; if (!v || !l.length) return;
     gravar(l, { pers_categoria: v }, 'Categoria salva');

@@ -374,7 +374,7 @@
     var t = busca.trim().toLowerCase();
     var l = produtos.filter(function (p) {
       if (catAtual === 'Favoritos' ? !isFav(p.id) : (catAtual !== 'Todos' && p.cat !== catAtual)) return false;
-      if (fPronta && !(p.estoque > 0)) return false; if (fPers && !p.opcoes.length) return false;
+      if (fPronta && !(p.pronta)) return false; if (fPers && !p.opcoes.length) return false;
       return !t || p.nome.toLowerCase().indexOf(t) >= 0 || p.desc.toLowerCase().indexOf(t) >= 0 || p.cat.toLowerCase().indexOf(t) >= 0;
     });
     if (ordem === 'menor') l.sort(function (a, b) { return a.preco - b.preco; });
@@ -390,7 +390,7 @@
     var fv = el('span', 'fav', isFav(p.id) ? '❤️' : '🤍'); fv.setAttribute('role', 'button'); fv.setAttribute('aria-label', 'Favoritar'); fv.onclick = function (e) { e.stopPropagation(); alternaFav(p.id); }; f.appendChild(fv);
     f.appendChild(el('span', 'ver', p.opcoes.length ? 'Personalizar →' : 'Ver detalhes →')); c.appendChild(f);
     var b = el('div', 'cc'), h = el('h3', '', p.nome); h.setAttribute('role', 'link'); h.tabIndex = 0; h.onclick = function () { abrirProduto(p.id); }; h.onkeydown = function (e) { if (e.key === 'Enter') abrirProduto(p.id); }; b.appendChild(h);
-    var m = el('div', 'meta'); m.appendChild(el('span', 'd' + (p.estoque > 0 ? '' : ' enc'), p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); if (p.opcoes.length) m.appendChild(el('span', '', 'Personalizável')); b.appendChild(m);
+    var m = el('div', 'meta'); m.appendChild(el('span', 'd' + (p.pronta ? '' : ' enc'), p.pronta ? 'Pronta entrega' : 'Sob encomenda')); if (p.opcoes.length) m.appendChild(el('span', '', 'Personalizável')); b.appendChild(m);
     var cs = coresDe(p); if (cs.length) b.appendChild(bolinhas(cs));
     if (p.desc) b.appendChild(el('div', 'dsc', p.desc));
     b.appendChild(precoEl(p));
@@ -459,7 +459,7 @@
     var info = el('div', 'pp-info'); gr.appendChild(info);
     info.appendChild(el('span', 'pp-col', p.cat)); info.appendChild(el('h1', '', p.nome));
     var pr = el('div', 'pp-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(document.createTextNode('Valor sob consulta')); info.appendChild(pr);
-    var sl = el('div', 'selos'); if (p.opcoes.length) sl.appendChild(el('span', 'selo p', '🎨 Personalizável')); sl.appendChild(el('span', 'selo', p.estoque > 0 ? 'Pronta entrega' : 'Sob encomenda')); info.appendChild(sl);
+    var sl = el('div', 'selos'); if (p.opcoes.length) sl.appendChild(el('span', 'selo p', '🎨 Personalizável')); sl.appendChild(el('span', 'selo', p.pronta ? 'Pronta entrega' : 'Sob encomenda')); info.appendChild(sl);
     if (p.desc) info.appendChild(el('div', 'pp-desc', p.desc));
     var caixa = el('div', 'pp-box'); info.appendChild(caixa);
     var campos = [];
@@ -543,7 +543,7 @@
   // ---------- produtos: só os que o admin escolheu no painel (loja/admin.html)
   function viraItem(d) {
     var x = d.data(), preco = parseFloat(x.loja_preco); if (!(preco > 0)) preco = parseFloat(x.preco_venda_total) || 0;
-    return { id: d.id, nome: x.loja_nome || x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: preco, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', estoque: parseInt(x.quantidade_estoque) || 0, opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [], destaque: !!x.loja_destaque, ordem: isFinite(parseFloat(x.loja_ordem)) ? parseFloat(x.loja_ordem) : 9999, exemplo: !!x.loja_exemplo };
+    return { id: d.id, nome: x.loja_nome || x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: preco, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', pronta: x.loja_entrega === 'pronta' || (x.loja_entrega !== 'encomenda' && parseInt(x.quantidade_estoque) > 0), opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [], destaque: !!x.loja_destaque, ordem: isFinite(parseFloat(x.loja_ordem)) ? parseFloat(x.loja_ordem) : 9999, exemplo: !!x.loja_exemplo };
   }
   function fim() {
     favs = favs.filter(function (id) { return produtos.some(function (p) { return p.id === id; }); });

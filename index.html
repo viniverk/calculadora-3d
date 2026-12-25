@@ -5571,7 +5571,7 @@
             const proj = projetosCacheLocal.find(p => p.id === id); if (!proj) return;
             if (proj.kit) {
                 if (!confirm(`Duplicar o kit "${proj.nome_projeto}"?`)) return;
-                try { const { id: _i, quantidade_estoque: _q, loja_ativa: _la, loja_exemplo: _le, loja_destaque: _ld, loja_ordem: _lo, loja_nome: _ln, loja_preco: _lp, ...resto } = proj; await colecao('projetos_3d').add({ ...resto, nome_projeto: proj.nome_projeto + ' (cópia)', quantidade_estoque: 0, user_id: usuarioAtual.uid, created_at: new Date().toISOString() }); } catch (e) { alert(e.message); return; }
+                try { const { id: _i, quantidade_estoque: _q, loja_ativa: _la, loja_exemplo: _le, loja_destaque: _ld, loja_ordem: _lo, loja_nome: _ln, loja_preco: _lp, loja_entrega: _lt, ...resto } = proj; await colecao('projetos_3d').add({ ...resto, nome_projeto: proj.nome_projeto + ' (cópia)', quantidade_estoque: 0, user_id: usuarioAtual.uid, created_at: new Date().toISOString() }); } catch (e) { alert(e.message); return; }
                 carregarProjetos3d(); return;
             }
             if (!confirm(`Duplicar "${proj.nome_projeto}" para uma nova impressão? O estoque só será descontado quando a cópia for marcada como Projeto Finalizado.`)) return;
