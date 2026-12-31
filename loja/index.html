@@ -348,8 +348,10 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function brl(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
   function srcOk(src) { return src && /^(data:image\/|https:\/\/|\.\.\/media\/)/.test(src); }
-  function img(src, alt, emoji) { var w = document.createDocumentFragment(); if (srcOk(src)) { var i = document.createElement('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; w.appendChild(i); } else w.appendChild(document.createTextNode(emoji || '📦')); return w; }
+  function img(src, alt, emoji) { var w = document.createDocumentFragment(); if (srcOk(src)) { var i = document.createElement('img'); i.src = mini(src); i.alt = alt || ''; i.loading = 'lazy'; w.appendChild(i); } else w.appendChild(document.createTextNode(emoji || '📦')); return w; }
   function toast(t) { var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { x.classList.remove('on'); }, 1800); }
+  // o Imgur entrega uma versão de 640px (sufixo "l"), bem mais leve que a original
+  function mini(u) { var m = /^(https:\/\/i\.imgur\.com\/[A-Za-z0-9]{5,10})\.(jpe?g|png|webp)$/i.exec(u || ''); return m ? m[1] + 'l.' + m[2] : u; }
   function fotosDe(x) {
     var extras = Array.isArray(x.loja_fotos) ? x.loja_fotos.filter(srcOk) : [], l = (srcOk(x.imagem_base64) ? [x.imagem_base64] : []).concat(extras);
     var capa = Array.isArray(x.loja_fotos) ? x.loja_fotos[x.loja_capa] : null, i = l.indexOf(capa); if (i > 0) l.unshift(l.splice(i, 1)[0]);
