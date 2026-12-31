@@ -157,7 +157,12 @@
   body.pp-aberta main > :not(#pagProd) { display:none !important; }
   .pp-voltar { background:none; border:0; font-weight:700; padding:6px 0; margin-bottom:12px; color:var(--suave); }
   .pp-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:34px; align-items:start; }
-  .pp-foto { position:sticky; top:130px; border-radius:24px; overflow:hidden; aspect-ratio:1; max-height:78vh; background:#ecdfcf; display:grid; place-items:center; font-size:6rem; }
+  .pp-col { position:sticky; top:130px; display:grid; gap:10px; min-width:0; }
+  .pp-minis { display:flex; gap:8px; overflow-x:auto; padding:3px; }
+  .pp-minis button { flex:0 0 68px; width:68px; height:68px; padding:0; border:2px solid transparent; border-radius:14px; overflow:hidden; background:#ecdfcf; cursor:pointer; }
+  .pp-minis button[aria-pressed="true"] { border-color:#f2603a; }
+  .pp-minis img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pp-foto { position:relative; border-radius:24px; overflow:hidden; aspect-ratio:1; max-height:78vh; background:#ecdfcf; display:grid; place-items:center; font-size:6rem; }
   .pp-foto::before { content:""; position:absolute; inset:-30px; background:var(--bg) center/cover no-repeat; filter:blur(26px) brightness(.95); opacity:.6; }
   .pp-foto img { position:relative; width:100%; height:100%; object-fit:contain; }
   .pp-info { display:grid; gap:12px; }
@@ -197,7 +202,7 @@
     .trof .tx { padding:40px 0 10px; }
     .cat { grid-template-columns:1fr; } .lado { display:none; }
     .grade { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .exg { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .passos { grid-template-columns:1fr; } .pp-grid { grid-template-columns:1fr; gap:18px; } .pp-foto { position:relative; top:0; max-height:none; }
+    .passos { grid-template-columns:1fr; } .pp-grid { grid-template-columns:1fr; gap:18px; } .pp-col { position:static; } .pp-foto { max-height:none; }
     .busca { display:none; } .acoes { margin-left:auto; }
     body .top .wrap.busca-mob { display:block; }
   }
@@ -345,6 +350,11 @@
   function srcOk(src) { return src && /^(data:image\/|https:\/\/|\.\.\/media\/)/.test(src); }
   function img(src, alt, emoji) { var w = document.createDocumentFragment(); if (srcOk(src)) { var i = document.createElement('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; w.appendChild(i); } else w.appendChild(document.createTextNode(emoji || '📦')); return w; }
   function toast(t) { var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { x.classList.remove('on'); }, 1800); }
+  function fotosDe(x) {
+    var extras = Array.isArray(x.loja_fotos) ? x.loja_fotos.filter(srcOk) : [], l = (srcOk(x.imagem_base64) ? [x.imagem_base64] : []).concat(extras);
+    var capa = Array.isArray(x.loja_fotos) ? x.loja_fotos[x.loja_capa] : null, i = l.indexOf(capa); if (i > 0) l.unshift(l.splice(i, 1)[0]);
+    return l;
+  }
   function opcoesDe(txt) {
     return String(txt || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
       var i = l.indexOf(':'); if (i < 0) return { nome: l, lista: null };
@@ -455,7 +465,16 @@
     var box = $('ppConteudo'); box.textContent = '';
     var vb = el('button', 'pp-voltar', '← Voltar à loja'); vb.type = 'button'; vb.onclick = function () { voltarLoja(); }; box.appendChild(vb);
     var gr = el('div', 'pp-grid'); box.appendChild(gr);
-    var fo = el('div', 'pp-foto'); if (srcOk(p.foto) && p.foto.length < 400000) fo.style.setProperty('--bg', 'url("' + p.foto + '")'); fo.appendChild(img(p.foto, p.nome, ICONES[p.cat])); gr.appendChild(fo);
+    var col = el('div', 'pp-col'), fo = el('div', 'pp-foto'); col.appendChild(fo); gr.appendChild(col);
+    function mostrar(src) { fo.textContent = ''; if (srcOk(src) && src.length < 400000) fo.style.setProperty('--bg', 'url("' + src + '")'); else fo.style.removeProperty('--bg'); fo.appendChild(img(src, p.nome, ICONES[p.cat])); }
+    mostrar(p.foto);
+    if (p.fotos.length > 1) {
+      var minis = el('div', 'pp-minis'); col.appendChild(minis);
+      p.fotos.forEach(function (src, k) {
+        var mb = el('button'); mb.type = 'button'; mb.setAttribute('aria-label', 'Foto ' + (k + 1)); mb.setAttribute('aria-pressed', k === 0); mb.appendChild(img(src, ''));
+        mb.onclick = function () { mostrar(src); Array.prototype.forEach.call(minis.children, function (o) { o.setAttribute('aria-pressed', o === mb); }); }; minis.appendChild(mb);
+      });
+    }
     var info = el('div', 'pp-info'); gr.appendChild(info);
     info.appendChild(el('span', 'pp-col', p.cat)); info.appendChild(el('h1', '', p.nome));
     var pr = el('div', 'pp-preco'); if (p.preco > 0) { pr.appendChild(document.createTextNode(brl(p.preco))); if (p.opcoes.length) pr.appendChild(el('small', '', ' a partir de')); } else pr.appendChild(document.createTextNode('Valor sob consulta')); info.appendChild(pr);
@@ -543,7 +562,7 @@
   // ---------- produtos: só os que o admin escolheu no painel (loja/admin.html)
   function viraItem(d) {
     var x = d.data(), preco = parseFloat(x.loja_preco); if (!(preco > 0)) preco = parseFloat(x.preco_venda_total) || 0;
-    return { id: d.id, nome: x.loja_nome || x.nome_projeto || 'Produto', foto: x.imagem_base64 || '', preco: preco, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', pronta: x.loja_entrega === 'pronta' || (x.loja_entrega !== 'encomenda' && parseInt(x.quantidade_estoque) > 0), opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [], destaque: !!x.loja_destaque, ordem: isFinite(parseFloat(x.loja_ordem)) ? parseFloat(x.loja_ordem) : 9999, exemplo: !!x.loja_exemplo };
+    return { id: d.id, nome: x.loja_nome || x.nome_projeto || 'Produto', foto: fotosDe(x)[0] || '', fotos: fotosDe(x), preco: preco, cat: CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros', desc: x.pers_descricao || '', pronta: x.loja_entrega === 'pronta' || (x.loja_entrega !== 'encomenda' && parseInt(x.quantidade_estoque) > 0), opcoes: x.loja_pers ? opcoesDe(x.pers_opcoes) : [], destaque: !!x.loja_destaque, ordem: isFinite(parseFloat(x.loja_ordem)) ? parseFloat(x.loja_ordem) : 9999, exemplo: !!x.loja_exemplo };
   }
   function fim() {
     favs = favs.filter(function (id) { return produtos.some(function (p) { return p.id === id; }); });

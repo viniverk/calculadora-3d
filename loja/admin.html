@@ -70,6 +70,18 @@
   .campos label small { font-weight:500; color:var(--suave); }
   .campos label.linha { display:flex; gap:10px; align-items:center; font-size:.92rem; }
   .campos label.linha input { width:19px; height:19px; accent-color:var(--laranja); }
+  .fotos-ed { display:grid; gap:6px; font-size:.82rem; }
+  .fotos-ed > small { color:var(--suave); }
+  .fotos-grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .fotos-grade figure { margin:0; display:grid; gap:4px; }
+  .fotos-grade img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; border:2px solid var(--linha); }
+  .fotos-grade figure.capa img { border-color:var(--verde); }
+  .fotos-grade .fa { display:flex; gap:4px; }
+  .fotos-grade button { flex:1; border:1px solid var(--linha); background:#fff; border-radius:8px; padding:5px 4px; font-size:.74rem; font-weight:700; }
+  .fotos-grade figure.capa button.cp { background:var(--verde); border-color:var(--verde); color:#fff; }
+  .campos label.add-foto { display:block; text-align:center; cursor:pointer; position:relative; }
+  .add-foto input { position:absolute; opacity:0; width:1px; height:1px; }
+  .add-foto:focus-within { outline:2px solid var(--laranja); }
   .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--tinta); color:#fff; padding:10px 18px; border-radius:999px; font-size:.88rem; font-weight:600; z-index:70; max-width:92vw; }
   .toast.ruim { background:var(--verm); }
   @media (max-width:980px) {
@@ -131,6 +143,11 @@
       <div class="sub" id="edOrigem"></div>
       <label>Onde aparece<select id="edOnde"><option value="fora">Fora do site</option><option value="produto">Produto à venda</option><option value="exemplo">Modelo de exemplo (“trabalhos que já fizemos”)</option></select></label>
       <label>Entrega<select id="edEntrega"><option value="">Automática (pelo estoque do app)</option><option value="pronta">Pronta entrega</option><option value="encomenda">Sob encomenda</option></select></label>
+      <div class="fotos-ed">
+        <b>Fotos</b><small>A capa é a que aparece na lista da loja. O cliente vê as outras na página do produto.</small>
+        <div class="fotos-grade" id="edFotos"></div>
+        <label class="btn add-foto" id="edAddRot">📷 Adicionar fotos<input type="file" id="edArquivos" accept="image/*" multiple></label>
+      </div>
       <label>Nome na loja <small>Vazio = usa o nome do projeto</small><input type="text" id="edNome" maxlength="90"></label>
       <label>Preço na loja (R$) <small>Vazio = usa o preço de venda do projeto</small><input type="number" id="edPreco" min="0" step="0.01" inputmode="decimal"></label>
       <label>Categoria<select id="edCat"></select></label>
@@ -168,7 +185,54 @@
   function nomeDe(x) { return x.loja_nome || x.nome_projeto || 'Sem nome'; }
   function precoDe(x) { var p = parseFloat(x.loja_preco); return p > 0 ? p : (parseFloat(x.preco_venda_total) || 0); }
   function catDe(x) { return CATS.indexOf(x.pers_categoria) >= 0 ? x.pers_categoria : 'Outros'; }
-  function temFoto(x) { return /^(data:image\/|https:\/\/)/.test(x.imagem_base64 || ''); }
+  var MAX_FOTOS = 5, edFotos = [], edCapa = null;
+  function fotoOk(s) { return /^(data:image\/|https:\/\/)/.test(s || ''); }
+  function capaDe(x) { var extras = Array.isArray(x.loja_fotos) ? x.loja_fotos : []; return fotoOk(extras[x.loja_capa]) ? extras[x.loja_capa] : (fotoOk(x.imagem_base64) ? x.imagem_base64 : (extras.filter(fotoOk)[0] || '')); }
+  function temFoto(x) { return !!capaDe(x); }
+  function pintarFotos() {
+    var x = editando.d, g = $('edFotos'); g.textContent = '';
+    var doApp = fotoOk(x.imagem_base64) ? x.imagem_base64 : null, capa = edCapa || doApp || edFotos[0];
+    (doApp ? [doApp] : []).concat(edFotos).forEach(function (src, k) {
+      var app = doApp && k === 0, ehCapa = src === capa, fg = el('figure', ehCapa ? 'capa' : ''), im = document.createElement('img'); im.src = src; im.alt = app ? 'Foto do app' : 'Foto adicionada'; fg.appendChild(im);
+      var ac = el('div', 'fa'), cp = el('button', 'cp', ehCapa ? '✓ Capa' : 'Usar de capa'); cp.type = 'button'; cp.onclick = function () { edCapa = app ? null : src; pintarFotos(); }; ac.appendChild(cp);
+      if (!app) { var rm = el('button', '', '✕'); rm.type = 'button'; rm.style.flex = '0 0 30px'; rm.setAttribute('aria-label', 'Remover foto'); rm.onclick = function () { edFotos.splice(edFotos.indexOf(src), 1); if (edCapa === src) edCapa = null; pintarFotos(); }; ac.appendChild(rm); }
+      fg.appendChild(ac); g.appendChild(fg);
+    });
+    $('edAddRot').hidden = edFotos.length >= MAX_FOTOS;
+  }
+  // reduz a foto antes de gravar: o projeto inteiro precisa caber em 1 MB no Firestore
+  function reduzir(arquivo) {
+    return new Promise(function (ok, erro) {
+      var url = URL.createObjectURL(arquivo), im = new Image();
+      im.onload = function () {
+        var lado = 1000, q = 0.8, saida;
+        do {
+          var e = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.naturalWidth * e)); c.height = Math.max(1, Math.round(im.naturalHeight * e));
+          var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height);
+          saida = c.toDataURL('image/jpeg', q); lado = Math.round(lado * 0.85); q = Math.max(0.6, q - 0.05);
+        } while (saida.length > 140000 && lado > 300);
+        URL.revokeObjectURL(url); ok(saida);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); erro(new Error('não consegui abrir “' + arquivo.name + '”. Use JPG ou PNG.')); };
+      im.src = url;
+    });
+  }
+  function cabe(x, fotos) { return JSON.stringify(Object.assign({}, x, { loja_fotos: fotos })).length < 950000; }
+  function adicionarFotos(arquivos) {
+    var alvo = editando, lista = edFotos, b = $('btnSalvar'); b.disabled = true;
+    Array.prototype.reduce.call(arquivos, function (antes, a) {
+      return antes.then(function () {
+        if (editando !== alvo || edFotos !== lista) return;
+        if (lista.length >= MAX_FOTOS) return toast('Limite de ' + MAX_FOTOS + ' fotos a mais por produto', true);
+        return reduzir(a).then(function (src) {
+          if (editando !== alvo || edFotos !== lista) return;
+          if (!cabe(alvo.d, lista.concat(src))) return toast('Não cabe mais foto neste produto. Remova alguma.', true);
+          lista.push(src); pintarFotos();
+        }).catch(function (e) { toast(e.message, true); });
+      });
+    }, Promise.resolve()).then(function () { if (editando === alvo) b.disabled = false; });
+  }
 
   var FILTROS = [
     ['todos', 'Todos os projetos', function () { return true; }],
@@ -203,7 +267,7 @@
     var x = i.d, o = onde(x), d = el('div', 'item' + (o === 'produto' ? ' no' : o === 'exemplo' ? ' ex' : ''));
     var ck = document.createElement('input'); ck.type = 'checkbox'; ck.checked = !!sel[i.id]; ck.setAttribute('aria-label', 'Selecionar ' + nomeDe(x));
     ck.onchange = function () { if (ck.checked) sel[i.id] = 1; else delete sel[i.id]; pintarLote(); }; d.appendChild(ck);
-    var f = el('div', 'foto'); if (temFoto(x)) { var im = document.createElement('img'); im.src = x.imagem_base64; im.alt = ''; im.loading = 'lazy'; f.appendChild(im); } else f.textContent = 'sem foto'; d.appendChild(f);
+    var f = el('div', 'foto'); if (temFoto(x)) { var im = document.createElement('img'); im.src = capaDe(x); im.alt = ''; im.loading = 'lazy'; f.appendChild(im); } else f.textContent = 'sem foto'; d.appendChild(f);
     var t = el('div'); t.appendChild(el('div', 'nome', nomeDe(x)));
     t.appendChild(el('div', 'sub', (precoDe(x) > 0 ? brl(precoDe(x)) : 'Sem preço (sob consulta)') + (x.loja_pers ? ' · personalizável' : '') + (parseInt(x.quantidade_estoque) > 0 ? ' · ' + parseInt(x.quantidade_estoque) + ' em estoque' : '')));
     var sn = el('select', 'ent'); sn.setAttribute('aria-label', 'Entrega de ' + nomeDe(x));
@@ -247,6 +311,8 @@
     $('edOnde').value = onde(x); $('edEntrega').value = x.loja_entrega || ''; $('edNome').value = x.loja_nome || ''; $('edPreco').value = parseFloat(x.loja_preco) > 0 ? x.loja_preco : '';
     $('edCat').value = catDe(x); $('edDesc').value = x.pers_descricao || ''; $('edPers').checked = !!x.loja_pers; $('edOpcoes').value = x.pers_opcoes || '';
     $('edOpcoesBox').hidden = !x.loja_pers; $('edDestaque').checked = !!x.loja_destaque; $('edOrdem').value = x.loja_ordem > 0 ? x.loja_ordem : '';
+    edFotos = Array.isArray(x.loja_fotos) ? x.loja_fotos.filter(fotoOk) : []; edCapa = Array.isArray(x.loja_fotos) && fotoOk(x.loja_fotos[x.loja_capa]) ? x.loja_fotos[x.loja_capa] : null;
+    pintarFotos(); $('btnSalvar').disabled = false;
     $('veu').hidden = false; $('gaveta').hidden = false;
   }
   function fechar() { editando = null; $('veu').hidden = true; $('gaveta').hidden = true; }
@@ -255,11 +321,12 @@
     var preco = parseFloat($('edPreco').value), ordem = parseInt($('edOrdem').value, 10);
     var campos = Object.assign(camposOnde($('edOnde').value), {
       loja_nome: $('edNome').value.trim(), loja_preco: preco > 0 ? preco : null, pers_categoria: $('edCat').value, pers_descricao: $('edDesc').value.trim(),
-      loja_entrega: $('edEntrega').value, loja_pers: $('edPers').checked, pers_opcoes: $('edOpcoes').value.trim(), loja_destaque: $('edDestaque').checked, loja_ordem: ordem > 0 ? ordem : null
+      loja_fotos: edFotos.slice(), loja_capa: edCapa ? edFotos.indexOf(edCapa) : null, loja_entrega: $('edEntrega').value, loja_pers: $('edPers').checked, pers_opcoes: $('edOpcoes').value.trim(), loja_destaque: $('edDestaque').checked, loja_ordem: ordem > 0 ? ordem : null
     });
     var b = $('btnSalvar'); b.disabled = true;
     gravar([editando], campos, 'Salvo').then(function (ok) { b.disabled = false; if (ok) fechar(); });
   });
+  $('edArquivos').onchange = function () { var l = Array.prototype.slice.call(this.files); this.value = ''; if (l.length && editando) adicionarFotos(l); };
   $('edPers').onchange = function () { $('edOpcoesBox').hidden = !this.checked; };
   $('btnFechar').onclick = $('btnCancelar').onclick = $('veu').onclick = fechar;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
